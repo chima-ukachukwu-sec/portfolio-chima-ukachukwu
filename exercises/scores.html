@@ -1,0 +1,244 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Chima Anthony Ukachukwu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Two scores move. Who notices? | Chima Anthony Ukachukwu</title>
+<meta name="description" content="Swap two scores. One measure of reviewer agreement stays the same. Why does the other drop?">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/scores.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e2c;--teal:#116153;--line:#cbd7cf;--muted:#485e59;--gold:#92410e;--paper:#f8f8f3}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(66rem,92%);margin:auto}
+header,footer,.between{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center}
+header,footer{padding:1rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.9rem;font-weight:600;font-size:.94rem}
+.brand b{font:700 1.7rem Georgia,serif;letter-spacing:-.08em;border-right:1px solid var(--line);padding-right:.9rem}
+.label,.tag{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tag{font-size:.73rem;letter-spacing:.05em;background:#e1eee6;padding:.3rem .65rem;border-radius:1rem}
+main{padding:clamp(1.6rem,4vw,3rem) 0 1.8rem}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2.35rem,6vw,4.45rem);margin:.45rem 0 .85rem}em{color:var(--teal)}
+h2{font-size:1.65rem}h3{font-size:1.05rem}
+.intro{font-size:1.14rem;max-width:64ch;color:var(--muted)}
+.board{margin:1.6rem 0;display:grid;grid-template-columns:1.65fr 1fr;border:1px solid var(--line);border-radius:1.1rem;background:white;overflow:hidden}
+section,aside{padding:clamp(1.1rem,3vw,2rem);min-width:0}
+button,summary{font:inherit;font-weight:600;cursor:pointer;color:var(--teal)}
+button{background:white;padding:.65rem 1rem;border:1px solid #7d938b;border-radius:.55rem;min-height:2.8rem}
+button:hover{background:#edf5ef}
+button[aria-pressed=true],#swap{background:var(--teal);color:white;border-color:var(--teal)}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.24em}
+#swap:hover{background:#0a493f}
+:focus-visible{outline:3px solid #ae500f;outline-offset:3px}
+.small,footer{font-size:.92rem;color:var(--muted)}section>p{margin-top:.6rem}
+.scale{display:grid;grid-template-columns:4rem repeat(5,minmax(0,1fr));text-align:center;align-items:center;font-variant-numeric:tabular-nums;margin:1rem 0 .7rem}
+.scale>*{padding:.5rem 0}
+.scale strong{text-align:left;font-size:.9rem}
+.scale>span{font: .85rem ui-monospace,monospace;color:var(--muted)}
+.slot{position:relative;display:grid;place-items:center;min-height:3.4rem}
+.slot:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:2px solid var(--line)}
+.slot:after{content:"";position:absolute;height:.5rem;width:.5rem;border-radius:50%;background:#a5b7af}
+.slot b{position:relative;z-index:1;border-radius:2rem;padding:.33rem .54rem;line-height:1.5;background:#d8eee6;color:#114839;font-size:.93rem}
+.slot .bob{background:#ffdfb5;color:#773100;border-radius:.38rem}
+.key{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.key b{color:var(--teal)}.key .bob{color:var(--gold)}
+aside{background:#153f39;color:white}aside .label{color:#b7e3cc}
+.metrics{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin:1rem 0;padding-bottom:1.1rem;border-bottom:1px solid #52766d}
+.metrics b{display:block;font:2.4rem/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.metrics span{font-size:.91rem;color:#dceee7}aside p{color:#effbf5}
+#alpha{color:#ffda9e}
+.decision{padding:0 0 1.4rem}.options{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+#reply:not(:empty){margin-top:1rem;border-left:.25rem solid var(--teal);padding:.65rem 1rem;max-width:73ch;background:#eaf1e8}
+details{padding:.8rem 0;border-top:1px solid var(--line)}
+details p,.static p{margin:.75rem 0;max-width:73ch}
+summary{padding:.32rem 0}a{color:var(--teal);text-underline-offset:.2em}
+table{border-collapse:collapse;margin:.9rem 0;width:min(100%,34rem);text-align:left;table-layout:fixed}
+td,th{padding:.36rem;border-bottom:1px solid var(--line)}
+caption{text-align:left;font-weight:600}tr.changed{background:#ffead1}
+footer{border-top:1px solid var(--line);border-bottom:0;padding-bottom:2rem}
+[hidden]{display:none!important}
+@media(max-width:52rem){.board{grid-template-columns:1fr}.metrics{gap:1rem 3rem}}
+@media(max-width:29rem){.scale{grid-template-columns:3.4rem repeat(5,minmax(0,1fr))}.slot b{padding:.25rem .29rem;font-size:.82rem}.options button{width:100%}header{gap:.45rem}}
+@media(max-width:17rem){.scale,.key{display:none}}
+@media(forced-colors:active){.slot b,button[aria-pressed=true]{border:2px solid CanvasText}.slot:before,.slot:after{display:none}}
+@media print{#interactive{display:none!important}#fallback{display:block!important}details{display:none}}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-scores">← Back to projects</a>
+  <a href="feeds.html">Next · SOC Feed Lab →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<header><div class="brand"><b>CU.</b> Chima Anthony Ukachukwu</div><span class="tag">Offline · Synthetic data</span></header>
+<main>
+<div class="label">AI evaluation &nbsp; / &nbsp; Reviewer calibration</div>
+<h1>Two scores move. <em>Who notices?</em></h1>
+<p class="intro">Three reviewers rated 12 answers from 1 to 5. Two of Bob’s scores trade places. His average stays the same. Would you still sign off?</p>
+<div class="static" id="fallback">
+<p>On item 3, Alice, Bob and Carol scored 1, 2, 1. On item 6 they scored 5, 4, 5. Swap Bob’s 2 and 4 and both one-point gaps widen to three points.</p>
+<p>Across the 12 items, Fleiss’ kappa stays at 0.300. Ordinal Krippendorff’s alpha falls from 0.846 to 0.599. I’d reopen items 3 and 6 and compare each reviewer’s evidence before changing the rubric.</p>
+<details>
+<summary>Inspect all 36 original scores</summary>
+<table>
+<caption>Original ratings. In the second example, Bob’s 2 on item 3 and 4 on item 6 trade places.</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Alice</th><th scope="col">Bob</th><th scope="col">Carol</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>5</td><td>5</td><td>4</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>4</td><td>3</td></tr>
+<tr class="changed"><th scope="row">3</th><td>1</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">4</th><td>4</td><td>5</td><td>4</td></tr>
+<tr><th scope="row">5</th><td>2</td><td>2</td><td>3</td></tr>
+<tr class="changed"><th scope="row">6</th><td>5</td><td>4</td><td>5</td></tr>
+<tr><th scope="row">7</th><td>3</td><td>3</td><td>2</td></tr>
+<tr><th scope="row">8</th><td>1</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">9</th><td>4</td><td>4</td><td>3</td></tr>
+<tr><th scope="row">10</th><td>2</td><td>3</td><td>2</td></tr>
+<tr><th scope="row">11</th><td>5</td><td>5</td><td>5</td></tr>
+<tr><th scope="row">12</th><td>3</td><td>2</td><td>3</td></tr>
+</tbody></table>
+</details>
+</div>
+<div id="interactive" hidden>
+<div class="board">
+<section aria-labelledby="view">
+<div class="between"><h2 id="view">Original scores</h2><button id="swap">Swap 2 and 4</button></div>
+<p class="small">Two items shown. The other ten stay fixed.</p>
+<div class="scale" id="scale" aria-hidden="true"></div>
+<div class="key" aria-hidden="true"><span><b>A</b> Alice</span><span><b class="bob">B</b> Bob</span><span><b>C</b> Carol</span></div>
+<p id="gap"></p>
+</section>
+<aside aria-label="Agreement across all twelve items">
+<div class="label">All 12 items</div>
+<div class="metrics"><div><b id="kappa"></b><span>Fleiss’ kappa</span></div><div><b id="alpha"></b><span>Ordinal alpha</span></div></div>
+<p id="explain" role="status"></p>
+</aside>
+</div>
+<section class="decision" aria-labelledby="question">
+<h2 id="question">What would you do next?</h2>
+<div class="options">
+<button data-choice="accept">Sign off</button>
+<button data-choice="review">Reopen items 3 and 6</button>
+<button data-choice="train">Retrain Bob</button>
+</div>
+<p id="reply" role="status"></p>
+</section>
+<details>
+<summary>Inspect all 36 scores</summary>
+<table>
+<caption id="caption"></caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Alice</th><th scope="col">Bob</th><th scope="col">Carol</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</details>
+</div>
+<details><summary>Why does one number stay the same?</summary>
+<p>Both times, two reviewers agree and one differs on each of the two items. The total count of each score stays fixed. Fleiss’ kappa counts exact matches and adjusts for chance. It treats a difference of one point the same as a difference of three.</p>
+<p>Ordinal Krippendorff’s alpha accounts for the order of the scores and how frequently reviewers used each category. A larger separation matters here. Neither measure tells us which answer was correct.</p>
+<p>The figures are precomputed from the toolkit’s fictional 12-item example. No model or contract data is involved.</p>
+</details>
+<details><summary>How I’d run the review</summary>
+<p>I’d check that the scores were recorded against the right items. Then I’d ask each reviewer to quote the part of the answer that led to their score and point to the relevant rubric definition. I’d compare those explanations before deciding whether to revise the instructions.</p>
+<p>That first check matters to me. When I audited two of my own rubrics, I found I’d left scores 2 and 4 undefined across eight dimensions. This exercise illustrates a separate question about how to measure disagreement.</p>
+</details>
+</main>
+<footer>Chima Anthony Ukachukwu <a href="../blog/posts/the-missing-score.html" rel="noreferrer">Try The Missing Score →</a></footer>
+<script type="application/json" id="data">{"rows":[[5,5,4],[3,4,3],[1,2,1],[4,5,4],[2,2,3],[5,4,5],[3,3,2],[1,1,1],[4,4,3],[2,3,2],[5,5,5],[3,2,3]],"kappa":"0.300","alpha":["0.846","0.599"]}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("data").textContent);
+const choices = [...document.querySelectorAll("[data-choice]")];
+const advice = {
+  accept: "An unchanged average can hide a wider split. I’d look at the two items before signing off.",
+  review: "That’s where I’d start. Check the item IDs, then compare the evidence each reviewer used for their score.",
+  train: "Two matching scores don’t establish who was right. I’d ask all three reviewers for their reasons before recommending training."
+};
+function add(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+let swapped = false;
+function draw() {
+  const rows = data.rows.map(row => row.slice());
+  if (swapped) [rows[2][1], rows[5][1]] = [rows[5][1], rows[2][1]];
+  const name = swapped ? "After the swap" : "Original scores";
+  byId("view").textContent = name;
+  byId("caption").textContent = name + " · Fictional ratings";
+  byId("swap").textContent = swapped ? "Restore scores" : "Swap 2 and 4";
+  const scale = byId("scale");
+  scale.replaceChildren();
+  byId("rows").replaceChildren();
+  for (const n of ["",1,2,3,4,5]) add(scale, "span", n);
+  rows.forEach((row,i) => {
+    const shown = i === 2 || i === 5;
+    const tr = add(byId("rows"), "tr", "", shown ? "changed" : "");
+    add(tr,"th", i+1).scope = "row";
+    for (const value of row) add(tr,"td",value);
+    if (!shown) return;
+    add(scale,"strong","Item "+(i+1));
+    for (let v=1; v<=5; v++) {
+      const slot = add(scale,"div","","slot");
+      const raters = row.map((score,j) => score === v ? "ABC"[j] : "").join("");
+      if (raters) add(slot,"b",raters,raters === "B" ? "bob" : "");
+    }
+  });
+  byId("gap").textContent = "On item 3, Alice and Carol scored 1 and Bob scored "+rows[2][1]+". On item 6, they scored 5 and Bob scored "+rows[5][1]+".";
+  byId("kappa").textContent = data.kappa;
+  byId("alpha").textContent = data.alpha[Number(swapped)];
+  byId("explain").textContent = swapped ?
+    "Both gaps widen from one point to three. Bob’s average stays at 3.33. Kappa holds at 0.300, while ordinal alpha falls from 0.846 to 0.599." :
+    "On items 3 and 6, Bob is one point away from the other reviewers. Across all 12, he averages 3.33. Watch the two measures when you swap his scores.";
+  byId("reply").textContent = "";
+  for (const button of choices) button.setAttribute("aria-pressed","false");
+}
+byId("swap").onclick = () => { swapped = !swapped; draw(); };
+for (const button of choices) button.onclick = () => {
+  for (const option of choices) option.setAttribute("aria-pressed", String(option === button));
+  byId("reply").textContent = swapped ? advice[button.dataset.choice] :
+    ({accept: "These are one-point gaps. I’d check whether those points would change the decision. Try the swap before signing off.",
+      review: "Look for the boundary between adjacent scores first. Now swap Bob’s scores and see whether you’d ask the same question.",
+      train: "A one-point gap alone tells me very little about Bob. I’d ask how each reviewer applied the scale."})[button.dataset.choice];
+};
+draw();
+byId("fallback").hidden = true;
+byId("interactive").hidden = false;
+</script>
+</body>
+</html>

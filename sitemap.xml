@@ -5,7 +5,7 @@
     <loc>https://chimaukachukwu.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 
   <url>
@@ -119,6 +119,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-12-16</lastmod>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/timing.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/scores.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/feeds.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/moon.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/reply.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/zeros.html</loc>
+  </url>
+
+  <url>
+    <loc>https://chimaukachukwu.com/exercises/dispatch.html</loc>
   </url>
 
 </urlset>

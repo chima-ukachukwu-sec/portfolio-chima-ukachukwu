@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- MIT License
+
+Copyright (c) 2026 Chima Anthony Ukachukwu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Who gets the reply? | PhishTrace</title>
+<meta name="description" content="The museum wrote to you. Your reply goes to a different address. Is that enough to call it phishing?">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/reply.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--red:#96371e;--muted:#455e65;--line:#c6ccc6;--teal:#005c60;--paper:#fffefa}
+body{margin:0;background:#f4f2eb;color:var(--ink);font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main,footer,header{width:min(91%,68rem);margin:auto}
+header,footer,.mailtop{display:flex;justify-content:space-between;gap:.45rem 1rem;align-items:center;flex-wrap:wrap}
+header{padding:1.15rem 0;border-bottom:2px solid}
+header strong{font-size:1.15rem;letter-spacing:-.04em}
+.small,dt{font:600 .8rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.small{color:var(--red)}
+.intro{padding:clamp(1.7rem,4vw,3rem) 0 2rem}
+h1,h2,p,dl,dd,fieldset{margin:0}
+h1,h2,.letter{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.1}
+.intro p{font-size:1.1rem;max-width:60ch;margin-top:.65rem;color:var(--muted)}
+.spread{display:grid;grid-template-columns:1.09fr 1fr;gap:clamp(1.6rem,5vw,4rem);align-items:start}
+article,fieldset,.choice{min-width:0}
+article{background:var(--paper);padding:clamp(1.1rem,3.4vw,2.35rem);border:1px solid var(--line);border-top:.35rem solid var(--red);box-shadow:0 .35rem 0 #e6e3d9}
+.mailtop{align-items:start}
+h2{font-size:1.95rem;line-height:1.12;margin-top:.7rem;max-width:11ch}
+svg{width:6.2rem;color:var(--red);max-width:100%}
+dl{padding:1.2rem 0;display:grid;grid-template-columns:auto 1fr;gap:.75rem 1rem;border-block:1px solid var(--line);margin:1.5rem 0}
+dt{color:var(--muted);padding-top:.24rem}
+dd{min-width:0;font-weight:600}
+dd span{display:block;font-weight:400;color:var(--muted)}
+.letter{font-size:1.3rem;line-height:1.5;letter-spacing:-.01em}
+.letter p+p{margin-top:.8rem}
+fieldset{padding:0;border:0;min-inline-size:0}
+legend{padding:0;margin-bottom:1rem;font-weight:650;font-size:1.25rem;line-height:1.4}
+legend .small{display:block;margin:.1rem 0 .65rem}
+.choices{display:grid;grid-template-columns:1.5rem minmax(0,1fr);align-items:center;row-gap:.6rem}
+input{margin:0 0 0 .95rem;accent-color:var(--teal);width:1.15rem;height:1.15rem;z-index:1;cursor:pointer}
+label{margin-left:-1.5rem;border:1px solid #849597;border-radius:.4rem;background:var(--paper);padding:.85rem .8rem .85rem 2.9rem;cursor:pointer}
+label:hover{border-color:var(--teal)}
+input:checked+label{border-color:var(--teal);background:#deeeea;box-shadow:inset .26rem 0 var(--teal)}
+input:focus-visible+label,summary:focus-visible,.answer:focus-visible{outline:.2rem solid var(--teal);outline-offset:.18rem}
+.answer{grid-column:1/-1;margin-top:.55rem}
+.answer p{display:none}
+#museum:checked~.answer .museum,#hall:checked~.answer .hall,#unknown:checked~.answer .unknown{display:block}
+input:checked~.answer .hint{display:none}
+.hint,footer{color:var(--muted);font-size:.94rem}
+details{border-block:1px solid var(--line);margin-top:1.45rem;padding:.35rem 0}
+summary{cursor:pointer;padding:.75rem 0;font-weight:650;color:var(--teal)}
+details p{margin:.35rem 0 1rem}
+.directory{padding:.9rem 1rem;border-left:.2rem solid var(--red);background:var(--paper)}
+footer{margin-top:2.6rem;padding:1rem 0 2rem;border-top:1px solid var(--line)}
+@media(max-width:52rem){.spread{grid-template-columns:1fr}main,footer,header{max-width:37rem}}
+@media(max-width:29rem){dl{grid-template-columns:1fr;gap:.2rem}dd+dt{margin-top:.65rem}svg{width:4rem}h2{font-size:1.55rem;max-width:10ch}}
+@media(max-width:20rem){svg{display:none}}
+@media(forced-colors:active){input:checked+label{outline:2px solid Highlight}input:focus-visible+label{outline:3px double CanvasText}}
+@media print{details:not([open])>*{display:block}.hint,svg{display:none}article{box-shadow:none}.spread{display:block}fieldset{margin-top:1rem}}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-reply">← Back to projects</a>
+  <a href="zeros.html">Next · Adverse Insight →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<header><strong>PhishTrace</strong><span class="small">Fictional case &nbsp; / &nbsp; 01</span></header>
+<main>
+<div class="intro">
+<h1>Who gets the reply?</h1>
+<p>You’re helping with a printmaking workshop. The museum needs a chair count. Before you answer, take a second look at the addresses.</p>
+</div>
+<div class="spread">
+<article aria-labelledby="subject">
+<div class="mailtop">
+<div><span class="small">Inbox &nbsp; / &nbsp; 1 message</span><h2 id="subject">Saturday’s workshop</h2></div>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 114" fill="none" stroke="currentColor">
+<rect x="3" y="3" width="94" height="108" stroke-dasharray="3 3" stroke-width="4"/>
+<rect x="9" y="9" width="82" height="96" fill="#fae9d6"/>
+<circle cx="50" cy="44" r="26" fill="#eec3a0" stroke="none"/>
+<path d="M18 49L50 28 82 49Z M18 53H82 M20 81H80 M16 86H84 M14 91H86" stroke-width="3"/>
+<path d="M26 57V77M42 57V77M58 57V77M74 57V77" stroke-width="7"/>
+<circle cx="50" cy="41" r="3" fill="currentColor"/>
+</svg>
+</div>
+<dl>
+<dt>From</dt><dd>Riverbend Museum<span>events@riverbend.example</span></dd>
+<dt>Reply-To</dt><dd>North Hall<span>bookings@northhall.example</span></dd>
+<dt>To</dt><dd>Workshop team<span>team@studio.example</span></dd>
+</dl>
+<div class="letter"><p>The printmaking workshop has moved to North Hall. Please reply with the number of chairs your group needs.</p><p>Riverbend Museum</p></div>
+</article>
+<div class="choice">
+<fieldset>
+<legend><span class="small">Your call</span>Which note would you leave for the next reviewer?</legend>
+<div class="choices">
+<input id="museum" type="radio" name="note"><label for="museum">The museum will receive the reply because its address is in From.</label>
+<input id="hall" type="radio" name="note"><label for="hall">The reply points to North Hall. I’d check whether the museum uses that address.</label>
+<input id="unknown" type="radio" name="note"><label for="unknown">The addresses differ. That proves this is phishing.</label>
+<div role="status" aria-label="Review note" class="answer" tabindex="0">
+<span class="hint">Choose a note for feedback, or open the directory below.</span>
+<p class="museum"><strong>Check the second line.</strong> From names the sender shown in the message. The Reply-To field asks your mail app to address a reply to North Hall.</p>
+<p class="hall"><strong>That’s the distinction.</strong> You can identify the requested destination from the message. You still need an independent source to explain it.</p>
+<p class="unknown"><strong>What if the venue handles bookings?</strong> A different address is worth checking. It cannot tell you who wrote the message or why.</p>
+</div>
+</div>
+</fieldset>
+<details>
+<summary>Open the museum’s staff directory</summary>
+<p>You check a directory you already use, independently of the email. One entry changes the picture.</p>
+<p class="directory"><strong>North Hall · Workshop seating</strong><br>Send chair counts to bookings@northhall.example</p>
+<p><strong>What changed?</strong> The address now has a plausible explanation. The directory still can’t establish who sent this message or confirm the room change.</p>
+<p><strong>My handoff</strong><br>“Reply-To matches the venue’s listed seating address. I’d confirm the room change with the coordinator before updating the workshop notice.”</p>
+</details>
+</div>
+</div>
+</main>
+<footer><span>Chima Anthony Ukachukwu</span><span>Offline exercise · Written examples · No model calls</span></footer>
+</body>
+</html>

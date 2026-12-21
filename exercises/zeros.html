@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- MIT License
+
+Copyright (c) 2026 Chima Anthony Ukachukwu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Three zeros · Adverse Insight · Chima Anthony Ukachukwu</title>
+<meta name="description" content="A contract clause scores zero in three risk categories. What did the review miss?">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/zeros.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163532;--muted:#475f58;--green:#146249;--rule:#bcc9bf;--paper:#fffefa;--gold:#f7d78a}
+body{margin:0;background:#f3f4ec;color:var(--ink);font:1.02rem/1.55 system-ui,sans-serif}
+main,header,footer{width:min(72rem,91%);margin:auto}
+header,footer,.line,.brand{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header{padding:1.45rem 0;border-bottom:1px solid var(--rule)}
+.brand{gap:.72rem;font-weight:720;letter-spacing:-.04em;font-size:1.24rem}
+.logo{display:flex;align-items:center;gap:3px;height:2.15rem;background:var(--ink);padding:0 .5rem;border-radius:50%}
+.logo i{width:4px;height:14px;border:1.5px solid white;border-radius:4px;transform:rotate(18deg)}
+.logo i:last-child{border-color:var(--gold);height:9px}
+.tag,dt{font:600 .74rem/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}
+.tag{color:var(--green)}
+h1,h2,blockquote,p,dl,dd{margin:0}
+h1,h2,blockquote,dd{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(2.55rem,5.3vw,4.75rem);letter-spacing:-.048em;line-height:1.01;margin:.95rem 0 1.15rem;text-wrap:balance}
+h1 em{color:var(--green)}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 6%;padding:clamp(2rem,5vw,4.5rem) 0 2.8rem;align-items:start}
+.intro{font-size:1.1rem;color:var(--muted);max-width:42ch}
+article{grid-area:1/2/3/3;background:var(--paper);border:1px solid var(--rule);box-shadow:5px 6px #e1e6db;position:relative}
+.sheet{padding:clamp(1.25rem,3vw,2.4rem)}
+.line{border-bottom:1px solid var(--rule);padding-bottom:1.1rem;gap:.4rem}
+blockquote{font-size:clamp(1.45rem,2.24vw,1.97rem);line-height:1.37;letter-spacing:-.018em;margin-top:1.45rem}
+.readout{background:var(--ink);color:var(--paper);padding:clamp(1.25rem,3vw,2.4rem)}
+.readout .tag{color:#bbdbce}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1.15rem 0;border-bottom:1px solid #67847d;padding-bottom:1.25rem}
+dt{min-height:2.7em;font-family:inherit;text-transform:none;letter-spacing:0;font-weight:500;font-size:.88rem;line-height:1.3}
+dd{font-size:2.7rem;line-height:1.2}
+small{font:400 .85rem system-ui,sans-serif;color:#c8dad5}
+.readout p{line-height:1.55}
+h2{font-size:1.68rem;line-height:1.24;letter-spacing:-.02em;margin-bottom:.9rem}
+details{border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;gap:.9rem;list-style:none;cursor:pointer;padding:1rem .18rem;font-weight:560;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:1.4rem/1 monospace;color:var(--green);margin-left:auto}
+[open]>summary:after{content:"−"}
+summary:hover,details[open] summary{color:var(--green)}
+summary:focus-visible{outline:3px solid #9a4a0d;outline-offset:3px}
+b{font:600 .88rem ui-monospace,monospace;border:1px solid #779788;border-radius:50%;padding:.38rem .57rem;color:var(--green)}
+[open] b{background:var(--green);color:white}
+details p{padding:0 1rem 1.2rem 3rem;color:var(--muted)}
+main:has(details[open]) .sheet span.clue{background:var(--gold);color:var(--ink);text-decoration:underline}
+.notes{background:#e3ebdf;border:0;padding:.45rem clamp(1.15rem,3vw,2.5rem);margin-bottom:2.4rem;overflow-wrap:anywhere}
+.notes summary{font-size:1.1rem;gap:1rem}.notes summary .tag{flex:none}.notes[open] h2{margin-top:.75rem}
+.notes p{padding:0 0 1.2rem;max-width:68ch;color:var(--ink)}
+.notes blockquote{font-size:1.26rem;margin:.3rem 0 1.1rem;max-width:55ch;border-left:3px solid var(--green);padding-left:1rem}
+footer{padding:1.3rem 0 2.2rem;font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule)}
+@media(max-width:52rem){.case{display:flex;flex-direction:column}.case>*{width:100%}main,header,footer{max-width:35rem}}
+@media(max-width:28rem){dl{display:block}dl div{display:flex;align-items:center;justify-content:space-between;gap:.5rem}dd{font-size:1.75rem;white-space:nowrap}dt{min-height:auto;overflow-wrap:anywhere}header{gap:.6rem}details p{padding-left:0}}
+@media(forced-colors:active){main:has(details[open]) .clue{text-decoration:underline}}
+@media print{.case{display:block;padding:1rem 0}article{margin:1rem 0}.sheet,.readout,.notes{padding:.8rem}*{background:white!important;color:black!important;box-shadow:none!important}details::details-content{display:block;content-visibility:visible}details p,details blockquote{display:block}summary:after{content:none}details,article{break-inside:avoid}h1{font-size:2rem}blockquote{font-size:1.2rem}body{font-size:10pt}}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-zeros">← Back to projects</a>
+  <a href="dispatch.html">Next · TextSight →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Adverse Insight</div><div class="tag">Review exercise</div></header>
+<main>
+<div class="case">
+<section>
+<div class="tag">01 &nbsp; / &nbsp; One clause from a fictional agreement</div>
+<h1>Three zeros.<br><em>Case closed?</em></h1>
+<p class="intro">The model flagged six of eight clauses. Select “Red-flagged only” and this one disappears. Read it before you decide what to pass on.</p>
+</section>
+<article aria-label="Evidence from the saved run">
+<div class="sheet">
+<div class="line tag"><span>Clause 08</span><span>Governing law</span></div>
+<blockquote>“This Agreement is governed by the laws of a jurisdiction <span class="clue">selected by Client</span> <span class="clue">at the time any dispute arises</span>.”</blockquote>
+</div>
+<div class="readout">
+<div class="tag">Saved model output &nbsp; / &nbsp; August 2026</div>
+<dl>
+<div><dt>Financial liability</dt><dd>0<small> / 100</small></dd></div>
+<div><dt>Termination asymmetry</dt><dd>0<small> / 100</small></dd></div>
+<div><dt>Data rights</dt><dd>0<small> / 100</small></dd></div>
+</dl>
+<p>“No significant risks identified in the governing law clause.”</p>
+</div>
+</article>
+<section>
+<h2>What would you tell the next reviewer?</h2>
+<details name="answer"><summary><b>A</b>Close it. All three scores are zero.</summary>
+<p>That reports the numbers accurately. But imagine the two parties disagree tomorrow. Can you name the jurisdiction from this sentence today?</p></details>
+<details name="answer"><summary><b>B</b>Keep it open. Check who chooses and when.</summary>
+<p>That gives the reviewer a specific question. The client gets to choose when a dispute arises. The scores can stay exactly as recorded.</p></details>
+<details name="answer"><summary><b>C</b>Raise the financial score to get attention.</summary>
+<p>Which words establish a financial cost? Changing a number would hide what the model actually returned. Write down the unanswered question separately.</p></details>
+</section>
+</div>
+<details class="notes"><summary><span class="tag">02</span>Compare with the reviewer’s note</summary>
+<h2>The extractor saw it.</h2>
+<p>Look at what the first model wrote before the scorer took over.</p>
+<blockquote>“The laws that will apply to this agreement will be chosen by the client when a dispute occurs.”</blockquote>
+<p>The scorer got the original quote, too. It had three numerical questions and room to raise a separate flag. None of the three questions explicitly asked who chooses the jurisdiction or when. The flag stayed off. One run can show that gap, but it can’t tell us why the model made that choice.</p>
+<h2>Now read clause 6.</h2>
+<blockquote>“Client may terminate this Agreement immediately for any reason without notice. Contractor may terminate only upon one hundred and twenty (120) days written notice.”</blockquote>
+<p>That difference fits one of the questions directly. The model scored termination asymmetry <strong>100/100</strong> and flagged the clause.</p>
+<p><strong>My handoff for clause 8</strong><br>“The client chooses the jurisdiction at the time of a dispute. Is that timing intentional?” I’d keep that question beside the three original zeros.</p>
+<p class="tag">Source &nbsp; / &nbsp; samples/analysis.json · clauses 6 and 8</p>
+</details>
+</main>
+<footer><span>Chima Anthony Ukachukwu · Adverse Insight</span><span>Fictional exercise · Works offline · No legal advice</span></footer>
+</body>
+</html>

@@ -18,6 +18,10 @@ Read it, and take ideas from how it is built. You are welcome to study `css/styl
 
 The fonts in `assets/fonts/` are Inter and JetBrains Mono. Some inline icons match drawings in the Feather and Lucide icon sets. These stay under their own licenses. The copyright notices and license texts are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
+## Project exercises
+
+The site-wide reservation above does not override the MIT notices included in the AI Evaluation, SOC Feed Lab, AI Red Teaming, PhishTrace and Adverse Insight exercise files. Each notice applies to the corresponding project software.
+
 ## Separate project
 
 My separate Python project, redteam-taxonomy, is available under the [MIT license](https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks/blob/main/LICENSE).

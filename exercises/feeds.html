@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Chima Anthony Ukachukwu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Did the run succeed? | Chima Anthony Ukachukwu</title>
+<meta name="description" content="One threat feed times out. The job still reports success. What would you tell the next analyst?">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/feeds.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e30;--green:#116956;--paper:#f6f6f0;--line:#d8ddd5;--sub:#526562}
+body{background:var(--paper);color:var(--ink);margin:0;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(69rem,91%);margin:auto}
+header,footer,.identity,.between,.presets,.options{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.between{justify-content:space-between}
+header{padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.identity{font-weight:600;font-size:.94rem}
+.monogram{font:bold 1.7rem Georgia,serif;letter-spacing:-.08em;border-right:1px solid #b6c3b9;padding-right:1rem}
+.mono{font:600 .75rem/1.5 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{color:var(--green);display:flex;gap:.65rem;align-items:center;margin-top:2.65rem}
+.eyebrow:before{content:"";width:2.4rem;height:2px;background:currentColor}
+.tag{display:flex;align-items:center;gap:.45rem;color:var(--sub);font-size:.87rem}
+svg{vertical-align:middle;flex:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.6rem,6vw,4.8rem)/1.1 Georgia,serif;letter-spacing:-.052em;margin:.65rem 0 .8rem}
+em{color:var(--green)}
+.lede{font-size:1.15rem;color:#405754;max-width:49rem}
+.presets{gap:.45rem;margin:1.9rem 0 1rem}
+button,select{font:inherit;cursor:pointer;min-height:2.75rem;color:inherit}
+button{font-size:.94rem;font-weight:550;padding:.55rem 1rem;border-radius:.55rem;background:transparent;border:1px solid #b9c6bd}
+button:hover{background:#e5ece5}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #2865b4;outline-offset:3px}
+#reset{margin-left:auto;border:0;color:var(--green);display:flex;gap:.45rem;align-items:center}
+.board{display:grid;grid-template-columns:1.45fr 1fr;overflow:hidden;border-radius:1.2rem;border:1px solid var(--line);background:#fff;box-shadow:0 .45rem 1.6rem #19362b08}
+.inputs,.output,.decision{padding:1.85rem 2rem}
+.inputs{display:flex;flex-direction:column}
+.inputs .mono{color:#506461}
+.feed{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;flex:1;min-height:5.5rem;padding:1rem 0}
+.feed+.feed{border-top:1px solid #e5e9e5}
+.feed:last-child{padding-bottom:0}
+.icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;background:#ecf1ef;color:#20534e;border-radius:50%}
+label{font-weight:650;font-size:1.06rem}
+small{display:block;color:var(--sub);font-size:.9rem;margin-top:.15rem}
+.picker{position:relative;display:flex;align-items:center;border:1px solid var(--border);border-radius:.55rem;color:var(--fg);background:var(--bg)}
+.picker:before{position:absolute;left:.87rem;content:"";height:.54rem;width:.54rem;border-radius:50%;background:currentColor;pointer-events:none}
+.picker:after{content:"";width:.38rem;height:.38rem;transform:rotate(45deg);border:solid currentColor;border-width:0 .12rem .12rem 0;position:absolute;right:1rem;top:42%;pointer-events:none}
+select{font-size:.94rem;font-weight:600;border:none;border-radius:inherit;background:transparent;appearance:none;padding:.5rem 2.2rem .5rem 1.9rem;width:100%}
+option{background:white;color:var(--ink)}
+[data-state=h]{--fg:#12614c;--bg:#e6f6ee;--border:#b4dfc9}
+[data-state=t]{--fg:#923f20;--bg:#fff0e8;--border:#f1cbb9}
+[data-state=s]{--fg:#4c5867;--bg:#f0f2f6;--border:#d6dce5}
+[data-state=e]{--fg:#674e10;--bg:#fff6d8;--border:#e7d9ac}
+.output{background:#103735;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.output .mono{color:#b2d9ca}
+#code{color:#fff;font:.87rem ui-monospace,monospace;border:1px solid #5e807b;border-radius:.4rem;padding:.35rem .7rem}
+#title{font:normal 2rem/1.12 Georgia,serif;letter-spacing:-.025em;margin-bottom:.95rem}
+.meter{display:flex;gap:.5rem}
+.meter i{flex:1;height:.5rem;border-radius:.14rem;background:#4b686b}
+.meter [data-state=h]{background:#7eddb6}
+.meter [data-state=t]{background:transparent;border-block:.19rem solid #f5a478}
+.meter [data-state=e]{background:#ffe297}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.metrics span{display:block;font-size:.88rem;color:#c9ded8}
+.metrics b{font:normal 1.95rem/1.25 Georgia,serif}
+#note{font-size:.95rem;color:#dbebe5;border-top:1px solid #40615e;padding-top:1rem;min-height:4rem}
+.decision{padding-inline:0}
+h2{font:normal 1.8rem/1.25 Georgia,serif;letter-spacing:-.025em}
+.options{margin-top:1rem;gap:.6rem}
+.options button{background:white;text-align:left}
+.options button:hover{border-color:var(--green)}
+.options button[aria-pressed=true]{background:#d9eee5;color:var(--ink);border:1px solid var(--green)}
+#answer:not(:empty){margin-top:1rem;max-width:50rem;border-left:3px solid var(--green);padding-left:1rem}
+details{border-block:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:.35rem 0}
+details p{margin:.6rem 0;max-width:50rem}
+footer{padding:1.5rem 0 2.5rem;font-size:.92rem;color:var(--sub)}
+a{color:var(--green);text-underline-offset:.21em}
+[hidden]{display:none!important}
+@media(max-width:64rem){
+.inputs,.output{padding:1.45rem}
+.board{grid-template-columns:1.3fr 1fr}
+.icon{display:none}
+.feed{grid-template-columns:minmax(0,1fr) 8.5rem}
+}
+@media(max-width:50rem){
+.board{display:block}
+.inputs,.output{padding:1.2rem}
+.feed{gap:.6rem;min-height:4.5rem;padding:.75rem 0}
+.presets{margin-top:1.3rem}
+.eyebrow{margin-top:1.7rem}
+.lede{font-size:1.03rem}
+#note{min-height:0}
+.options{display:grid}
+button{padding:.5rem .75rem}
+#reset{margin-left:0}
+}
+@media(max-width:33rem){
+header{gap:.4rem;padding:.85rem 0}
+.identity{font-size:.84rem;gap:.6rem}
+.monogram{font-size:1.4rem;padding-right:.65rem}
+.tag{font-size:.8rem}
+.presets{display:grid;grid-template-columns:1fr 1fr}
+.presets button{font-size:.87rem;padding:.4rem}
+#reset{grid-column:1/-1;justify-content:center;min-height:2.35rem}
+label{font-size:.96rem}
+small{font-size:.83rem}
+select{font-size:.87rem;padding-inline:1.55rem 1.7rem}
+.picker:before{left:.6rem}
+.picker:after{right:.75rem}
+.metrics span{font-size:.8rem}
+}
+@media(max-width:23rem){
+.feed{grid-template-columns:1fr}
+.metrics{grid-template-columns:1fr}
+.metrics b{font-size:1.3rem}
+.metrics span{display:inline;margin-left:.5rem}
+}
+@media(forced-colors:active){
+select{appearance:auto}
+.picker:after,.picker:before{display:none}
+button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-feeds">← Back to projects</a>
+  <a href="moon.html">Next · AI Red Teaming →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<header>
+  <div class="identity"><span class="monogram">CU.</span> Chima Anthony Ukachukwu</div>
+  <span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Offline simulation</span>
+</header>
+<main>
+  <div class="mono eyebrow">SOC lab &nbsp; / &nbsp; Threat intelligence</div>
+  <h1>Did the run <em>succeed?</em></h1>
+  <p class="lede">I built this simulation with synthetic data, separately from my 2024 internship.</p>
+  <div id="fallback">
+    <h2>One feed out of three</h2>
+    <p>Link reports returned three indicators. Domain watch timed out. Analyst reports was disabled. The command returned 0 because one attempted feed succeeded. I’d keep the three indicators and flag the two gaps. With every feed disabled, the command still returns 0.</p>
+  </div>
+  <div id="demo" hidden>
+    <p>Change a feed’s status, watch the exit code and decide what you’d tell the next analyst.</p>
+    <div class="presets" role="group" aria-label="Scenarios">
+      <button data-case="hts">Mixed results</button>
+      <button data-case="hhh">All healthy</button>
+      <button data-case="ttt">All timed out</button>
+      <button data-case="sss">All skipped</button>
+      <button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg> Reset</button>
+    </div>
+    <div class="board">
+      <section class="inputs" aria-label="Configure feed outcomes">
+        <h2 class="mono">Feed status</h2>
+        <div class="feed">
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg></span>
+          <div><label for="feed0">Link reports</label><small id="info0"></small></div>
+          <div class="picker">
+            <select id="feed0" aria-describedby="info0">
+              <option value="h" selected>Healthy</option>
+              <option value="t">Timeout</option>
+              <option value="s">Skipped</option>
+              <option value="e">Filtered</option>
+            </select>
+          </div>
+        </div>
+        <div class="feed">
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.2" ry="9.4"/><path d="M3 12h18"/></svg></span>
+          <div><label for="feed1">Domain watch</label><small id="info1"></small></div>
+          <div class="picker">
+            <select id="feed1" aria-describedby="info1">
+              <option value="h">Healthy</option>
+              <option value="t" selected>Timeout</option>
+              <option value="s">Skipped</option>
+              <option value="e">Filtered</option>
+            </select>
+          </div>
+        </div>
+        <div class="feed">
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6m-6 4h5"/></svg></span>
+          <div><label for="feed2">Analyst reports</label><small id="info2"></small></div>
+          <div class="picker">
+            <select id="feed2" aria-describedby="info2">
+              <option value="h">Healthy</option>
+              <option value="t">Timeout</option>
+              <option value="s" selected>Skipped</option>
+              <option value="e">Filtered</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <section class="output" aria-label="Run result" aria-live="polite" aria-atomic="true">
+        <div class="between"><h2 class="mono">Run summary</h2><span id="code"></span></div>
+        <div>
+          <h3 id="title"></h3>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="metrics">
+          <div><b id="attempted"></b><span>Attempted</span></div>
+          <div><b id="completed"></b><span>Completed</span></div>
+          <div><b id="unique"></b><span>Unique indicators</span></div>
+        </div>
+        <p id="note"></p>
+      </section>
+    </div>
+    <section class="decision">
+      <h2 id="question">What would you do next?</h2>
+      <div class="options" role="group" aria-labelledby="question">
+        <button data-choice="clear">Mark the run complete</button>
+        <button data-choice="gap">Keep the data and flag gaps</button>
+        <button data-choice="review">Investigate before relying on it</button>
+      </div>
+      <p id="answer" role="status" aria-atomic="true"></p>
+    </section>
+  </div>
+  <details>
+    <summary>How I tested all 64 outcomes</summary>
+    <p>I ran the Python command with simulated responses for three fictional feeds. Each feed can return usable records, time out, be disabled, or return records that all fail the filter. This page replays the recorded counts and exit codes. The suggested handoffs are my judgment.</p>
+    <p>Link reports can contribute three domains, Domain watch two and Analyst reports two. The first two share one domain. When all three succeed, seven records become six unique indicators.</p>
+    <p>In these cases, the command returns 1 only when at least one feed ran and every attempted feed failed. A disabled feed never enters that calculation. A fully filtered feed still counts as completed.</p>
+    <p>No live feeds or MISP instance are connected.</p>
+  </details>
+</main>
+<footer><span>Chima Anthony Ukachukwu</span><a href="../portfolio/case-studies/hobby-lobby-misp.html" rel="noreferrer">Read my MISP case study →</a></footer>
+<script type="application/json" id="runs">{"hhh":{"unique":6,"attempted":3,"completed":3,"exit":0},"hht":{"unique":4,"attempted":3,"completed":2,"exit":0},"hhs":{"unique":4,"attempted":2,"completed":2,"exit":0},"hhe":{"unique":4,"attempted":3,"completed":3,"exit":0},"hth":{"unique":5,"attempted":3,"completed":2,"exit":0},"htt":{"unique":3,"attempted":3,"completed":1,"exit":0},"hts":{"unique":3,"attempted":2,"completed":1,"exit":0},"hte":{"unique":3,"attempted":3,"completed":2,"exit":0},"hsh":{"unique":5,"attempted":2,"completed":2,"exit":0},"hst":{"unique":3,"attempted":2,"completed":1,"exit":0},"hss":{"unique":3,"attempted":1,"completed":1,"exit":0},"hse":{"unique":3,"attempted":2,"completed":2,"exit":0},"heh":{"unique":5,"attempted":3,"completed":3,"exit":0},"het":{"unique":3,"attempted":3,"completed":2,"exit":0},"hes":{"unique":3,"attempted":2,"completed":2,"exit":0},"hee":{"unique":3,"attempted":3,"completed":3,"exit":0},"thh":{"unique":4,"attempted":3,"completed":2,"exit":0},"tht":{"unique":2,"attempted":3,"completed":1,"exit":0},"ths":{"unique":2,"attempted":2,"completed":1,"exit":0},"the":{"unique":2,"attempted":3,"completed":2,"exit":0},"tth":{"unique":2,"attempted":3,"completed":1,"exit":0},"ttt":{"unique":0,"attempted":3,"completed":0,"exit":1},"tts":{"unique":0,"attempted":2,"completed":0,"exit":1},"tte":{"unique":0,"attempted":3,"completed":1,"exit":0},"tsh":{"unique":2,"attempted":2,"completed":1,"exit":0},"tst":{"unique":0,"attempted":2,"completed":0,"exit":1},"tss":{"unique":0,"attempted":1,"completed":0,"exit":1},"tse":{"unique":0,"attempted":2,"completed":1,"exit":0},"teh":{"unique":2,"attempted":3,"completed":2,"exit":0},"tet":{"unique":0,"attempted":3,"completed":1,"exit":0},"tes":{"unique":0,"attempted":2,"completed":1,"exit":0},"tee":{"unique":0,"attempted":3,"completed":2,"exit":0},"shh":{"unique":4,"attempted":2,"completed":2,"exit":0},"sht":{"unique":2,"attempted":2,"completed":1,"exit":0},"shs":{"unique":2,"attempted":1,"completed":1,"exit":0},"she":{"unique":2,"attempted":2,"completed":2,"exit":0},"sth":{"unique":2,"attempted":2,"completed":1,"exit":0},"stt":{"unique":0,"attempted":2,"completed":0,"exit":1},"sts":{"unique":0,"attempted":1,"completed":0,"exit":1},"ste":{"unique":0,"attempted":2,"completed":1,"exit":0},"ssh":{"unique":2,"attempted":1,"completed":1,"exit":0},"sst":{"unique":0,"attempted":1,"completed":0,"exit":1},"sss":{"unique":0,"attempted":0,"completed":0,"exit":0},"sse":{"unique":0,"attempted":1,"completed":1,"exit":0},"seh":{"unique":2,"attempted":2,"completed":2,"exit":0},"set":{"unique":0,"attempted":2,"completed":1,"exit":0},"ses":{"unique":0,"attempted":1,"completed":1,"exit":0},"see":{"unique":0,"attempted":2,"completed":2,"exit":0},"ehh":{"unique":4,"attempted":3,"completed":3,"exit":0},"eht":{"unique":2,"attempted":3,"completed":2,"exit":0},"ehs":{"unique":2,"attempted":2,"completed":2,"exit":0},"ehe":{"unique":2,"attempted":3,"completed":3,"exit":0},"eth":{"unique":2,"attempted":3,"completed":2,"exit":0},"ett":{"unique":0,"attempted":3,"completed":1,"exit":0},"ets":{"unique":0,"attempted":2,"completed":1,"exit":0},"ete":{"unique":0,"attempted":3,"completed":2,"exit":0},"esh":{"unique":2,"attempted":2,"completed":2,"exit":0},"est":{"unique":0,"attempted":2,"completed":1,"exit":0},"ess":{"unique":0,"attempted":1,"completed":1,"exit":0},"ese":{"unique":0,"attempted":2,"completed":2,"exit":0},"eeh":{"unique":2,"attempted":3,"completed":3,"exit":0},"eet":{"unique":0,"attempted":3,"completed":2,"exit":0},"ees":{"unique":0,"attempted":2,"completed":2,"exit":0},"eee":{"unique":0,"attempted":3,"completed":3,"exit":0}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const runs = JSON.parse(el("runs").textContent);
+const feeds = [...document.querySelectorAll("select")];
+const meter = document.querySelectorAll(".meter i");
+const choices = document.querySelectorAll("[data-choice]");
+const scenarios = document.querySelectorAll("[data-case]");
+function render() {
+  const key = feeds.map(feed => feed.value).join("");
+  const run = runs[key];
+  for (const b of scenarios) b.setAttribute("aria-pressed", b.dataset.case === key);
+  feeds.forEach((feed, i) => {
+    const count = [3, 2, 2][i];
+    const descriptions = {h:count+" records kept", t:"Timed out after 30s",
+      s:"Disabled for this run", e:count+" records filtered out"};
+    el("info"+i).textContent = descriptions[feed.value];
+    feed.parentElement.dataset.state = meter[i].dataset.state = feed.value;
+  });
+  for (const field of ["attempted","completed","unique"]) el(field).textContent = run[field];
+  el("code").textContent = "Exit code " + run.exit;
+  const full = key === "hhh";
+  const none = run.attempted === 0;
+  const title = none ? "No feeds ran" : run.exit ? "All attempts failed" :
+    full ? "All feeds delivered" : !run.unique ? "No usable records" :
+    run.completed === 3 ? "Some records filtered" : "Partial coverage";
+  el("title").textContent = title;
+  const note = none ? "Every source was disabled. Zero failures and zero attempts produce the same exit code as a healthy run." :
+    run.exit ? "Every attempted source timed out. No fresh indicators were collected." :
+    full ? "All three feeds completed. Two shared a domain, so seven records became six unique indicators." :
+    !run.unique ? "The filters removed every record from the feeds that completed." :
+    run.completed === 3 ? "All feeds responded. At least one had every record filtered out." :
+    "Only "+run.completed+" of 3 expected feeds completed. One completed feed is enough for exit code 0.";
+  el("note").textContent = note;
+  el("answer").textContent = "";
+  const best = full ? "clear" : run.unique ? "gap" : "review";
+  const advice = [];
+  if (full) advice.push("All three sources contributed records. I’d log the six unique indicators and move on.");
+  if (key.includes("t")) advice.push("Check the timed-out sources and note the gap until they recover.");
+  if (key.includes("s")) advice.push("Confirm whether the disabled sources should have run.");
+  if (key.includes("e")) advice.push("Compare the filtered records with the expected status values before trusting an empty result.");
+  for (const button of choices) {
+    button.setAttribute("aria-pressed", false);
+    button.onclick = () => {
+      for (const item of choices) item.setAttribute("aria-pressed", item === button);
+      const choice = button.dataset.choice;
+      const reply = best === choice ? "That’s my call too. " :
+        full ? "I don’t see a coverage gap in this run. " :
+        choice === "clear" ? "I’d flag this run before signing off. " :
+        !run.unique ? "There’s no new data to keep this time. " :
+        "I’d also retain the "+run.unique+" unique indicators while investigating. ";
+      el("answer").textContent = reply + advice.join(" ");
+    };
+  }
+}
+function setScenario(key) {
+  feeds.forEach((feed, i) => { feed.value = key[i]; });
+  render();
+}
+for (const button of scenarios) button.onclick = () => setScenario(button.dataset.case);
+for (const feed of feeds) feed.onchange = render;
+el("reset").onclick = () => setScenario("hts");
+render();
+el("fallback").hidden = true;
+el("demo").hidden = false;
+</script>
+</body>
+</html>

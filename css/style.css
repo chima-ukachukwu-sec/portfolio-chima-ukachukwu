@@ -2657,64 +2657,36 @@ main[class] ~ .footer .footer-copyright {
     list-style: none;
 }
 
-.repo-list li {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    padding: var(--space-5) 0;
-    border-top: 1px solid var(--border-color);
+.also-shipped>p{max-width:54ch;margin:var(--space-4) 0 var(--space-8)}
+.repo-list li{
+    display:grid;
+    grid-template-columns:1fr 2.4fr 1fr;
+    gap:var(--space-8);
+    padding:var(--space-8) 0;
+    border-top:1px solid var(--border-color);
+    scroll-margin-top:var(--space-4);
+    overflow-wrap:anywhere
 }
-
-.repo-list li:first-child { border-top: none; }
-
-.repo-list > li > a:first-child {
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: var(--text-md);
-    transition: color var(--duration-fast) var(--ease-out);
+.repo-list strong{font-size:var(--text-xl)}
+.repo-list p{color:var(--text-secondary);line-height:1.55;margin:0}
+.repo-live{color:var(--text-muted);font:var(--text-sm) var(--font-mono);margin-top:var(--space-4)}
+.repo-live:not([hidden]){display:block}
+.p-action,.repo-aside{display:inline-block;padding:var(--space-4) 0;text-underline-offset:.2em}
+.p-action{font-size:var(--text-base);font-weight:600;color:var(--color-interactive)}
+.p-more{display:flex;flex-wrap:wrap;justify-content:end;gap:0 var(--space-6);align-content:start}
+.p-more small{flex-basis:100%;font-size:var(--text-md);line-height:1.5;color:var(--text-secondary);text-align:end}
+.repo-aside{font-size:var(--text-md);color:var(--text-secondary);text-decoration:underline}
+.repo-list a:hover{text-decoration:underline;color:var(--color-interactive)}
+@media (max-width: 1100px){
+    .repo-list li{grid-template-columns:1fr 2fr;row-gap:var(--space-2)}
+    .p-more{grid-column:2;justify-content:start}
+    .p-more small{text-align:start}
 }
-
-.repo-list > li > a:first-child:hover { color: var(--color-interactive); }
-
-.repo-list span {
-    flex: 1 1 320px;
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-    line-height: 1.5;
+@media (max-width: 768px){
+    .repo-list li{grid-template-columns:1fr}
+    .p-more{grid-column:1}
+    .repo-list a{padding:var(--space-5) 0}
 }
-
-/* Live metadata, hidden until filled, so a failed fetch leaves no empty element. */
-.repo-live {
-    flex-basis: 100%;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-3xs);
-    letter-spacing: 0.04em;
-}
-
-.repo-live::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    margin-right: var(--space-3);
-    border-radius: 50%;
-    background: var(--color-status-ok);
-    vertical-align: middle;
-}
-
-.repo-aside {
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    white-space: nowrap;
-    border-bottom: 1px solid var(--border-color);
-    transition: color var(--duration-fast) var(--ease-out),
-                border-color var(--duration-fast) var(--ease-out);
-}
-
-.repo-aside:hover { color: var(--color-interactive); border-color: var(--color-interactive); }
 
 @media (max-width: 1100px) {
     .credentials { grid-template-columns: 1fr; gap: var(--space-11); }

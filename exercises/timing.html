@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What can four lines prove? | AuthTrail</title>
+<meta name="description" content="Three sign-ins fail. The fourth succeeds. Can the timestamps put all four inside ten minutes?">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/timing.html">
+<style>
+:root{color-scheme:light dark;--paper:#f8f8f4;--ink:#172a30;--muted:#495e65;--rule:#c8d2d0;--accent:#005d70;--wash:#e2efee;--warn:#83470f}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#101417;--ink:#edf2f1;--muted:#b3c2c7;--rule:#3b494f;--accent:#8ac6fc;--wash:#1d303e;--warn:#f3c18c}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:62rem;margin:auto;padding:0 clamp(1rem,4vw,2.25rem) 3rem}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap;padding:1.15rem 0;color:var(--muted);font-size:.9rem}
+header{border-bottom:1px solid var(--rule)}
+header strong{font:700 1.2rem ui-monospace,monospace;letter-spacing:-.04em;color:var(--ink)}
+h1{font:500 clamp(2.25rem,5.8vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:2rem 0 .85rem}
+p{margin:.7rem 0;max-width:66ch}
+.intro{font-size:1.12rem;color:var(--muted)}
+fieldset{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:center;gap:.3rem .6rem;min-width:0;border:0;padding:0;margin:1.7rem 0 0}
+legend{font-weight:650;font-size:.95rem;padding:0;margin-bottom:.6rem}
+input{accent-color:var(--accent);margin:0;width:1.08rem;height:1.08rem;cursor:pointer}
+label,summary{cursor:pointer;padding:.66rem .1rem;color:var(--muted);font-weight:580;font-size:1rem}
+input:checked+label,summary{color:var(--accent)}
+input:checked+label{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+label:hover,summary:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{display:none;grid-column:1/-1;min-width:0;border-block:1px solid var(--rule);margin-top:.5rem;padding:1.65rem 0}
+#near:checked~#short,#late:checked~#long,#mixed:checked~#uncertain{display:block}
+.evidence{display:grid;grid-template-columns:1fr 1.15fr;gap:1.25rem 2rem}
+h2{font-size:1.35rem;line-height:1.25;letter-spacing:-.018em;margin:.5rem 0}
+.identity,aside h2{font-size:1rem;font-weight:700;line-height:inherit;letter-spacing:normal;margin:0 0 .7rem}
+ol{list-style:none;padding:0;margin:0;font: .92rem/1.45 ui-monospace,monospace}
+li{display:grid;grid-template-columns:2ch 1fr auto;align-items:baseline;gap:.7rem;padding:.65rem .5rem;border-bottom:1px solid var(--rule)}
+li:last-child{background:var(--wash);border:0;color:var(--accent)}
+li span:first-child{color:var(--muted)}li strong{font-size:.87rem}
+small{font:600 .86rem/1.4 ui-monospace,monospace;color:var(--accent)}
+#uncertain small{color:var(--warn)}
+.note{font-size:.96rem;color:var(--muted)}
+details{margin-top:1.1rem}
+pre{margin:.5rem 0 0;font: .88rem/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:1rem}
+aside{margin:1.5rem 0}aside p{font-size:1rem}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:48rem){.evidence{grid-template-columns:1fr}li{grid-template-columns:2ch 1fr auto}fieldset{grid-template-columns:auto 1fr}section{padding-top:1.1rem}}
+@media(max-width:24rem){li{grid-template-columns:2ch 1fr}li strong{grid-column:2}}
+@media print{section{display:block!important;break-inside:avoid}input,label,legend,details{display:none}.evidence{display:block}fieldset{display:block}}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-timing">← Back to projects</a>
+  <a href="scores.html">Next · AI Evaluation →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<main>
+<header><strong>AuthTrail</strong><span>Case 01 &nbsp; / &nbsp; Fictional SSH records</span></header>
+<h1>What can four lines prove?</h1>
+<p class="intro">Three sign-ins failed. The fourth succeeded. A colleague writes, “Someone got in within ten minutes.” Would you put that in your report?</p>
+<fieldset>
+<legend>Change only the timestamp on line 4</legend>
+<input type="radio" id="near" name="time" checked><label for="near">Five minutes</label>
+<input type="radio" id="late" name="time"><label for="late">Twenty minutes</label>
+<input type="radio" id="mixed" name="time"><label for="mixed">Mixed timestamps</label>
+<section id="short" aria-labelledby="short-title">
+<div class="evidence">
+<div>
+<p class="identity">sam &nbsp; / &nbsp; 192.0.2.24</p>
+<ol aria-label="Source lines">
+<li><span>L1</span><span class="stamp">Jan  5 09:00:00</span><strong>Failed</strong></li>
+<li><span>L2</span><span class="stamp">Jan  5 09:02:00</span><strong>Failed</strong></li>
+<li><span>L3</span><span class="stamp">Jan  5 09:03:00</span><strong>Failed</strong></li>
+<li><span>L4</span><span class="stamp">Jan  5 09:05:00</span><strong>Accepted</strong></li>
+</ol>
+</div>
+<div>
+<small>R5 · Matched</small>
+<h2 id="short-title">The timing holds up.</h2>
+<p>Five minutes separate the first failure and the successful sign-in. All three failures involve the same account and source address as the success.</p>
+<p class="note">I’d ask Sam to confirm the sign-in. These records alone can’t identify who was at the keyboard.</p>
+</div>
+</div>
+<details>
+<summary>Inspect the four original lines</summary>
+<p class="note">Copy these fictional lines into AuthTrail to reproduce this decision.</p>
+<pre>Jan  5 09:00:00 studio sshd[201]: Failed publickey for sam from 192.0.2.24 port 51001 ssh2
+Jan  5 09:02:00 studio sshd[202]: Failed publickey for sam from 192.0.2.24 port 51002 ssh2
+Jan  5 09:03:00 studio sshd[203]: Failed publickey for sam from 192.0.2.24 port 51003 ssh2
+Jan  5 09:05:00 studio sshd[204]: Accepted publickey for sam from 192.0.2.24 port 51004 ssh2</pre>
+</details>
+</section>
+<section id="long" aria-labelledby="long-title">
+<div class="evidence">
+<div>
+<p class="identity">sam &nbsp; / &nbsp; 192.0.2.24</p>
+<ol aria-label="Source lines">
+<li><span>L1</span><span class="stamp">Jan  5 09:00:00</span><strong>Failed</strong></li>
+<li><span>L2</span><span class="stamp">Jan  5 09:02:00</span><strong>Failed</strong></li>
+<li><span>L3</span><span class="stamp">Jan  5 09:03:00</span><strong>Failed</strong></li>
+<li><span>L4</span><span class="stamp">Jan  5 09:20:00</span><strong>Accepted</strong></li>
+</ol>
+</div>
+<div>
+<small>R5 · No match</small>
+<h2 id="long-title">The login falls outside the window.</h2>
+<p>The latest failure was at 09:03. The login came 17 minutes later. The timeline is usable, so AuthTrail can check the rule and rule out this sequence.</p>
+<p class="note">I’d report the login and the three failures separately. The gap tells me nothing about whether Sam authorized the login.</p>
+</div>
+</div>
+<details>
+<summary>Inspect the four original lines</summary>
+<p class="note">Copy these fictional lines into AuthTrail to reproduce this decision.</p>
+<pre>Jan  5 09:00:00 studio sshd[201]: Failed publickey for sam from 192.0.2.24 port 51001 ssh2
+Jan  5 09:02:00 studio sshd[202]: Failed publickey for sam from 192.0.2.24 port 51002 ssh2
+Jan  5 09:03:00 studio sshd[203]: Failed publickey for sam from 192.0.2.24 port 51003 ssh2
+Jan  5 09:20:00 studio sshd[204]: Accepted publickey for sam from 192.0.2.24 port 51004 ssh2</pre>
+</details>
+</section>
+<section id="uncertain" aria-labelledby="uncertain-title">
+<div class="evidence">
+<div>
+<p class="identity">sam &nbsp; / &nbsp; 192.0.2.24</p>
+<ol aria-label="Source lines">
+<li><span>L1</span><span class="stamp">Jan  5 09:00:00</span><strong>Failed</strong></li>
+<li><span>L2</span><span class="stamp">Jan  5 09:02:00</span><strong>Failed</strong></li>
+<li><span>L3</span><span class="stamp">Jan  5 09:03:00</span><strong>Failed</strong></li>
+<li><span>L4</span><span class="stamp">2026-01-05T09:05:00Z</span><strong>Accepted</strong></li>
+</ol>
+</div>
+<div>
+<small>R5 · Withheld</small>
+<h2 id="uncertain-title">The clock readings look close. Are they?</h2>
+<p>Only line 4 gives a year and a UTC time. The first three lines give neither a year nor a time zone. The five-minute gap depends on assumptions the records can’t confirm.</p>
+<p class="note">I’d keep all four records and ask for the original timestamps with dates and time zones. The question is still open.</p>
+</div>
+</div>
+<details>
+<summary>Inspect the four original lines</summary>
+<p class="note">Copy these fictional lines into AuthTrail to reproduce this decision.</p>
+<pre>Jan  5 09:00:00 studio sshd[201]: Failed publickey for sam from 192.0.2.24 port 51001 ssh2
+Jan  5 09:02:00 studio sshd[202]: Failed publickey for sam from 192.0.2.24 port 51002 ssh2
+Jan  5 09:03:00 studio sshd[203]: Failed publickey for sam from 192.0.2.24 port 51003 ssh2
+2026-01-05T09:05:00Z studio sshd[204]: Accepted publickey for sam from 192.0.2.24 port 51004 ssh2</pre>
+</details>
+</section>
+</fieldset>
+<aside>
+<h2>What stays true in every version?</h2>
+<p>Sam’s account appears in four attempts. That count supports rule R3 in all three versions. Rule R5 asks a narrower question. Can we place three failures for the same account and address within ten minutes before the success?</p>
+<p class="note">A missing R5 finding has two possible meanings here. The timing was checked and fell outside the window, or the available timestamps couldn’t settle it.</p>
+</aside>
+<footer><span>Chima Anthony Ukachukwu</span><span>Offline exercise · Fixed examples · No data collected</span></footer>
+</main>
+</body>
+</html>

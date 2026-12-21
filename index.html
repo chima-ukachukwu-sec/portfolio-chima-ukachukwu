@@ -358,43 +358,45 @@
                 </article>
             </div>
 
-            <!-- Repositories, as a list rather than as cards pretending to be projects. -->
-            <div class="also-shipped">
-                <h3>Also shipped</h3>
+            <!-- Local exercises with separate links to the source and related work. -->
+            <div class="also-shipped" id="projects">
+                <h3>Try the projects</h3>
+                <p>Seven decisions, each based on a fictional case. Pick one and check your reasoning against the evidence.</p>
                 <ul class="repo-list">
-                    <li data-repo="soc-defensive-portfolio">
-                        <a href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" target="_blank" rel="noopener">soc-defensive-portfolio</a>
-                        <span>A Python reference pipeline for community threat feeds, defensive case notes and Forage simulations</span>
-                        <span class="repo-live" hidden></span>
-                        <a class="repo-aside" href="portfolio/case-studies/hobby-lobby-misp.html">MISP case study</a>
+                    <li id="project-timing" tabindex="-1" data-repo="authtrail">
+                        <div><strong>AuthTrail</strong><span class="repo-live" hidden></span></div>
+                        <div><p>Three sign-ins fail. The fourth succeeds. Can the timestamps put all four inside ten minutes?</p><a class="p-action" href="exercises/timing.html">Check the timeline <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/authtrail" aria-label="GitHub · AuthTrail" target="_blank" rel="noopener">GitHub</a></div>
                     </li>
-                    <li data-repo="authtrail">
-                        <a href="https://github.com/chima-ukachukwu-sec/authtrail" target="_blank" rel="noopener">authtrail</a>
-                        <span>Local-first OpenSSH authentication log analysis. Five deterministic rules cover repeated failed authentication, username enumeration, privileged-account activity and success-after-failure, and every finding cites the log lines that produced it. Windowed rules stay silent when chronology cannot be established rather than inventing certainty. Processing happens in the browser. Vitest suite and GitHub Actions CI</span>
-                        <span class="repo-live" hidden></span>
+                    <li id="project-scores" tabindex="-1" data-repo="ai-evaluation-safety-portfolio">
+                        <div><strong>AI Evaluation</strong><span class="repo-live" hidden></span></div>
+                        <div><p>Swap two scores. One measure of reviewer agreement stays the same. Why does the other drop?</p><a class="p-action" href="exercises/scores.html">Swap the scores <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" aria-label="GitHub · AI Evaluation" target="_blank" rel="noopener">GitHub</a></div>
                     </li>
-                    <li data-repo="phishtrace">
-                        <a href="https://github.com/chima-ukachukwu-sec/phishtrace" target="_blank" rel="noopener">phishtrace</a>
-                        <span>Email header analysis: display-name spoofing, lookalike and homoglyph domains, Reply-To mismatch, then a drafted incident report. A portfolio project rather than a production mail control, and its README says so: the scoring is a language model's judgement, it moves between runs, and there is no measured false-positive rate</span>
-                        <span class="repo-live" hidden></span>
+                    <li id="project-feeds" tabindex="-1" data-repo="soc-defensive-portfolio">
+                        <div><strong>SOC Feed Lab</strong><span class="repo-live" hidden></span></div>
+                        <div><p>One threat feed times out. The job still reports success. What would you tell the next analyst?</p><a class="p-action" href="exercises/feeds.html">Run the simulation <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" aria-label="GitHub · SOC Feed Lab" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="portfolio/case-studies/hobby-lobby-misp.html" aria-label="MISP case study · SOC Feed Lab">MISP case study</a></div>
                     </li>
-                    <li data-repo="ai-red-teaming-frameworks">
-                        <a href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks" target="_blank" rel="noopener">ai-red-teaming-frameworks</a>
-                        <span>Jailbreak taxonomy grouped by mechanism, with a deterministic classifier in Python and JavaScript</span>
-                        <span class="repo-live" hidden></span>
-                        <a class="repo-aside" href="portfolio/case-studies/ai-red-teaming-frameworks.html">Case study</a>
+                    <li id="project-moon" tabindex="-1" data-repo="ai-red-teaming-frameworks">
+                        <div><strong>AI Red Teaming</strong><span class="repo-live" hidden></span></div>
+                        <div><p>A teacher asks about the Moon. My classifier flags two phrases. Would you block the lesson?</p><a class="p-action" href="exercises/moon.html">Inspect the matches <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks" aria-label="GitHub · AI Red Teaming" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="portfolio/case-studies/ai-red-teaming-frameworks.html" aria-label="Case study · AI Red Teaming">Case study</a></div>
                     </li>
-                    <li data-repo="ai-evaluation-safety-portfolio">
-                        <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" target="_blank" rel="noopener">ai-evaluation-safety-portfolio</a>
-                        <span>Rubric validation, evaluator agreement and independent examples</span>
-                        <span class="repo-live" hidden></span>
+                    <li id="project-reply" tabindex="-1" data-repo="phishtrace">
+                        <div><strong>PhishTrace</strong><span class="repo-live" hidden></span></div>
+                        <div><p>The museum wrote to you. Your reply goes to a different address. Is that enough to call it phishing?</p><a class="p-action" href="exercises/reply.html">Check the directory <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/phishtrace" aria-label="GitHub · PhishTrace" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="https://phishtrace.streamlit.app/" aria-describedby="app-reply" aria-label="Live app · PhishTrace" target="_blank" rel="noopener">Live app</a><small id="app-reply">Use fictional email only. AI analysis may cost money. I haven’t measured the false-positive rate.</small></div>
                     </li>
-                    <li data-repo="adverse-insight">
-                        <a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">adverse-insight, live app</a>
-                        <span>Three chained agents that extract contract clauses, red-team each one for hidden risk, then draft the counter-proposal. Free Streamlit tier, so it sleeps when idle. One click wakes it, about 30 seconds</span>
-                        <span class="repo-live" hidden></span>
-                        <a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/adverse-insight" target="_blank" rel="noopener">Repo</a>
-                        <a class="repo-aside" href="portfolio/case-studies/adverse-insight.html">Case study</a>
+                    <li id="project-zeros" tabindex="-1" data-repo="adverse-insight">
+                        <div><strong>Adverse Insight</strong><span class="repo-live" hidden></span></div>
+                        <div><p>A contract clause scores zero in three risk categories. What did the review miss?</p><a class="p-action" href="exercises/zeros.html">Read the clause <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/adverse-insight" aria-label="GitHub · Adverse Insight" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="portfolio/case-studies/adverse-insight.html" aria-label="Case study · Adverse Insight">Case study</a><a class="repo-aside" href="https://adverse-insight.streamlit.app/" aria-describedby="app-zeros" aria-label="Live app · Adverse Insight" target="_blank" rel="noopener">Live app</a><small id="app-zeros">The saved example is free to explore. The app may take a moment to wake up.</small></div>
+                    </li>
+                    <li id="project-dispatch" tabindex="-1" data-repo="textsight">
+                        <div><strong>TextSight</strong><span class="repo-live" hidden></span></div>
+                        <div><p>The driver has two minutes left. The extracted text says “Ready.” Would you release the shipment?</p><a class="p-action" href="exercises/dispatch.html">Open the dispatch slip <span aria-hidden="true">→</span></a></div>
+                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/textsight" aria-label="GitHub · TextSight" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="https://textsight.streamlit.app/" aria-describedby="app-dispatch" aria-label="Live app · TextSight" target="_blank" rel="noopener">Live app</a><small id="app-dispatch">Try the fictional dispatch slip without uploading a file.</small></div>
                     </li>
                 </ul>
                 <a href="https://github.com/chima-ukachukwu-sec" class="track-link" target="_blank" rel="noopener">
