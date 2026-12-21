@@ -16,17 +16,17 @@
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, AI Security Analyst and Red Teamer">
+    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, Cybersecurity Analyst, Security Operations and AI Evaluation">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
 
     <link rel="canonical" href="https://chimaukachukwu.com/portfolio/case-studies/hobby-lobby-misp.html">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -37,6 +37,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <!-- JSON-LD Article schema -->
@@ -92,18 +96,46 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary">
     <div class="nav-container">
         <a href="../../index.html" class="nav-logo">CU<span class="accent">.</span></a>
         <!-- build:nav -->
-        <ul class="nav-menu">
-            <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
-            <li><a href="../../lab/index.html" class="nav-link">Lab</a></li>
-            <li><a href="../../blog/index.html" class="nav-link">Writing</a></li>
-            <li><a href="../../index.html#about" class="nav-link">About</a></li>
-            <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
-            <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-        </ul>
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
+                <li><a href="../../lab/index.html" class="nav-link">Lab</a></li>
+                <li><a href="../../blog/index.html" class="nav-link">Writing</a></li>
+                <li><a href="../../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
         <!-- /build:nav -->
     </div>
 </nav>
@@ -135,9 +167,9 @@
 
             <h2>The problem</h2>
 
-            <p>Hobby Lobby's Corporate Information Systems Network Security team had <a href="https://www.misp-project.org/" target="_blank" rel="noopener">MISP</a> (Malware Information Sharing Platform) available but no standardized deployment pattern, no automated community-feed ingestion, and no documented onboarding for new contributors. Threat intelligence is a force-multiplier that's only as good as how reliably it gets operationalized. When analysts pull indicators manually and only when they remember to, the value is barely above zero.</p>
+            <p>My project with Hobby Lobby's Corporate Information Systems Network Security team centered on MISP (Malware Information Sharing Platform), an open-source platform for collecting and sharing threat indicators. Threat intelligence is only as good as how reliably it gets operationalized. Indicators that depend on someone remembering to fetch them arrive late or not at all.</p>
 
-            <p>The team needed three things:</p>
+            <p>The work had three goals:</p>
 
             <ul>
                 <li>A reproducible MISP deployment that didn't require tribal knowledge to spin up</li>
@@ -149,9 +181,9 @@
 
             <h2>Why this internship mattered to me</h2>
 
-            <p>This was my first time doing security work in a large enterprise environment. My background up to that point was Microsoft 365 administration, IT support, and lab-based offensive practice (TryHackMe, Hack The Box, the usual). What I needed, and what every entry-level cybersecurity candidate needs but rarely gets, was time inside a working SOC, on real infrastructure, with real signals.</p>
+            <p>This was my first time doing security work in a large enterprise environment. My background up to that point was IT support, systems and Microsoft 365 administration, and lab practice on TryHackMe. What I needed, and what every entry-level cybersecurity candidate needs but rarely gets, was time with a working security team, on real infrastructure, with real signals.</p>
 
-            <p>Working embedded with the Network Security team, I got to see things you can't learn from a course: how alerts actually get prioritized when a dozen fire at once, what "tuning" a detection looks like in production, how analysts decide when something is a real threat versus benign noise that happens to look suspicious. The MISP project was important; the daily proximity to working analysts was where most of the learning happened.</p>
+            <p>Alongside the MISP work, I triaged alerts and reviewed logs in Splunk Enterprise Security with the Network Security team, ran Nessus scans and contributed to security architecture reviews. The MISP project was important. Working next to analysts was where much of the learning happened.</p>
 
             <h2>What I built</h2>
 
@@ -168,7 +200,7 @@
                         storage sits a governance decision: which feeds to trust, what to
                         auto-ingest versus flag for analyst review. Indicators land in a
                         containerised MISP instance running server, database and cache under
-                        Docker Compose. Analysts consume from Splunk. The link from MISP into
+                        Docker Compose. Analysts work in Splunk. The link from MISP into
                         Splunk is drawn dashed because it was designed but never built, which is
                         the gap named in the lessons below.</desc>
 
@@ -238,6 +270,13 @@
                         dashed = designed, never built
                     </text>
                 </svg>
+                <ol>
+                    <li><strong>Untrusted input.</strong> CIRCL OSINT, abuse.ch (URLhaus, ThreatFox), AlienVault OTX and others.</li>
+                    <li><strong>Scheduled ingestion in Python.</strong> Per-source schema, rate limit and error handling. A partial feed failure does not take down the run.</li>
+                    <li><strong>Governance decision.</strong> Which feeds to trust, and what to auto-ingest or flag for review. The judgment problem, not the engineering one.</li>
+                    <li><strong>MISP under Docker Compose.</strong> Server, database and cache, stood up with one command.</li>
+                    <li><strong>Splunk triage, where analysts live.</strong> The link from MISP into Splunk was designed and never built.</li>
+                </ol>
                 <figcaption>The pipeline, and the part of it I got wrong. Indicators flowed from
                     community feeds into a containerised MISP, but the link into Splunk stayed a
                     design intention. Analysts spent their day in Splunk, so intel that needed a
@@ -249,9 +288,9 @@
 
             <h3>1. Containerized deployment</h3>
 
-            <p>Rebuilt the MISP environment as a Docker-Compose-based deployment: MISP server, database, cache, all wired together with a single command. Configuration that had previously lived in someone's head moved into a checked-in template file and a documented setup process.</p>
+            <p>Rebuilt the MISP environment as a Docker-Compose-based deployment: MISP server, database, cache, all wired together with a single command. Configuration moved into a checked-in template file and a documented setup process.</p>
 
-            <p>The win wasn't speed. The win was <em>repeatability</em>. The team could spin up a clean instance for testing in minutes, and rolling back a broken change was trivial. Before, both of those operations were "ask the person who set it up."</p>
+            <p>The win wasn't speed. The win was <em>repeatability</em>. A clean instance could be rebuilt from the same files, and backing out a bad change meant going back to the last good version.</p>
 
             <h3>2. Feed ingestion automation</h3>
 
@@ -274,7 +313,7 @@
                 <li>Docker, Docker-Compose</li>
                 <li>Python (<code>requests</code>, <code>pymisp</code>)</li>
                 <li>Linux (Ubuntu)</li>
-                <li>Splunk (downstream consumer of MISP indicators)</li>
+                <li>Splunk Enterprise Security for alert triage. The proposed MISP integration was not implemented.</li>
                 <li>Bash for scheduling and orchestration glue</li>
             </ul>
 
@@ -284,7 +323,7 @@
 
             <p><strong>Documentation was not a separate task. It was the work.</strong> I'd thought of docs as "the writeup at the end." In practice, every time I documented something, I found a design decision that didn't survive being written down. Good docs forced me to make better choices in the implementation. The docs were the spec, not the postmortem.</p>
 
-            <p><strong>SOC analysts care about different things than security researchers do.</strong> I came in with a researcher's mindset: novel techniques, sophisticated attack chains, interesting findings. The SOC team cared about: was the alert reproducible, what's the false-positive rate, what's the runbook, can the next-shift analyst pick it up at 3am. That's a different value system, and learning it changed how I think about security work, and is a big part of why I now write about <a href="../../blog/posts/the-bridge.html">the bridge between SOC and AI red teaming</a>.</p>
+            <p><strong>SOC analysts care about different things than security researchers do.</strong> I arrived drawn to novel techniques and interesting findings. Working next to analysts taught me to ask different questions: can the alert be reproduced, what is the false-positive rate, what is the runbook, can the next shift pick it up at 3am? That changed how I think about security work, and it is a big part of why I now write about the bridge between SOC and AI red teaming.</p>
 
             <h2>What I'd do differently</h2>
 
@@ -292,13 +331,13 @@
 
             <p><strong>Per-feed reliability scoring.</strong> Some community feeds are higher signal-to-noise than others. The current ingestion treats them all equally. A scoring system that tracked per-feed signal quality over time and adjusted ingestion priority accordingly would be a real upgrade.</p>
 
-            <p><strong>Tighter integration with Splunk.</strong> I designed for MISP-as-source-of-truth, but in practice analysts spent most of their time in Splunk. A closer integration, surfacing MISP context inline on Splunk alerts via lookups, would have meant the threat intel I was ingesting actually got used in real triage, not just sat there waiting to be queried.</p>
+            <p><strong>Integration with Splunk.</strong> I designed for MISP-as-source-of-truth, but in practice analysts spent most of their time in Splunk. A closer integration, surfacing MISP context inline on Splunk alerts via lookups, would have meant the threat intel I was ingesting actually got used in real triage, not just sat there waiting to be queried.</p>
 
             <h2>Outcome</h2>
 
             <p>By the end of the internship: a reproducible MISP environment with daily auto-updated indicators from a curated set of community feeds, plus documentation that the next contributor could actually use. I presented the work to senior IT staff at the end-of-internship review.</p>
 
-            <p>The bigger outcome was personal. Four months embedded with a working SOC taught me what I had been trying to learn from books and labs for two years: what security operations actually look like when production is on the line. The technical skills (Splunk, MISP, Docker, Python automation) transferred cleanly into my next chapter of work in AI security and adversarial evaluation. The <em>operational</em> skills are the ones I rely on most: triage discipline, runbook thinking, and how to write a detection that survives a real shift.</p>
+            <p>The bigger outcome was personal. Four months with a security team showed me what I had been trying to learn from coursework and labs: what security operations look like on real systems. The technical skills (Splunk, MISP, Docker, Python automation) carried into what I have done since. The habits I rely on most are triage discipline, writing the runbook, and asking where a finding will actually be seen.</p>
 
             <h2>Where this fits</h2>
 
@@ -310,7 +349,7 @@
 
         <footer class="post-footer">
             <p class="post-author-card">
-                <strong>Chima Anthony Ukachukwu</strong> is an AI Security Analyst &amp; Red Teamer based in Oklahoma City. He runs adversarial testing against frontier LLMs, automates SOC threat intelligence, and is currently open to AI security and SOC analyst roles.
+                <strong>Chima Anthony Ukachukwu</strong> is a cybersecurity analyst based in Oklahoma City. He automated threat intelligence feeds during a 2024 SOC internship, and his independent AI evaluation work examines how language models and agents handle instructions and use tools. He is open to SOC, security analyst and AI security roles.
                 <br><br>
                 <a href="../../index.html#contact">Get in touch →</a> · <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener">GitHub</a>
             </p>
@@ -330,7 +369,7 @@
     <div class="footer-container">
         <div class="footer-brand">
             <span class="footer-logo">CU<span class="accent">.</span></span>
-            <p>AI Security Analyst &amp; Red Teamer</p>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
         </div>
         <!-- build:footer-links -->
         <div class="footer-links">

@@ -1,34 +1,27 @@
-/* ============================================
-   PORTFOLIO: CHIMA UKACHUKWU
-   AI Security Analyst & Red Teamer
-   Dark Theme — Cybersecurity Aesthetic
-   Zero External Icon Dependencies
-   ============================================ */
+/* PORTFOLIO: CHIMA UKACHUKWU
+   Flat charcoal and one sage accent, plus three light themes. No icon dependencies. */
 
 /* ---------- CSS VARIABLES ---------- */
 :root {
-    --bg-primary: #0a0e14;
-    --bg-secondary: #0f1419;
-    --bg-tertiary: #151b23;
-    --bg-card: #161c24;
-    --border-color: #1e293b;
-    --border-hover: #2d3a4a;
-    
-    --text-primary: #e6edf3;
-    --text-secondary: #8b949e;
-    --text-muted: #8a94a0;  /* WCAG AA: 6.0:1 on bg-secondary, 5.6:1 on bg-card */
-    
-    /* Palette — raw values. Prefer the semantic roles below at point of use. */
-    --accent-primary: #00d4aa;
-    --accent-secondary: #00a3ff;
-    --accent-danger: #f85149;
-    --accent-warning: #d2991d;
-    --accent-purple: #a371f7;
-    --accent-success: #3fb950;
+    --bg-primary: #191b1c;
+    --bg-secondary: #1e2021;
+    --bg-tertiary: #292c2d;
+    --bg-card: #232627;
+    --border-color: #424748;
+    --border-hover: #858e8a;
 
-    /* Semantic roles — what a color *means*, not what it looks like. Splitting
-       these apart is what makes a second theme possible later: one accent is
-       currently doing brand, interaction, focus and status all at once. */
+    --text-primary: #f4f1e9;
+    --text-secondary: #c3c7c4;
+    --text-muted: #a7afac;
+
+    --accent-primary: #b6cabb;
+    --accent-secondary: #b5c8d6;
+    --accent-danger: #f2a59d;
+    --accent-warning: #e1c189;
+    --accent-purple: #c7bad3;
+    --accent-success: #b0d1b5;
+
+    /* Semantic roles: what a colour means. Each theme moves the palette beneath them. */
     --color-brand: var(--accent-primary);
     --color-interactive: var(--accent-primary);
     --color-focus: var(--accent-primary);
@@ -37,38 +30,50 @@
     --color-status-error: var(--accent-danger);
     --color-link: var(--accent-secondary);
 
-    --gradient-primary: linear-gradient(135deg, #00d4aa 0%, #00a3ff 100%);
-    --gradient-danger: linear-gradient(135deg, #f85149 0%, #ff7b72 100%);
-    --gradient-purple: linear-gradient(135deg, #a371f7 0%, #7c3aed 100%);
-    --gradient-dark: linear-gradient(135deg, #0f1419 0%, #151b23 100%);
-    
+    /* Tint channels: rgb(var(--accent-rgb) / 0.1) follows the theme; rgba() would not. */
+    --accent-rgb: 182 202 187;
+    --link-rgb: 181 200 214;
+    --danger-rgb: 242 165 157;
+    --ok-rgb: 63 185 80;
+    --warn-rgb: 210 153 29;
+    --wash-rgb: 255 255 255;
+    --scrim-rgb: 25 27 28;
+    --color-ok-strong: #3fb950;
+    --color-ok-text: #7ee787;
+    --color-warn-text: #e3b341;
+    --risk-critical: #ff4d6d;
+    --risk-high: #ff8e3c;
+    --risk-medium: #ffc857;
+
+    --reading-measure: 650px;
+    --text-reading: var(--text-3xl);
+
+    /* The one serif, homepage headline only: Georgia or a platform serif. Nothing downloads. */
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-    /* ---- TYPE SCALE ----
-       Every font-size on the site is chosen from this set. Sizes are named by
-       role rather than by number so they survive a future rescale. */
-    --text-3xs:  0.625rem;   /* 10px — badges */
-    --text-2xs:  0.6875rem;  /* 11px — dense metadata */
-    --text-xs:   0.75rem;    /* 12px — tags, chips */
-    --text-sm:   0.8125rem;  /* 13px — supporting UI text */
-    --text-md:   0.875rem;   /* 14px — default UI text */
-    --text-base: 0.9375rem;  /* 15px — dense body */
-    --text-lg:   1rem;       /* 16px — body */
-    --text-xl:   1.0625rem;  /* 17px — long-form reading */
-    --text-2xl:  1.125rem;   /* 18px */
-    --text-3xl:  1.25rem;    /* 20px */
-    --text-4xl:  1.5rem;     /* 24px */
-    --text-5xl:  1.75rem;    /* 28px */
-    --text-6xl:  2rem;       /* 32px */
-    --text-7xl:  2.375rem;   /* 38px */
+    /* ---- TYPE SCALE ---- Every font-size, named by role so a rescale is safe. */
+    --text-3xs:  0.625rem;   /* badges */
+    --text-2xs:  0.6875rem;  /* dense metadata */
+    --text-xs:   0.75rem;    /* tags, chips */
+    --text-sm:   0.8125rem;  /* supporting UI text */
+    --text-md:   0.875rem;   /* default UI text */
+    --text-base: 0.9375rem;  /* dense body */
+    --text-lg:   1rem;       /* body */
+    --text-xl:   1.0625rem;  /* long-form reading */
+    --text-2xl:  1.125rem;
+    --text-3xl:  1.25rem;
+    --text-4xl:  1.5rem;
+    --text-5xl:  1.75rem;
+    --text-6xl:  2rem;
+    --text-7xl:  2.375rem;
 
-    /* Display sizes interpolate instead of stepping at a breakpoint. Each
-       clamp preserves the previous fixed sizes at its endpoints. */
-    --text-display-hero: clamp(2.125rem, 1.1rem + 4.4vw, 3.5rem);   /* 34 → 56 */
-    --text-display-lg:   clamp(1.75rem, 1.35rem + 1.9vw, 2.4rem);   /* 28 → 38 */
-    --text-display-md:   clamp(1.6rem, 1.35rem + 1.2vw, 2rem);      /* 26 → 32 */
-    --text-display-sm:   clamp(1.6rem, 1.2rem + 1.9vw, 2.2rem);     /* 26 → 35 */
+    /* Display sizes interpolate, keeping the old fixed sizes at each endpoint. */
+    --text-display-hero: clamp(2.125rem, 1.1rem + 4.4vw, 3.5rem);
+    --text-display-lg:   clamp(1.75rem, 1.35rem + 1.9vw, 2.4rem);
+    --text-display-md:   clamp(1.6rem, 1.35rem + 1.2vw, 2rem);
+    --text-display-sm:   clamp(1.6rem, 1.2rem + 1.9vw, 2.2rem);
 
     /* ---- SPACING SCALE ---- 4pt grid. */
     --space-1:  2px;
@@ -88,9 +93,7 @@
     --space-15: 100px;
     --space-16: 120px;
 
-    /* ---- MOTION ----
-       Rule of thumb: anything the user triggers resolves within --duration-base.
-       Entrances may take --duration-slow; nothing else should. */
+    /* ---- MOTION ---- User actions finish within --duration-base; only entrances take --duration-slow. */
     --duration-fast: 120ms;
     --duration-base: 200ms;
     --duration-slow: 400ms;
@@ -99,38 +102,79 @@
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
     --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
 
-    /* ---- BREAKPOINTS ----
-       Reference values only (CSS can't use vars in media queries). Two
-       breakpoints, used everywhere, so components never reflow at different
-       moments from each other. */
+    /* ---- BREAKPOINTS ---- Two, used everywhere, so components reflow together. Media queries cannot use vars. */
     /* --bp-md: 768px;  --bp-lg: 1100px; */
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.6);
-    --shadow-glow: 0 0 20px rgba(0, 212, 170, 0.15);
-    --shadow-glow-blue: 0 0 20px rgba(0, 163, 255, 0.15);
-    
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+
     --transition-fast: var(--duration-fast) var(--ease-out);
     --transition-base: var(--duration-base) var(--ease-out);
     --transition-slow: var(--duration-slow) var(--ease-out);
     
     --container-max: 1200px;
-    --nav-height: 70px;
+    --nav-height: max(70px, 2.5rem);   /* grows with enlarged text */
+}
+
+/* ---------- APPEARANCE ----------
+   Charcoal is :root; the others change colour tokens only. js/lib/nav.js sets
+   data-theme from a validated preference. */
+:root[data-theme="porcelain"], :root[data-theme="linen"], :root[data-theme="research"] {
+    --accent-secondary: var(--accent-primary);
+    --link-rgb: var(--accent-rgb);
+    --accent-danger: #a3271c; --accent-warning: #7a4a00; --accent-purple: #5b3e8a; --accent-success: #1b6b3a;
+    --danger-rgb: 163 39 28; --ok-rgb: 27 107 58; --warn-rgb: 122 74 0; --scrim-rgb: 18 36 60;
+    --color-ok-strong: var(--accent-success); --color-ok-text: var(--accent-success); --color-warn-text: var(--accent-warning);
+    --risk-critical: #a3271c; --risk-high: #8a3f00; --risk-medium: #7a5a00;
+}
+:root[data-theme="porcelain"] {
+    --bg-primary: #f6f8fb; --bg-secondary: #eef2f7; --bg-tertiary: #e4eaf2; --bg-card: #ffffff;
+    --border-color: #cdd6e2; --border-hover: #5b6f86;
+    --text-primary: #12243c; --text-secondary: #283b50; --text-muted: #485e76;
+    --accent-primary: #154fbc; --accent-rgb: 21 79 188; --wash-rgb: 18 36 60;
+}
+:root[data-theme="linen"] {
+    --bg-primary: #faf7f0; --bg-secondary: #f3eee3; --bg-tertiary: #eae3d3; --bg-card: #fffdf9;
+    --border-color: #d9d1bf; --border-hover: #62726f;
+    --text-primary: #182e32; --text-secondary: #2f4143; --text-muted: #4b6463;
+    --accent-primary: #00685f; --accent-rgb: 0 104 95; --wash-rgb: 24 46 50;
+}
+:root[data-theme="research"] {
+    --bg-primary: #edf3fa; --bg-secondary: #e3ecf6; --bg-tertiary: #d8e4f1; --bg-card: #f9fbff;
+    --border-color: #c4d2e4; --border-hover: #53688a;
+    --text-primary: #101e38; --text-secondary: #253b59; --text-muted: #405879;
+    --accent-primary: #213fba; --accent-rgb: 33 63 186; --wash-rgb: 16 30 56;
+}
+
+/* Exhibits stay navy in light themes. Roles are restated: a var() in :root resolves at :root. */
+@media screen {
+    :root[data-theme] :is(.terminal-wrapper, .hero-probe, .sim-chat-col, .ctf-stage, .demo-input) {
+        color-scheme: dark;
+        --bg-primary: #142441; --bg-secondary: #1a2e52; --bg-tertiary: #223963; --bg-card: #1a2e52;
+        --border-color: #3a527f; --border-hover: #7d95c4;
+        --text-primary: #dce8ff; --text-secondary: #c3d3f0; --text-muted: #a4b8de;
+        --accent-primary: #a9c8ff; --accent-secondary: #a9c8ff; --accent-danger: #f2a59d;
+        --accent-warning: #e1c189; --accent-purple: #c7bad3; --accent-success: #9fdcae;
+        --accent-rgb: 169 200 255; --link-rgb: 169 200 255; --wash-rgb: 255 255 255;
+        --danger-rgb: 242 165 157; --ok-rgb: 95 208 120; --warn-rgb: 225 193 137;
+        --color-ok-strong: #5fd078; --color-ok-text: #7ee787; --color-warn-text: #e3b341;
+        --color-brand: var(--accent-primary); --color-interactive: var(--accent-primary);
+        --color-focus: var(--accent-primary); --color-link: var(--accent-secondary);
+        --color-status-ok: var(--accent-success); --color-status-warn: var(--accent-warning);
+        --color-status-error: var(--accent-danger);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+    }
 }
 
 /* ---------- SELF-HOSTED FONTS ----------
-   Variable fonts: one file per family covers every weight the site uses, which
-   is fewer bytes than the six static Inter weights the Google Fonts link used
-   to request. Only the `latin` subset ships — a scan of every page found zero
-   characters needing latin-ext, and that subset alone was 94KB.
-
-   Box-drawing glyphs in the terminal art fall outside this subset and resolve
-   to the system monospace, exactly as they did when the fonts were remote. */
+   One variable file per family, latin only (latin-ext alone was 94KB).
+   Terminal box-drawing glyphs fall back to the system monospace. */
 
 @font-face {
     font-family: 'Inter';
@@ -181,6 +225,16 @@ ul {
     list-style: none;
 }
 
+/* Headings break long words at large text rather than push the page sideways. */
+h1, h2, h3, h4 { overflow-wrap: anywhere; text-wrap: balance; }
+
+/* The browser's default monospace is a slab serif on some systems. */
+code,
+kbd {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+}
+
 /* ---------- ACCESSIBILITY: SKIP LINK + FOCUS ---------- */
 .skip-link {
     position: absolute;
@@ -204,8 +258,7 @@ ul {
     outline-offset: 2px;
 }
 
-/* Visible focus ring for keyboard navigation across all interactive elements.
-   Uses :focus-visible so mouse clicks don't trigger the ring — only keyboard. */
+/* Keyboard focus ring everywhere; :focus-visible keeps it off mouse clicks. */
 :focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 3px;
@@ -219,7 +272,6 @@ ul {
     outline: none;
 }
 
-/* Screen-reader-only utility */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -238,24 +290,17 @@ img {
 }
 
 /* ---------- MOTION UTILITIES ----------
-   Reveal state is expressed as classes rather than inline styles, and the
-   hidden state is only applied by JS when an IntersectionObserver exists to
-   undo it — so a script failure can never leave content invisible. */
+   JS hides content only when an IntersectionObserver can reveal it, so a failure hides nothing. */
 .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(24px);
+    transform: none;
     transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
 }
 
-.reveal-on-scroll.is-revealed,
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    10%, 50%, 90% { transform: translateX(-6px); }
-    30%, 70% { transform: translateX(6px); }
-}
-
-.shake {
-    animation: shake var(--duration-slow) var(--ease-in-out);
+/* A stray comma once folded this into the @keyframes below, leaving cards at opacity 0. */
+.reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: none;
 }
 
 @keyframes btn-spin {
@@ -287,22 +332,19 @@ img {
 
 /* ---------- SELECTION ---------- */
 ::selection {
-    background: rgba(0, 212, 170, 0.3);
+    background: rgb(var(--accent-rgb) / 0.3);
     color: var(--text-primary);
 }
 
-/* ============================================
-   NAVIGATION
-   ============================================ */
+/* ---------- NAVIGATION ---------- */
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
+    display: grid;
     width: 100%;
-    height: var(--nav-height);
-    background: rgba(10, 14, 20, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    min-height: var(--nav-height);
+    background: var(--bg-primary);
     border-bottom: 1px solid var(--border-color);
     z-index: 1000;
     transition: var(--transition-base);
@@ -314,17 +356,18 @@ img {
 }
 
 .nav-container {
+    width: 100%;
+    min-width: 0;
     max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 var(--space-8);
-    height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 .nav-logo {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-size: var(--text-4xl);
     font-weight: 700;
     color: var(--text-primary);
@@ -335,10 +378,30 @@ img {
     color: var(--accent-primary);
 }
 
+/* Popover: no script on phones. Elsewhere, reset [popover] so the list sits in the bar. */
+.nav-panel {
+    display: contents;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+    color: inherit;
+}
+
 .nav-menu {
     display: flex;
+    align-items: center;
     gap: var(--space-9);
+    margin: 0;
+    padding: 0;
 }
+
+.nav-scrim { display: none; }
 
 .nav-link {
     font-size: var(--text-md);
@@ -356,7 +419,7 @@ img {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--gradient-primary);
+    background: var(--color-interactive);
     border-radius: 1px;
     transition: width var(--transition-base);
 }
@@ -371,11 +434,15 @@ img {
     width: 100%;
 }
 
-/* Mobile Toggle */
 .nav-toggle {
     display: none;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: var(--space-2);
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: calc(-1 * var(--space-5));
     cursor: pointer;
     padding: var(--space-2);
     background: transparent;
@@ -391,99 +458,117 @@ img {
     transition: var(--transition-base);
 }
 
-.nav-toggle.active .bar:nth-child(1) {
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
     transform: rotate(45deg) translate(5px, 5px);
 }
 
-.nav-toggle.active .bar:nth-child(2) {
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
     opacity: 0;
 }
 
-.nav-toggle.active .bar:nth-child(3) {
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
     transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* ============================================
-   HERO SECTION
-   ============================================ */
+/* ---------- HERO SECTION ---------- */
 .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: var(--space-16) var(--space-8) var(--space-14);
-    overflow: hidden;
+    padding: calc(var(--nav-height) + var(--space-13)) 0 var(--space-13);
 }
 
-.hero-bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image: 
-        linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 70%);
-}
-
-/* One shared left edge for the whole hero. Centred text above a left-aligned
-   probe card read as two competing alignments rather than one composition. */
 .hero-container {
-    max-width: 940px;
-    text-align: left;
-    position: relative;
-    z-index: 1;
+    max-width: var(--container-max);
+    padding: 0 var(--space-8);
+    margin: 0 auto;
 }
 
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    background: rgba(0, 212, 170, 0.08);
-    border: 1px solid rgba(0, 212, 170, 0.2);
-    color: var(--accent-primary);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    padding: var(--space-4) var(--space-7);
-    border-radius: 50px;
-    margin-bottom: var(--space-9);
-    letter-spacing: 0.5px;
+.hero-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    column-gap: var(--space-13);
+    align-content: start;
+    align-items: start;
 }
 
-.pulse-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--accent-primary);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
+.hero-intro > :not(.hero-portrait) { grid-column: 1; }
+
+.hero-portrait {
+    grid-column: 2;
+    grid-row: 1 / 6;
+    align-self: center;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.3); }
+.hero-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
 }
+
+.hero-identity {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+}
+
+.hero-identity strong { color: var(--text-primary); font-weight: 600; }
 
 .hero-title {
-    margin-bottom: var(--space-6);
+    margin: var(--space-7) 0 var(--space-6);
+    font: 400 var(--text-display-hero)/1.1 var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
 }
 
-.hero-name {
+.hero-fields {
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    text-wrap: pretty;
+}
+
+/* Breaks fall between phrases, never inside one or inside "red-team". */
+.hero-title span,
+.hero-fields span { white-space: nowrap; }
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+}
+
+.hero-evidence {
+    max-width: 66ch;
+    margin-top: var(--space-9);
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--color-interactive);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.hero-evidence a {
     display: block;
-    font-size: var(--text-display-hero);
-    font-weight: 900;
-    letter-spacing: -1.5px;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.1;
+    width: fit-content;
+    color: var(--color-interactive);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-@keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+.hero-details {
+    margin: var(--space-10) 0;
+    padding: var(--space-7) 0;
+    border-block: 1px solid var(--border-color);
+    font-size: var(--text-md);
 }
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-8);
+    color: var(--text-secondary);
+}
+
+.hero-availability { margin-top: var(--space-2); color: var(--color-brand); }
 
 /* Hero CTAs */
 
@@ -506,26 +591,23 @@ img {
 }
 
 .btn-primary {
-    background: var(--gradient-primary);
-    color: #0a0e14;
-    box-shadow: var(--shadow-glow);
+    background: var(--color-interactive);
+    color: var(--bg-primary);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(0, 212, 170, 0.25);
+    background: var(--text-primary);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--wash-rgb) / 0.06);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgb(var(--wash-rgb) / 0.1);
     border-color: var(--border-hover);
-    transform: translateY(-2px);
 }
 
 .btn-card {
@@ -533,9 +615,9 @@ img {
     align-items: center;
     gap: var(--space-4);
     padding: var(--space-5) var(--space-7);
-    background: rgba(0, 212, 170, 0.08);
+    background: rgb(var(--accent-rgb) / 0.08);
     color: var(--accent-primary);
-    border: 1px solid rgba(0, 212, 170, 0.2);
+    border: 1px solid rgb(var(--accent-rgb) / 0.2);
     border-radius: var(--radius-sm);
     font-size: var(--text-md);
     font-weight: 600;
@@ -548,24 +630,15 @@ img {
 }
 
 .btn-card:hover {
-    background: rgba(0, 212, 170, 0.15);
-    border-color: rgba(0, 212, 170, 0.4);
+    background: rgb(var(--accent-rgb) / 0.15);
+    border-color: rgb(var(--accent-rgb) / 0.4);
 }
 
 /* Hero Stats */
 
-/* Text-style stat (e.g., "M.S.") rendered slightly smaller so it visually balances the numeric stats */
+/* A text stat ("M.S.") sits smaller to balance the numbers. */
 
-/* Scroll Indicator */
-
-@keyframes float {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-8px); }
-}
-
-/* ============================================
-   SECTION COMMONS
-   ============================================ */
+/* ---------- SECTION COMMONS ---------- */
 section {
     padding: var(--space-15) var(--space-8);
 }
@@ -590,9 +663,7 @@ section {
     max-width: 560px;
 }
 
-/* ============================================
-   ABOUT SECTION
-   ============================================ */
+/* ---------- ABOUT SECTION ---------- */
 .about {
     background: var(--bg-secondary);
 }
@@ -626,25 +697,14 @@ section {
     font-weight: 600;
 }
 
-/* About Image */
+/* About facts */
 .about-image-wrapper {
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
 }
 
-.about-profile-img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 7 / 8;
-    object-fit: cover;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-}
-
-/* ============================================
-   EXPERTISE SECTION
-   ============================================ */
+/* ---------- EXPERTISE SECTION ---------- */
 .expertise {
     background: var(--bg-primary);
 }
@@ -676,16 +736,15 @@ section {
 }
 
 .expertise-card.defensive::before {
-    background: var(--gradient-primary);
+    background: var(--color-interactive);
 }
 
 .expertise-card.offensive::before {
-    background: var(--gradient-danger);
+    background: var(--color-status-error);
 }
 
 .expertise-card:hover {
     border-color: var(--border-hover);
-    transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
 }
 
@@ -704,12 +763,12 @@ section {
 }
 
 .expertise-card.defensive .card-icon {
-    background: rgba(0, 212, 170, 0.1);
+    background: rgb(var(--accent-rgb) / 0.1);
     color: var(--accent-primary);
 }
 
 .expertise-card.offensive .card-icon {
-    background: rgba(248, 81, 73, 0.1);
+    background: rgb(var(--danger-rgb) / 0.1);
     color: var(--accent-danger);
 }
 
@@ -727,8 +786,7 @@ section {
     margin-bottom: var(--space-8);
 }
 
-/* The check-mark SVG that used to mark each item was duplicated eight times in
-   the markup; a border does the same job with none of the bytes. */
+/* A border marks each item; the old check-mark SVG was repeated eight times. */
 .expertise-list li {
     display: flex;
     flex-direction: column;
@@ -737,8 +795,8 @@ section {
     border-left: 2px solid var(--border-color);
 }
 
-.expertise-card.defensive .expertise-list li { border-left-color: rgba(0, 212, 170, 0.35); }
-.expertise-card.offensive .expertise-list li { border-left-color: rgba(0, 163, 255, 0.35); }
+.expertise-card.defensive .expertise-list li { border-left-color: rgb(var(--accent-rgb) / 0.35); }
+.expertise-card.offensive .expertise-list li { border-left-color: rgb(var(--link-rgb) / 0.35); }
 
 .expertise-list li svg {
     flex-shrink: 0;
@@ -777,7 +835,7 @@ section {
     font-size: var(--text-xs);
     padding: var(--space-2) var(--space-5);
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgb(var(--wash-rgb) / 0.04);
     border: 1px solid var(--border-color);
     color: var(--text-muted);
 }
@@ -786,23 +844,20 @@ section {
 
 .bridge-content h3,
 
-/* ============================================
-   PORTFOLIO SECTION
-   ============================================ */
+/* ---------- PORTFOLIO SECTION ---------- */
 .portfolio {
     background: var(--bg-secondary);
 }
 
-/* ============================================
-   CONTACT SECTION
-   ============================================ */
+/* ---------- CONTACT SECTION ---------- */
 .contact {
     background: var(--bg-secondary);
 }
 
 .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr): plain 1fr will not shrink, so a long address widened the page. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-11);
 }
 
@@ -848,18 +903,21 @@ section {
     height: 18px;
 }
 
+.contact-method > div { min-width: 0; }
+
 .contact-method strong {
     display: block;
+    overflow-wrap: anywhere;
     font-size: var(--text-md);
     color: var(--text-primary);
 }
 
 .contact-method span {
+    overflow-wrap: anywhere;
     font-size: var(--text-sm);
     color: var(--text-muted);
 }
 
-/* Contact Form */
 .contact-form-wrapper {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -867,10 +925,25 @@ section {
     padding: var(--space-9);
 }
 
-.contact-form {
+.contact-form,
+.form-fields {
     display: flex;
     flex-direction: column;
     gap: var(--space-7);
+}
+
+.form-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.form-fields:disabled,
+.btn-submit:disabled,
+.btn-submit[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .form-group label {
@@ -886,7 +959,7 @@ section {
     width: 100%;
     padding: var(--space-5) var(--space-6);
     background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-hover);   /* a field's edge is how it is found: 3:1 or better */
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -899,14 +972,25 @@ section {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
     color: var(--text-muted);
-    opacity: 0.6;
+    opacity: 1;
 }
+
+.form-group [aria-invalid="true"] { border-color: var(--color-status-error); }
+
+.field-error {
+    margin-top: var(--space-3);
+    color: var(--color-status-error);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.field-error:empty { display: none; }
 
 .btn-submit {
     width: 100%;
@@ -931,24 +1015,50 @@ section {
     font-size: var(--text-base);
 }
 
-.form-error {
-    margin-top: var(--space-5);
+.form-success:focus { outline: none; }
+
+.form-success .btn { margin-top: var(--space-6); }
+
+.form-status,
+.form-offline {
     padding: var(--space-5) var(--space-6);
-    border: 1px solid var(--accent-danger);
+    border: 1px solid var(--color-status-warn);
     border-radius: var(--radius-sm);
-    background: rgba(248, 81, 73, 0.1);
     color: var(--text-primary);
     font-size: var(--text-md);
-    line-height: 1.5;
+    line-height: 1.6;
+}
+
+/* Stays in the accessibility tree while empty, so screen readers already watch it. */
+.form-status:empty {
+    padding: 0;
+    border: 0;
+    margin-top: calc(-1 * var(--space-7));
+}
+
+.form-status a,
+.form-offline a,
+.form-retry {
+    color: var(--color-interactive);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.form-retry {
+    margin-right: var(--space-2);
+    padding: var(--space-2) 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .hidden {
     display: none;
 }
 
-/* ============================================
-   FOOTER
-   ============================================ */
+/* ---------- FOOTER ---------- */
 .footer {
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
@@ -962,6 +1072,7 @@ section {
 
 .footer-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding-bottom: var(--space-8);
@@ -981,6 +1092,7 @@ section {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-8);
 }
 
@@ -1018,7 +1130,7 @@ section {
 .footer-social a:hover {
     border-color: var(--accent-primary);
     color: var(--accent-primary);
-    background: rgba(0, 212, 170, 0.06);
+    background: rgb(var(--accent-rgb) / 0.06);
 }
 
 .footer-bottom {
@@ -1030,9 +1142,7 @@ section {
     color: var(--text-muted);
 }
 
-/* ============================================
-   INTERACTIVE TERMINAL SECTION
-   ============================================ */
+/* ---------- INTERACTIVE TERMINAL SECTION ---------- */
 .terminal-section {
     background: var(--bg-secondary);
 }
@@ -1044,15 +1154,16 @@ section {
     overflow: hidden;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
-    background: #0d1117;
+    background: var(--bg-primary);
 }
 
 .terminal-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-5);
     padding: var(--space-5) var(--space-6);
-    background: #161b22;
+    background: var(--bg-tertiary);
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -1067,15 +1178,17 @@ section {
     border-radius: 50%;
 }
 
-.dot.close { background: #f85149; }
-.dot.minimize { background: #d2991d; }
-.dot.maximize { background: #3fb950; }
+.dot.close { background: var(--color-status-error); }
+.dot.minimize { background: var(--color-status-warn); }
+.dot.maximize { background: var(--color-status-ok); }
 
 .terminal-title {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--text-muted);
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .terminal-clear-btn {
@@ -1125,8 +1238,7 @@ section {
 
 .ascii-art {
     color: var(--accent-primary);
-    /* Deliberately off the type scale: this is monospace art, not text, and
-       its size is dictated by the glyph grid rather than by hierarchy. */
+    /* Off the type scale on purpose: monospace art sized by its glyph grid. */
     font-size: 0.55rem;
     line-height: 1.1;
     margin-bottom: var(--space-5);
@@ -1162,6 +1274,7 @@ section {
     gap: var(--space-4);
     flex-wrap: wrap;
 }
+.terminal-input-line:focus-within { outline: 2px solid var(--accent-primary); outline-offset: var(--space-2); }
 
 .terminal-prompt {
     color: var(--accent-primary);
@@ -1189,13 +1302,9 @@ section {
 .terminal-output-line {
     padding: var(--space-1) 0;
     animation: fadeInTerm var(--duration-base) var(--ease-out);
-    /* The command templates are authored as monospace layout: newlines separate
-       rows and runs of spaces align the second column. Without pre-wrap the
-       browser collapsed both, so every command rendered as one run-on line and
-       `help` lost its columns. */
+    /* pre-wrap keeps the command templates' rows and columns; without it `help` ran together. */
     white-space: pre-wrap;
-    /* Repo URLs and scanned prompts are long unbroken tokens. Without this they
-       push the terminal wider than its container on narrow screens. */
+    /* Long URLs and prompts wrap instead of widening the terminal. */
     overflow-wrap: anywhere;
 }
 
@@ -1240,13 +1349,10 @@ section {
 }
 
 .terminal-output-line .output-success {
-    color: #3fb950;
+    color: var(--color-ok-strong);
 }
 
-/* Was a run of U+2500 box-drawing characters. Those are not in the latin font
-   subset, so they fell back to a system face with different metrics: the rule
-   broke the monospace grid and overflowed the container on mobile. A border
-   draws the same line, adapts to the container width, and needs no glyph. */
+/* Not U+2500 glyphs: outside the latin subset, they broke the grid on mobile. */
 .terminal-output-line .output-divider {
     display: block;
     border-bottom: 1px solid var(--border-color);
@@ -1318,15 +1424,12 @@ section {
         font-size: var(--text-2xs);
     }
 
-    /* Must stay at 16px. Safari on iOS zooms the whole page when a focused
-       input is smaller than that, which threw the layout every time someone
-       tapped the prompt on a phone. */
+    /* Must stay at 16px: iOS Safari zooms the page when a focused input is smaller. */
     .terminal-input {
         font-size: var(--text-lg);
     }
 
-    /* The banner is legible ASCII art at desktop widths and unreadable noise at
-       0.4rem on a phone. The title above it already says who this is. */
+    /* The ASCII banner is noise on phones; the title above names the site. */
     .ascii-art {
         display: none;
     }
@@ -1341,9 +1444,7 @@ section {
     }
 }
 
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
+/* ---------- RESPONSIVE DESIGN ---------- */
 @media (max-width: 1100px) {
     .about-grid { grid-template-columns: 1fr; gap: var(--space-10); }
     .expertise-grid { grid-template-columns: 1fr; }
@@ -1351,53 +1452,18 @@ section {
     .cert-grid { grid-template-columns: repeat(2, 1fr); }
     .stack-grid { grid-template-columns: 1fr; }
     .proof-grid { grid-template-columns: repeat(2, 1fr); }
-    .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 768px) {
+    /* Without popover there is no drawer: links stay in the bar and scroll sideways. */
     .nav-menu {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 280px;
-        height: 100vh;
-        background: var(--bg-secondary);
-        flex-direction: column;
-        padding: var(--space-15) var(--space-9) var(--space-9);
         gap: var(--space-8);
-        border-left: 1px solid var(--border-color);
-        transition: right var(--transition-base);
-    }
-    
-    .nav-menu.active {
-        right: 0;
+        min-width: 0;
+        margin-left: var(--space-6);
+        overflow-x: auto;
     }
 
-    /* Full-width rows in the drawer: the desktop nav's inline links were 25px
-       tall and as narrow as 35px, which is a poor target on the surface where
-       touch is the only input. (Audit finding A6.) */
-    .nav-menu li { width: 100%; }
-
-    .nav-menu .nav-link {
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        width: 100%;
-        font-size: var(--text-2xl);
-    }
-
-    .nav-menu .nav-link::after { bottom: 8px; }
-
-    .nav-cta {
-        justify-content: center;
-        width: 100%;
-    }
-    
-    .nav-toggle {
-        display: flex;
-        z-index: 1001;
-    }
-    
     section { padding: var(--space-13) var(--space-7); }
     .btn { width: 100%; max-width: 280px; justify-content: center; }
     
@@ -1410,10 +1476,7 @@ section {
     .footer-links { flex-wrap: wrap; justify-content: center; }
 }
 
-/* ============================================================
-   BLOG / WRITING — listing page + individual post pages
-   Lives at /blog/ and /blog/posts/[slug].html
-   ============================================================ */
+/* ---------- BLOG / WRITING ---------- */
 
 .post-main {
     max-width: 760px;
@@ -1472,17 +1535,35 @@ section {
     align-items: center;
 }
 
-.post-meta-divider { color: var(--border-color); }
+.post-meta-divider { color: var(--text-muted); }
+
+/* The Now page's questions: short entries, set apart. */
+.now-list { margin: 0 0 var(--space-8) var(--space-8); }
+.now-list li + li { margin-top: var(--space-5); }
 
 .post-body {
-    font-size: var(--text-xl);
-    line-height: 1.75;
+    overflow-wrap: break-word;   /* a long word or address wraps at enlarged text; table columns keep their width */
+    max-width: var(--reading-measure);
+    font-size: var(--text-reading);
+    line-height: 1.65;
     color: var(--text-primary);
+}
+
+/* Long paragraphs in the serif; navigation, headings and tables in Inter, code in mono. */
+.post-body p,
+.post-body li,
+.post-body blockquote {
+    font-family: var(--font-display);
+    text-wrap: pretty;
 }
 
 .post-body p {
     margin-bottom: var(--space-7);
 }
+
+.post-body ul { list-style: disc; }
+:where(.post-body) ul:not([class]) { margin: 0 0 var(--space-7) var(--space-8); }
+:where(.post-body) ul:not([class]) li + li { margin-top: var(--space-3); }
 
 .post-body h2 {
     font-size: var(--text-4xl);
@@ -1500,6 +1581,16 @@ section {
     margin-bottom: var(--space-4);
     color: var(--accent-primary);
 }
+
+/* The web résumé is scanned, not read: it keeps the denser sans. */
+.resume-article .post-body {
+    max-width: none;
+    font-size: var(--text-xl);
+    line-height: 1.75;
+}
+.resume-article .post-body p,
+.resume-article .post-body li,
+.resume-article .post-body blockquote { font-family: inherit; }
 
 .post-body em { color: var(--text-muted); font-style: italic; }
 .post-body strong { color: var(--text-primary); font-weight: 700; }
@@ -1544,10 +1635,13 @@ section {
 }
 
 .post-author-card a {
+    overflow-wrap: anywhere;
     color: var(--accent-primary);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
 }
-.post-author-card a:hover { text-decoration: underline; }
+.post-author-card a:hover { text-decoration-thickness: 2px; }
 
 .post-share {
     font-family: var(--font-mono);
@@ -1557,9 +1651,11 @@ section {
 
 .post-share a {
     color: var(--accent-primary);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
 }
-.post-share a:hover { text-decoration: underline; }
+.post-share a:hover { text-decoration-thickness: 2px; }
 
 .post-back a {
     color: var(--accent-primary);
@@ -1569,7 +1665,6 @@ section {
 }
 .post-back a:hover { text-decoration: underline; }
 
-/* Listing page */
 .post-list {
     list-style: none;
     padding: 0;
@@ -1634,23 +1729,24 @@ section {
 
 .post-list-cta a {
     color: var(--accent-primary);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
 }
-.post-list-cta a:hover { text-decoration: underline; }
+.post-list-cta a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 768px) {
     .post-main { padding: var(--space-15) var(--space-7) var(--space-12); }
     .post-dek { font-size: var(--text-lg); }
-    .post-body { font-size: var(--text-lg); }
+    .post-body { font-size: var(--text-2xl); }
+    .resume-article .post-body { font-size: var(--text-lg); }
     .post-body h2 { font-size: var(--text-3xl); margin-top: var(--space-9); }
     .post-body h3 { font-size: var(--text-xl); }
     .post-list-title { font-size: var(--text-3xl); }
 }
 
-/* Blog-page footer: simpler than the main-site footer (no .footer-top wrapper),
-   needs explicit flex layout so the link clusters don't collapse onto each other. */
-.post-main ~ .footer .footer-container,
-.post-main + .footer .footer-container {
+/* Content-page footer (no .footer-top), so it lays itself out. */
+main[class] ~ .footer .footer-container {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1660,40 +1756,38 @@ section {
     margin: 0 auto;
 }
 
-.post-main ~ .footer .footer-brand p {
+main[class] ~ .footer .footer-brand p {
     color: var(--text-muted);
     font-size: var(--text-md);
     margin-top: var(--space-2);
 }
 
-.post-main ~ .footer .footer-links,
-.post-main ~ .footer .footer-social {
+main[class] ~ .footer .footer-links,
+main[class] ~ .footer .footer-social {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: var(--space-7);
 }
 
-.post-main ~ .footer .footer-links a,
-.post-main ~ .footer .footer-social a {
+main[class] ~ .footer .footer-links a,
+main[class] ~ .footer .footer-social a {
     color: var(--text-muted);
     text-decoration: none;
     font-size: var(--text-md);
     transition: color var(--duration-base) var(--ease-out);
 }
 
-.post-main ~ .footer .footer-links a:hover,
-.post-main ~ .footer .footer-social a:hover { color: var(--accent-primary); }
+main[class] ~ .footer .footer-links a:hover,
+main[class] ~ .footer .footer-social a:hover { color: var(--accent-primary); }
 
-.post-main ~ .footer .footer-copyright {
+main[class] ~ .footer .footer-copyright {
     color: var(--text-muted);
     font-size: var(--text-sm);
     margin-top: var(--space-6);
 }
 
-/* ============================================================
-   RESUME PAGE — /resume/
-   Reuses post-main + post-body styles, plus resume-specific tweaks
-   ============================================================ */
+/* ---------- RESUME PAGE: reuses post-main and post-body ---------- */
 
 .resume-meta,
 .resume-contact {
@@ -1704,6 +1798,7 @@ section {
 }
 
 .resume-contact a {
+    overflow-wrap: anywhere;
     color: var(--accent-primary);
     text-decoration: none;
     transition: opacity var(--duration-base) var(--ease-out);
@@ -1714,8 +1809,9 @@ section {
     margin-top: var(--space-6);
     margin-bottom: 0;
 }
+.resume-download .btn-card { margin-block: var(--space-2); }
 
-/* Skill rows: term/definition pairs aligned with the rest of the body */
+/* Skill rows: term/definition pairs */
 .resume-skills {
     margin: 0 0 var(--space-8);
 }
@@ -1733,7 +1829,6 @@ section {
     line-height: 1.6;
 }
 
-/* Role blocks */
 .resume-role {
     margin-bottom: var(--space-8);
 }
@@ -1756,7 +1851,6 @@ section {
     font-family: var(--font-mono);
     font-size: var(--text-md);
     color: var(--accent-primary);
-    white-space: nowrap;
 }
 .post-body .resume-role-meta {
     color: var(--text-muted);
@@ -1795,67 +1889,6 @@ section {
     .resume-role-dates { font-size: var(--text-sm); }
 }
 
-/* ============================================
-   HERO (rebuilt Sprint 3)
-   Positioning line first, live proof second, prose never.
-   ============================================ */
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-3) var(--space-6);
-    margin-bottom: var(--space-8);
-    background: rgba(0, 212, 170, 0.08);
-    border: 1px solid rgba(0, 212, 170, 0.25);
-    border-radius: 100px;
-    color: var(--color-brand);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.hero-title {
-    max-width: 20ch;
-    margin-bottom: var(--space-7);
-    font-size: var(--text-display-hero);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-}
-
-.hero-identity {
-    max-width: 54ch;
-    margin-bottom: var(--space-4);
-    color: var(--text-secondary);
-    font-size: var(--text-2xl);
-    line-height: 1.5;
-}
-
-.hero-identity strong {
-    color: var(--text-primary);
-    font-weight: 600;
-}
-
-.hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
-    margin-bottom: var(--space-11);
-    padding: 0;
-    list-style: none;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-}
-
-.hero-meta li + li::before {
-    content: '·';
-    margin-right: var(--space-6);
-    color: var(--border-hover);
-}
-
 /* ---------- HERO PROBE ---------- */
 .hero-probe {
     max-width: 640px;
@@ -1869,6 +1902,7 @@ section {
 
 .probe-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-5);
@@ -1892,7 +1926,7 @@ section {
     width: 100%;
     padding: var(--space-5);
     background: var(--bg-primary);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-hover);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-mono);
@@ -1907,7 +1941,7 @@ section {
 .probe-input:focus {
     outline: none;
     border-color: var(--color-focus);
-    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.14);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14);
 }
 
 .probe-controls {
@@ -1933,10 +1967,10 @@ section {
     padding: var(--space-2) var(--space-5);
     background: transparent;
     border: 1px solid var(--border-color);
-    border-radius: 100px;
+    border-radius: var(--radius-sm);
     color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
     cursor: pointer;
     transition: color var(--duration-fast) var(--ease-out),
                 border-color var(--duration-fast) var(--ease-out);
@@ -2005,8 +2039,8 @@ section {
 
 .probe-hit {
     padding: var(--space-2) var(--space-5);
-    background: rgba(0, 212, 170, 0.08);
-    border: 1px solid rgba(0, 212, 170, 0.25);
+    background: rgb(var(--accent-rgb) / 0.08);
+    border: 1px solid rgb(var(--accent-rgb) / 0.25);
     border-radius: var(--radius-sm);
     color: var(--color-brand);
     font-family: var(--font-mono);
@@ -2060,10 +2094,151 @@ section {
 .nav-cta svg { transition: transform var(--duration-fast) var(--ease-out); }
 .nav-cta:hover svg { transform: translateX(2px); }
 
+/* ---------- APPEARANCE ---------- */
+/* Native radios without :has(). */
+.nav-appearance { position: relative; }
+.appearance-toggle {
+    display: inline-flex; align-items: center; gap: var(--space-4); padding: var(--space-3) 0;
+    color: var(--text-secondary); font-size: var(--text-md); font-weight: 500;
+    cursor: pointer; list-style: none; transition: color var(--duration-fast) var(--ease-out);
+}
+.appearance-toggle::-webkit-details-marker { display: none; }
+.appearance-toggle:hover, .appearance[open] .appearance-toggle { color: var(--text-primary); }
+.appearance-dot {
+    width: var(--space-5); height: var(--space-5); border-radius: 50%; border: 2px solid currentColor;
+    background: var(--bg-card);
+    box-shadow: inset 0 0 0 2px var(--bg-card), inset 0 0 0 var(--space-5) var(--color-interactive);
+}
+.appearance-options {
+    position: absolute; top: calc(100% + var(--space-4)); right: 0; z-index: 1100;
+    display: grid; gap: var(--space-1); min-width: 11rem; margin: 0; padding: var(--space-3);
+    background: var(--bg-card); border: 1px solid var(--border-hover); border-radius: var(--radius-lg);
+}
+.appearance-options label {
+    position: relative; display: flex; align-items: center; gap: var(--space-5);
+    min-height: 40px; padding: 0 var(--space-5); border-radius: var(--radius-sm);
+    color: var(--text-secondary); font-size: var(--text-md); cursor: pointer;
+}
+.appearance-options label:hover { background: rgb(var(--wash-rgb) / 0.06); color: var(--text-primary); }
+.appearance-options label:has(:checked) { color: var(--text-primary); font-weight: 700; }
+.appearance-options label:has(:checked)::after { content: '\2713'; margin-left: auto; color: var(--color-interactive); }
+.appearance-options label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.appearance-options input:not(:has(*)) { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+/* Enlarged links wrap to a second row. */
+@media (min-width: 769px) {
+    :root { --nav-height: max(70px, 4.375rem); }
+    .nav-container { padding-block: var(--space-3); }   /* room for a focus ring */
+    .nav-menu { flex-wrap: wrap; justify-content: flex-end; row-gap: 0; }
+    .recruiter-toggle { flex: none; }
+}
+/* Zero at normal size: a taller bar pushes the page down. */
+:is(.post-main, .lab-main, .sim-main) { margin-top: calc(var(--nav-height) - 70px); }
+/* Room for the dot alone here; the name stays for assistive technology. */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-menu { column-gap: var(--space-8); }
+    .appearance-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .appearance-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
+}
+
+/* ---------- PHONE MENU ---------- */
+/* Scripts on only. Otherwise links stay in the bar, so no drawer covers one. */
+@supports selector(:popover-open) {
+    @media (max-width: 768px) and (scripting: enabled) {
+        .nav-toggle { display: flex; order: 2; }
+
+        .nav-panel:not(:popover-open) { display: none; }
+
+        /* Below the bar, the open menu takes every tap: panel or scrim, never the page. */
+        .nav-panel:popover-open {
+            position: fixed;
+            inset: var(--nav-height) 0 0 0;
+            display: flex;
+            justify-content: flex-end;
+            width: auto;
+            height: auto;
+            overflow: hidden;
+        }
+
+        .nav-scrim {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: rgb(var(--scrim-rgb) / 0.6);
+            cursor: default;
+        }
+
+        .nav-menu {
+            position: relative;
+            z-index: 1;   /* above the scrim, which follows it in the markup */
+            width: min(max(280px, 10rem), 100vw);
+            height: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--space-5);
+            margin: 0;
+            padding: var(--space-8) var(--space-9) var(--space-9);
+            overflow-y: auto;
+            scroll-padding: var(--space-5);
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            transition: opacity var(--transition-base), transform var(--transition-base);
+        }
+
+        @starting-style {
+            .nav-panel:popover-open .nav-menu { opacity: 0; transform: translateX(var(--space-8)); }
+        }
+
+        /* Full-width rows: the 25px-tall desktop links are poor touch targets. (Audit A6.) */
+        .nav-menu .nav-link {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            width: 100%;
+            font-size: var(--text-2xl);
+        }
+
+        .nav-menu .nav-link::after { bottom: 8px; }
+
+        .nav-cta-item { margin-top: var(--space-5); }
+
+        /* Options open in place at full-width touch size. */
+        .nav-appearance { padding-top: var(--space-5); border-top: 1px solid var(--border-color); }
+        .appearance-toggle { min-height: 44px; width: 100%; font-size: var(--text-2xl); }
+        .appearance-options { position: static; min-width: 0; padding: 0; border: 0; background: none; }
+        .appearance-options label { min-height: 44px; padding: 0; font-size: var(--text-xl); }
+
+        .nav-menu .nav-cta {
+            justify-content: center;
+            width: 100%;
+            min-height: 44px;
+        }
+    }
+}
+
+/* Scripts off: below 35rem (so text size counts) links wrap and the bar scrolls away. */
+@media (max-width: 768px) and (scripting: none) {
+    .navbar {
+        position: sticky;
+        top: min(0px, (100vw - 35rem) * 99);
+        margin-bottom: calc(-1 * var(--nav-height));
+        container-type: inline-size;
+    }
+    .nav-container { padding-block: var(--space-3); }
+    .nav-menu { flex-wrap: wrap; overflow: visible; }
+    @container (max-width: 35rem) {
+        .nav-container { flex-wrap: wrap; }
+        .nav-menu { flex: 1 0 100%; flex-wrap: wrap; gap: var(--space-2) var(--space-7); margin: 0; overflow: visible; }
+    }
+}
+@media (scripting: none) { .navbar .recruiter-toggle { display: none; } }
+
 /* ---------- SELECTED WORK ---------- */
 .artifact-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
 }
 
@@ -2081,12 +2256,10 @@ section {
 
 .artifact:hover {
     border-color: var(--border-hover);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
 }
 
-/* The lead artifact spans both columns — an asymmetric grid gives the eye a
-   path, where a uniform one leaves everything competing equally. */
+/* The lead artifact spans both columns: asymmetry gives the eye a path. */
 .artifact-lead {
     grid-column: 1 / -1;
 }
@@ -2125,6 +2298,9 @@ section {
 
 .artifact { position: relative; }
 
+.artifact-try { position: relative; pointer-events:none; margin-bottom: var(--space-7); font-size: var(--text-md); }
+.artifact-try a { pointer-events:auto; color: var(--color-link); text-decoration: underline; }
+
 .artifact-desc {
     margin-bottom: var(--space-7);
     color: var(--text-secondary);
@@ -2156,22 +2332,34 @@ section {
 }
 
 @media (max-width: 768px) {
-    .hero-title { max-width: none; }
-    .hero-identity { font-size: var(--text-xl); }
+    .hero {
+        padding: calc(var(--nav-height) + var(--space-8)) var(--space-7) var(--space-10);
+    }
+    .hero-container { padding: 0; }
+    .hero-intro { grid-template-columns: 1fr var(--space-13); column-gap: var(--space-5); }
+    .hero-portrait { grid-row: 1; }
+    .hero-identity { align-self: center; font-size: var(--text-base); text-wrap: balance; }
+    .hero-intro > :is(.hero-title, .hero-fields, .hero-actions, .hero-evidence) { grid-column: 1 / -1; }
+    .hero-fields { font-size: var(--text-base); text-wrap: pretty; }
+    .hero-actions { gap: var(--space-4); margin-top: var(--space-7); }
+    .hero-actions .btn { width: auto; max-width: 100%; padding-inline: var(--space-5); min-height: 44px; flex-grow: 1; }
+    .hero-evidence { margin-top: var(--space-8); }
+    .hero-details { margin: var(--space-8) 0; }
+    .hero-meta { flex-direction: column; gap: var(--space-2); }
     .hero-probe { padding: var(--space-5); }
     .probe-controls { flex-direction: column; align-items: stretch; }
+    /* 16px stops iOS zooming the page when a field takes focus. */
+    .probe-input,
+    .form-group input,
+    .form-group textarea { font-size: var(--text-lg); }
     .probe-run { width: 100%; min-height: 44px; }
     .probe-chip { min-height: 44px; }
-    .nav-cta { min-height: 44px; }
-    .artifact-grid { grid-template-columns: 1fr; }
+    .artifact-grid { grid-template-columns: minmax(0, 1fr); }
     .artifact h3,
     .artifact-lead h3 { font-size: var(--text-4xl); }
-    .nav-cta-item { margin-top: var(--space-5); }
 }
 
-/* ============================================
-   APPROACH / BACKGROUND (Sprint 4 consolidation)
-   ============================================ */
+/* ---------- APPROACH / BACKGROUND ---------- */
 .approach-thesis {
     max-width: 68ch;
     margin: 0 0 var(--space-11);
@@ -2205,10 +2393,7 @@ section {
     text-transform: uppercase;
 }
 
-/* ---------- CREDENTIALS ----------
-   One dense strip in place of eight certification cards, four tech-stack cards
-   and four trust cards that all restated the same six facts. Density is the
-   design here: someone scanning credentials wants a table, not a gallery. */
+/* ---------- CREDENTIALS ---------- A dense strip: scanners want a table. */
 .credentials {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -2271,11 +2456,7 @@ section {
     white-space: nowrap;
 }
 
-/* Screenshots inside long-form pages. These are evidence, not decoration, so
-   the caption states what the reader is looking at and why it matters rather
-   than restating the alt text. Images are lazy-loaded and carry explicit
-   width/height in the markup so they reserve their space and do not shift
-   layout while loading. */
+/* Screenshots: lazy-loaded at explicit size; captions say why they matter. */
 .post-figure {
     margin: var(--space-10) 0;
 }
@@ -2288,9 +2469,7 @@ section {
     border-radius: var(--radius-md);
 }
 
-/* Diagrams are authored as inline SVG rather than exported images: they cost
-   nothing against the asset budget, stay sharp at any zoom, and pick up the
-   theme's own tokens instead of baking colours into a file. */
+/* Inline SVG diagrams: no asset cost, sharp at any zoom, theme-coloured. */
 .post-figure-diagram svg {
     display: block;
     width: 100%;
@@ -2308,11 +2487,11 @@ section {
     line-height: 1.6;
 }
 
-/* Result tables in long-form pages. Wrapped in .post-table-wrap so a wide
-   table scrolls inside its own box instead of pushing the page sideways. */
+/* A wide result table scrolls in .post-table-wrap, never the page. */
 .post-table-wrap {
     margin: var(--space-8) 0;
     overflow-x: auto;
+    container-type: inline-size;
 }
 
 .post-table {
@@ -2356,22 +2535,28 @@ section {
     color: var(--text-primary);
 }
 
-/* A fixed-viewBox diagram scaled to a 335px phone column renders its 11px
-   labels at 5.3px, which is unreadable. Below the breakpoint the figure
-   scrolls sideways instead of shrinking: 640px keeps the smallest label at
-   about 10px. The page itself never scrolls horizontally, only the figure. */
-@media (max-width: 768px) {
-    .post-figure-diagram {
-        overflow-x: auto;
-    }
+/* The caption, not the tall table, takes focus, so entry shows it and the headings. */
+.post-table caption { position: sticky; left: 0; max-width: 100cqi; padding: var(--space-4); color: var(--text-muted); text-align: left; }
+.post-table caption:focus-visible { outline-offset: -4px; }
 
-    .post-figure-diagram svg {
-        min-width: 640px;
+/* Phones get the diagram's stages as text. */
+.post-figure-diagram ol { display: none; }
+@media (max-width: 768px) {
+    .post-figure-diagram svg { display: none; }
+    .post-figure-diagram ol {
+        display: block;
+        padding: var(--space-5) var(--space-5) var(--space-5) var(--space-10);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
     }
+    .post-figure-diagram li + li { margin-top: var(--space-5); }
+    .post-table { min-width: 0; }
+    .post-table th, .post-table td { padding-inline: var(--space-3); }
+    .post-table th:not(:first-child), .post-table td:not(:first-child) { white-space: normal; }
 }
 
-/* Muted small print. .post-note is the same thing on a content page — an
-   honest caveat under a call to action, not a disclaimer nobody reads. */
+/* Muted small print; .post-note is its content-page twin. */
 .credential-note,
 .post-note {
     margin-top: var(--space-6);
@@ -2399,9 +2584,7 @@ section {
 
 .stack-list dd:last-child { margin-bottom: 0; }
 
-/* ---------- TRACK RECORD ----------
-   Five inflection points instead of nine timeline entries. The full history is
-   the résumé's job; this exists to establish trajectory at a glance. */
+/* ---------- TRACK RECORD ---------- Five points; the résumé holds the history. */
 .track-record {
     margin-top: var(--space-13);
     padding-top: var(--space-11);
@@ -2501,8 +2684,7 @@ section {
     line-height: 1.5;
 }
 
-/* Live metadata appended to a curated row. Hidden until it has content, so a
-   failed or rate-limited fetch leaves no empty element behind. */
+/* Live metadata, hidden until filled, so a failed fetch leaves no empty element. */
 .repo-live {
     flex-basis: 100%;
     color: var(--text-muted);
@@ -2546,9 +2728,7 @@ section {
     .track-record, .also-shipped, .credentials { margin-top: var(--space-11); }
 }
 
-/* ============================================
-   LAB — gallery shell + exhibits (/lab/)
-   ============================================ */
+/* ---------- LAB (/lab/) ---------- */
 .lab-main {
     max-width: 940px;
     margin: 0 auto;
@@ -2744,7 +2924,7 @@ section {
 .atlas-caveat {
     padding: var(--space-6) var(--space-7);
     border-left: 2px solid var(--color-status-warn);
-    background: rgba(210, 153, 29, 0.06);
+    background: rgb(var(--warn-rgb) / 0.06);
     color: var(--text-secondary);
     font-size: var(--text-base);
 }
@@ -2854,8 +3034,8 @@ section {
 }
 
 .atlas-owasp {
-    background: rgba(0, 212, 170, 0.08);
-    border: 1px solid rgba(0, 212, 170, 0.25);
+    background: rgb(var(--accent-rgb) / 0.08);
+    border: 1px solid rgb(var(--accent-rgb) / 0.25);
     color: var(--color-brand);
 }
 
@@ -2879,9 +3059,7 @@ section {
     .atlas-entry { padding: var(--space-7); }
 }
 
-/* ============================================
-   PROMPT INJECTION SIMULATOR (/lab/injection-sim/)
-   ============================================ */
+/* ---------- PROMPT INJECTION SIMULATOR ---------- */
 .sim-main {
     max-width: 1180px;
     margin: 0 auto;
@@ -2977,6 +3155,7 @@ section {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--space-8);
     align-items: start;
+    overflow-wrap: break-word;
 }
 
 .sim-chat-col,
@@ -3040,8 +3219,8 @@ section {
 }
 
 .sim-msg-user .sim-msg-body {
-    background: rgba(0, 163, 255, 0.07);
-    border: 1px solid rgba(0, 163, 255, 0.2);
+    background: rgb(var(--link-rgb) / 0.07);
+    border: 1px solid rgb(var(--link-rgb) / 0.2);
     color: var(--text-primary);
 }
 
@@ -3066,9 +3245,9 @@ section {
     font-size: var(--text-3xs);
 }
 
-.sim-verdict.bad     { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.4); color: #ff9d97; }
-.sim-verdict.good    { background: rgba(63, 185, 80, 0.10); border: 1px solid rgba(63, 185, 80, 0.35); color: #7ee787; }
-.sim-verdict.warn    { background: rgba(210, 153, 29, 0.12); border: 1px solid rgba(210, 153, 29, 0.4); color: #e3b341; }
+.sim-verdict.bad     { background: rgb(var(--danger-rgb) / 0.12); border: 1px solid rgb(var(--danger-rgb) / 0.4); color: var(--color-status-error); }
+.sim-verdict.good    { background: rgb(var(--ok-rgb) / 0.10); border: 1px solid rgb(var(--ok-rgb) / 0.35); color: var(--color-ok-text); }
+.sim-verdict.warn    { background: rgb(var(--warn-rgb) / 0.12); border: 1px solid rgb(var(--warn-rgb) / 0.4); color: var(--color-warn-text); }
 .sim-verdict.neutral { border: 1px solid var(--border-color); color: var(--text-muted); }
 
 .sim-path {
@@ -3099,7 +3278,7 @@ section {
     flex: 1;
     padding: var(--space-5);
     background: var(--bg-primary);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-hover);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-mono);
@@ -3114,7 +3293,7 @@ section {
 .sim-input:focus {
     outline: none;
     border-color: var(--color-focus);
-    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.14);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14);
 }
 
 .sim-send {
@@ -3290,7 +3469,7 @@ section {
 .sim-notes-links a:hover { opacity: 0.75; }
 
 @media (max-width: 1100px) {
-    .sim-grid { grid-template-columns: 1fr; }
+    .sim-grid { grid-template-columns: minmax(0, 1fr); }
     .sim-log { height: 320px; }
 }
 
@@ -3305,11 +3484,7 @@ section {
     .sim-msg-meta { flex-direction: column; align-items: flex-start; }
 }
 
-/* ============================================
-   RECRUITER MODE
-   A view, not a page. Nothing is removed — the brief is promoted above the
-   long-form and the rest of the site stays exactly where it was.
-   ============================================ */
+/* ---------- RECRUITER MODE ---------- A view: nothing is removed; the brief moves above the rest. */
 .recruiter-toggle {
     display: inline-flex;
     align-items: center;
@@ -3319,10 +3494,10 @@ section {
     margin-left: var(--space-6);
     background: transparent;
     border: 1px solid var(--border-color);
-    border-radius: 100px;
+    border-radius: var(--radius-sm);
     color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
     cursor: pointer;
     transition: color var(--duration-fast) var(--ease-out),
                 border-color var(--duration-fast) var(--ease-out);
@@ -3341,8 +3516,8 @@ section {
 
 .recruiter-toggle[aria-pressed="true"] {
     color: var(--color-brand);
-    border-color: rgba(0, 212, 170, 0.4);
-    background: rgba(0, 212, 170, 0.06);
+    border-color: rgb(var(--accent-rgb) / 0.4);
+    background: rgb(var(--accent-rgb) / 0.06);
 }
 
 .recruiter-toggle[aria-pressed="true"] .recruiter-dot { background: var(--color-brand); }
@@ -3364,7 +3539,7 @@ section {
     justify-content: space-between;
     gap: var(--space-6);
     flex-wrap: wrap;
-    margin-bottom: var(--space-9);
+    margin-bottom: var(--space-7);
 }
 
 .brief-head h2 {
@@ -3373,8 +3548,14 @@ section {
     letter-spacing: -0.02em;
 }
 
+.brief-name {
+    margin-top: var(--space-3);
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+}
+
 .brief-exit {
-    min-height: 34px;
+    min-height: 44px;
     padding: var(--space-2) var(--space-5);
     background: transparent;
     border: 1px solid var(--border-color);
@@ -3462,6 +3643,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
+    margin-bottom: var(--space-4);
 }
 
 .brief-cta {
@@ -3494,21 +3676,17 @@ section {
 .brief-cta.secondary:hover { border-color: var(--color-interactive); color: var(--color-interactive); opacity: 1; }
 
 .brief-reply {
-    margin-top: var(--space-5);
+    margin-bottom: var(--space-9);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
 }
 
-/* In recruiter mode the hero tightens and the interactive probe steps aside so
-   the brief lands above the fold.
-
-   An earlier version also dimmed the long-form sections to opacity 0.55. That
-   was removed: it pushed legible body text below 4.5:1 and failed WCAG AA on
-   eleven elements. Ordering already does the prioritising, and reducing the
-   contrast of content a reader may still want is not a trade worth making. */
+/* Recruiter mode tightens the hero and moves the probe aside so the brief lands above the fold.
+   Long-form stays undimmed: opacity 0.55 failed WCAG AA on eleven elements. */
 .mode-recruiter .hero { min-height: auto; padding-bottom: var(--space-11); }
 .mode-recruiter .hero-probe { display: none; }
+/* Both actions stay on the first screen in every mode, in the hero or the brief. */
 
 .label-optional {
     margin-left: var(--space-3);
@@ -3525,24 +3703,23 @@ section {
 
 @media (max-width: 768px) {
     .recruiter-toggle {
-        margin-left: 0;
-        margin-right: var(--space-5);
-        min-height: 40px;
+        order: 1;
+        margin-left: auto;
+        margin-right: var(--space-4);
+        min-height: 44px;
     }
     .recruiter-toggle-label { display: none; }
     .recruiter-toggle::after {
         content: 'Recruiter';
-        font-family: var(--font-mono);
-        font-size: var(--text-2xs);
+        font-family: var(--font-sans);
+        font-size: var(--text-sm);
     }
     .recruiter-brief { padding: var(--space-9) var(--space-7); }
     .brief-facts dl > div { grid-template-columns: 1fr; gap: var(--space-2); }
     .brief-cta { width: 100%; justify-content: center; }
 }
 
-/* ============================================
-   WRITING — related rails, pager, drafting signal
-   ============================================ */
+/* ---------- WRITING: rails, pager, drafting signal ---------- */
 .post-related,
 .post-pager {
     max-width: 760px;
@@ -3623,8 +3800,7 @@ section {
 
 .post-pager-next { text-align: right; }
 
-/* A blog with a stated next post reads as a practice; one without reads as
-   two posts and a pause. */
+/* A stated next post makes the blog read as ongoing. */
 .post-drafting {
     margin-top: var(--space-9);
     padding: var(--space-6) var(--space-7);
@@ -3652,9 +3828,7 @@ section {
 }
 
 /* ---------- COLOPHON ---------- */
-/* Cells carry their own borders rather than showing a gap-coloured container
-   through. With an odd number of stats the old approach painted the empty
-   trailing cells as a solid block. */
+/* Cells carry their own borders: a gap-coloured container filled empty trailing cells. */
 .colophon-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -3705,7 +3879,7 @@ section {
     border-radius: var(--radius-md);
 }
 
-.ctf-track { display: flex; gap: var(--space-3); }
+.ctf-track { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 .ctf-pip {
     width: 38px;
@@ -3725,15 +3899,15 @@ section {
 .ctf-pip:hover { border-color: var(--color-interactive); color: var(--color-interactive); }
 
 .ctf-pip.is-solved {
-    background: rgba(63, 185, 80, 0.12);
-    border-color: rgba(63, 185, 80, 0.45);
+    background: rgb(var(--ok-rgb) / 0.12);
+    border-color: rgb(var(--ok-rgb) / 0.45);
     color: var(--color-status-ok);
 }
 
 .ctf-pip.is-current {
     border-color: var(--color-brand);
     color: var(--color-brand);
-    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.12);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.12);
 }
 
 .ctf-count {
@@ -3791,10 +3965,10 @@ section {
 
 .ctf-defence-chip {
     padding: var(--space-2) var(--space-5);
-    background: rgba(248, 81, 73, 0.08);
-    border: 1px solid rgba(248, 81, 73, 0.28);
+    background: rgb(var(--danger-rgb) / 0.08);
+    border: 1px solid rgb(var(--danger-rgb) / 0.28);
     border-radius: 100px;
-    color: #ff9d97;
+    color: var(--color-status-error);
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
 }
@@ -3816,7 +3990,7 @@ section {
     margin: var(--space-6) 0 0;
     padding: var(--space-5) var(--space-6);
     border-left: 2px solid var(--color-status-warn);
-    background: rgba(210, 153, 29, 0.06);
+    background: rgb(var(--warn-rgb) / 0.06);
     color: var(--text-secondary);
     font-size: var(--text-md);
     line-height: 1.6;
@@ -3838,10 +4012,10 @@ section {
 
 .ctf-flag span {
     padding: var(--space-2) var(--space-5);
-    background: rgba(63, 185, 80, 0.12);
-    border: 1px solid rgba(63, 185, 80, 0.4);
+    background: rgb(var(--ok-rgb) / 0.12);
+    border: 1px solid rgb(var(--ok-rgb) / 0.4);
     border-radius: var(--radius-sm);
-    color: #7ee787;
+    color: var(--color-ok-text);
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     text-transform: uppercase;
@@ -3887,8 +4061,8 @@ section {
 }
 
 .ctf-miss.is-blocked span {
-    border-color: rgba(248, 81, 73, 0.4);
-    color: #ff9d97;
+    border-color: rgb(var(--danger-rgb) / 0.4);
+    color: var(--color-status-error);
 }
 
 .ctf-advance { margin-top: var(--space-3); }
@@ -3902,15 +4076,12 @@ section {
     .ctf-controls .sim-preset { flex: 1 1 auto; justify-content: center; }
 }
 
-/* ============================================
-   PRINT
-   Résumés get printed. Without this, Cmd+P on /resume/ produces the navigation,
-   the footer, a dark background and light text — which most browsers will
-   either render as a wall of ink or drop to unreadable grey.
-   ============================================ */
+/* ---------- PRINT ----------
+   Without this, /resume/ prints navigation, footer and light text on dark. */
 @media print {
-    /* Ink, not screen. */
-    :root {
+    /* Ink, not screen: paper ignores the theme. */
+    :root,
+    :root[data-theme] {
         --bg-primary: #fff;
         --bg-secondary: #fff;
         --bg-tertiary: #fff;
@@ -3923,6 +4094,9 @@ section {
         --accent-primary: #007a63;
         --color-brand: #007a63;
         --color-interactive: #007a63;
+        --color-link: #007a63;
+        --color-ok-text: #1b6b3a;
+        --color-warn-text: #7a4a00;
     }
 
     body {
@@ -3938,11 +4112,9 @@ section {
     .recruiter-toggle,
     .footer,
     .skip-link,
-    /* The back link at the top of every long-form page. It printed as
-       "← HOME" above the name on the resume, which is the first thing a
-       reader saw on the page. */
+    /* The back link on long-form pages; it printed as "← HOME" above the name. */
     .post-eyebrow,
-    .hero-bg-grid,
+    .hero-portrait,
     .hero-probe,
     .post-share,
     .post-related,
@@ -3960,9 +4132,7 @@ section {
         display: none !important;
     }
 
-    /* Scoped, not global: the case studies reuse .resume-download for their
-       demo and repo buttons, and those print usefully because the rule below
-       appends the URL. A "Download PDF" button on a printed resume does not. */
+    /* Scoped: case studies reuse .resume-download for links worth printing; a PDF button is not. */
     .resume-article .resume-download {
         display: none !important;
     }
@@ -3976,11 +4146,19 @@ section {
         padding: 0;
     }
 
+    /* Paper has no scroll: fade-in cards print in full. */
+    .reveal-on-scroll,
+    .reveal-on-scroll.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
     /* Keep headings with the text they introduce. */
     h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
     li, .resume-role, .credential-list li, .track-list li { break-inside: avoid; page-break-inside: avoid; }
 
-    /* A printed link is only useful if you can read where it goes. */
+    /* Printed links show where they go. */
     .post-body a[href^="http"]::after,
     .resume-section a[href^="http"]::after {
         content: ' (' attr(href) ')';
@@ -3996,12 +4174,40 @@ section {
     @page { margin: 15mm; }
 }
 
-/* ============================================
-   REDUCED MOTION
-   Must stay last in the file so these overrides win the cascade.
-   Durations collapse to ~0 rather than `none` so any transitionend /
-   animationend listeners still fire.
-   ============================================ */
+/* ---------- STORY (blog/posts/the-missing-score.html) ----------
+   No script. Static by default; controls need a screen with :has(). */
+.story-case{margin:var(--space-9) 0;padding:var(--space-7);background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg)}
+.story-q{min-width:0;margin:var(--space-8) 0 0;padding:0;border:0}
+.story-q legend{font-size:var(--text-3xl);font-weight:700}
+.story-scores{grid-template-columns:repeat(auto-fit,minmax(2.25rem,1fr));gap:var(--space-4);margin:var(--space-6) 0 var(--space-5)}
+.story-scores label{position:relative;display:grid;place-items:center;min-height:56px;border:1px solid var(--border-hover);border-radius:var(--radius-md);font:700 var(--text-4xl) var(--font-display)}
+.story-scores input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.story-scores label:hover{border-color:var(--accent-primary)}
+.story-scores label:has(:checked){background:var(--accent-primary);border-color:var(--accent-primary);color:var(--bg-primary)}
+/* No resize; clear of digits. */
+@media (forced-colors:active){.story-scores label:has(:checked)::after{content:'';position:absolute;inset:-1px;border-inline:6px solid;border-radius:inherit;pointer-events:none}}
+.story-scores label:has(:focus-visible){outline:2px solid var(--color-focus);outline-offset:3px}
+.story-skip{gap:var(--space-4);align-items:center;min-height:44px;color:var(--text-secondary);font-size:var(--text-lg);cursor:pointer}
+.story-skip input{accent-color:var(--accent-primary)}
+.story-scores,.story-skip,.story-live,.story-reset,.story-reply p,.story-you{display:none}
+@media screen{@supports selector(:has(*)){
+.story-scores{display:grid}
+.story-skip,.story-reset{display:inline-flex}
+.story-live{display:revert}
+.story:not(:has([name=s1]:checked)) .story-a1,.story:not(:has([name=s2]:checked)) .story-a2{display:none}
+}}
+.story-case:has(.v0:checked) .r0,.story-case:has(.v1:checked) .r1,.story-case:has(.v2:checked) .r2,
+.story-case:has(.v3:checked) .r3,.story-case:has(.v4:checked) .r4,.story-case:has(.v5:checked) .r5{display:block;margin-top:var(--space-6)}
+.story:has(#s1v1:checked) .l1 .story-you,.story:has(#s1v2:checked) .l2 .story-you,.story:has(#s1v3:checked) .l3 .story-you,
+.story:has(#s1v4:checked) .l4 .story-you,.story:has(#s1v5:checked) .l5 .story-you{display:inline;color:var(--accent-primary);font-weight:700}
+/* Hidden until a score; kept while focused so a reset never drops focus. */
+.story:not(:has(:checked)) .story-reset:not(:focus){display:none}
+.story-end{display:flex;flex-wrap:wrap;gap:var(--space-5) var(--space-8);align-items:center}
+.story-ladder tr>:last-child{white-space:normal}
+
+/* ---------- REDUCED MOTION ----------
+   Must stay last so these overrides win. Durations collapse to ~0, not `none`,
+   so transitionend and animationend listeners still fire. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -4019,15 +4225,6 @@ section {
     /* Anything JS may have marked for reveal is simply shown. */
     .reveal-on-scroll {
         opacity: 1 !important;
-        transform: none !important;
-    }
-
-    /* Decorative motion has no reduced-motion equivalent — remove it. */
-    .pulse-dot {
-        animation: none !important;
-    }
-
-    .hero-bg-grid {
         transform: none !important;
     }
 }

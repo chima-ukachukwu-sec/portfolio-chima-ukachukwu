@@ -5,14 +5,14 @@
     <loc>https://chimaukachukwu.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 
   <url>
     <loc>https://chimaukachukwu.com/resume/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-04-29</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 
   <url>
@@ -33,7 +33,7 @@
     <loc>https://chimaukachukwu.com/blog/posts/detecting-prompt-injection.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-05-17</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
   <url>
@@ -62,14 +62,14 @@
     <loc>https://chimaukachukwu.com/now/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <lastmod>2026-05-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 
   <url>
     <loc>https://chimaukachukwu.com/lab/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
   <url>
@@ -83,7 +83,7 @@
     <loc>https://chimaukachukwu.com/lab/pattern-detector/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
   <url>
@@ -111,14 +111,14 @@
     <loc>https://chimaukachukwu.com/colophon/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
   <url>
     <loc>https://chimaukachukwu.com/lab/ctf/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-08-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
 </urlset>

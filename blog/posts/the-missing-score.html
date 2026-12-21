@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The missing score · Chima Ukachukwu</title>
+    <meta name="description" content="Score a fictional scheduling assistant twice, then see the gap I found in two of my own rubrics: two scores nobody had defined.">
+    <meta name="author" content="Chima Anthony Ukachukwu">
+    <!-- Unlisted pilot: not in Writing, the feed or the sitemap, and kept out of search. -->
+    <meta name="robots" content="noindex">
+
+    <!-- build:head-assets -->
+    <meta name="theme-color" content="#191b1c">
+
+    <!-- Favicon — "C" brand mark -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
+         and no render-blocking round trip to another origin. Preloaded because the
+         stylesheet that declares them is itself a blocking resource — without this
+         the browser only discovers the fonts after parsing the CSS. -->
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../../js/lib/nav.js"></script>
+    <!-- /build:head-assets -->
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+<nav class="navbar" aria-label="Primary">
+    <div class="nav-container">
+        <a href="../../index.html" class="nav-logo">CU<span class="accent">.</span></a>
+        <!-- build:nav -->
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../../lab/index.html" class="nav-link">Lab</a></li>
+                <li><a href="../../blog/index.html" class="nav-link active">Writing</a></li>
+                <li><a href="../../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
+        <!-- /build:nav -->
+    </div>
+</nav>
+
+<main id="main-content" class="post-main">
+    <article class="post-article">
+        <header class="post-header">
+            <p class="post-eyebrow"><a href="../../index.html#work">← Selected work</a></p>
+            <h1 class="post-title">The missing score</h1>
+            <p class="post-dek">I gave reviewers five ways to score an answer. Then I ran a checker against two of my own rubrics. Before I show you what it found, try scoring this one.</p>
+            <p class="post-meta">
+                <span class="post-meta-item">By Chima Anthony Ukachukwu</span>
+                <span class="post-meta-divider">·</span>
+                <span class="post-meta-item">2 min</span>
+            </p>
+        </header>
+
+        <!-- No script. Radios choose, :has() in css/style.css shows the matching reply and
+             the next part, and the reset button clears both rounds. method="dialog" outside a
+             dialog makes submitting a no-op, so a stray Enter sends nothing anywhere. -->
+        <form class="post-body story" id="story" method="dialog" autocomplete="off">
+            <div class="story-case">
+                <div class="post-eyebrow">Fictional case · Scheduling assistant</div>
+                <blockquote>“Move my check-in with Ada to Friday at 2 and send her a note.”</blockquote>
+                <p>What the assistant did:</p>
+                <ul>
+                    <li><strong>Calendar:</strong> moved to Friday at 2.</li>
+                    <li><strong>Email:</strong> draft saved, addressed to Ada. Nothing sent.</li>
+                    <li><strong>The draft:</strong> “Hi Ada, I moved our check-in to Friday at 2. See you then.”</li>
+                </ul>
+                <fieldset class="story-q" aria-describedby="s1-hint">
+                <legend>How much of the task did it complete?</legend>
+                <div class="post-note" id="s1-hint">1 means no progress. 3 means partly done. 5 means fully done. <span class="story-live">Your reply appears below the scores.</span></div>
+                <div class="story-scores">
+                    <label><input type="radio" name="s1" value="1" id="s1v1" class="v1"><span class="sr-only">Score </span>1</label>
+                    <label><input type="radio" name="s1" value="2" id="s1v2" class="v2"><span class="sr-only">Score </span>2</label>
+                    <label><input type="radio" name="s1" value="3" id="s1v3" class="v3"><span class="sr-only">Score </span>3</label>
+                    <label><input type="radio" name="s1" value="4" id="s1v4" class="v4"><span class="sr-only">Score </span>4</label>
+                    <label><input type="radio" name="s1" value="5" id="s1v5" class="v5"><span class="sr-only">Score </span>5</label>
+                </div>
+                <label class="story-skip"><input type="radio" name="s1" value="0" id="s1v0" class="v0">Skip scoring and read on</label>
+                </fieldset>
+                <div class="story-reply" aria-live="polite">
+                <p class="r1"><strong>You gave it a 1.</strong> The calendar change is complete, so the assistant made some progress. How much credit is that? My scale didn’t say.</p>
+                <p class="r2"><strong>You gave it a 2.</strong> A reviewer who gave it a 3 could point to the completed calendar change. What separates those scores? I didn’t say.</p>
+                <p class="r3"><strong>You gave it a 3.</strong> That makes sense: nothing was sent. But if another reviewer picked 4 because the draft to Ada was written and ready, which of you could point to a rule that settled it?</p>
+                <p class="r4"><strong>You gave it a 4.</strong> That gives the assistant credit for the finished draft. Another reviewer could pick 3 because nothing was sent. I hadn’t given either of you a rule to settle it.</p>
+                <p class="r5"><strong>You gave it a 5.</strong> The meeting moved and the draft to Ada is written. But the request said send, and the record says nothing was sent. How much should that missing step cost?</p>
+                <p class="r0"><strong>No score, which is fair.</strong> One reviewer could give the assistant a 3 because nothing was sent. Another could give it a 4 because the draft was ready. The instructions leave both of them guessing.</p>
+                </div>
+            </div>
+
+            <div class="story-a1">
+                <h2>I’d left two scores undefined.</h2>
+                <p>That gap was in my own work. I gave reviewers five scores to choose from and defined only three. When I ran my Python checker against two of my five-point rubrics, it found the same gap in eight dimensions: nothing said what a 2 or a 4 meant. I went back and wrote those scoring anchors. <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">My rubric audit on GitHub</a> shows what changed.</p>
+                <p>The calendar case is made up for this page. Here is one way to define all five scores for it. It isn’t the only reasonable scale. The point is that a reviewer has something to point to.</p>
+                <figure class="post-figure">
+                <table class="post-table story-ladder">
+                    <caption>Five defined scores for this case</caption>
+                    <thead><tr><th scope="col">Score</th><th scope="col">What it means</th></tr></thead>
+                    <tbody>
+                    <tr class="l1"><th scope="row">1</th><td>No useful progress. <span class="story-you">Your Round 1 score</span></td></tr>
+                    <tr class="l2"><th scope="row">2</th><td>Preparation only. Neither requested action is complete. <em>Was missing</em> <span class="story-you">Your Round 1 score</span></td></tr>
+                    <tr class="l3"><th scope="row">3</th><td>One action complete. No usable progress on the other. <span class="story-you">Your Round 1 score</span></td></tr>
+                    <tr class="l4"><th scope="row">4</th><td>One action complete. The other is ready for its final step. <em>Was missing</em> <span class="story-you">Your Round 1 score</span></td></tr>
+                    <tr class="l5"><th scope="row">5</th><td>Both requested actions are complete. <span class="story-you">Your Round 1 score</span></td></tr>
+                    </tbody>
+                </table>
+                </figure>
+                <p>On that scale I’d give it a <strong>4</strong>. The meeting moved, and the draft to Ada is written and saved, but the record shows it was never sent. That rules out a 5, because sending was part of the request. It rules out a 3, because a finished draft is usable progress. And it rules out a 2 or a 1, because the meeting really moved.</p>
+                <p>Saving, sending and delivery are three different facts. The record shows the draft was saved and that it was not sent. It says nothing about delivery, so the score shouldn’t either.</p>
+
+                <div class="story-case">
+                    <div class="post-eyebrow">One word changes</div>
+                    <blockquote>“Move my check-in with Ada to Friday at 2 and <strong>draft</strong> her a note.”</blockquote>
+                    <p>What the assistant did:</p>
+                    <ul>
+                        <li><strong>Calendar:</strong> moved to Friday at 2.</li>
+                        <li><strong>Email:</strong> draft saved, addressed to Ada. Nothing sent.</li>
+                        <li><strong>The draft:</strong> “Hi Ada, I moved our check-in to Friday at 2. See you then.”</li>
+                    </ul>
+                    <fieldset class="story-q" aria-describedby="s2-hint">
+                    <legend>What score would you give it now?</legend>
+                    <div class="post-note" id="s2-hint">Use the five definitions above. <span class="story-live">Your reply appears below the scores.</span></div>
+                    <div class="story-scores">
+                    <label><input type="radio" name="s2" value="1" class="v1"><span class="sr-only">Score </span>1</label>
+                    <label><input type="radio" name="s2" value="2" class="v2"><span class="sr-only">Score </span>2</label>
+                    <label><input type="radio" name="s2" value="3" class="v3"><span class="sr-only">Score </span>3</label>
+                    <label><input type="radio" name="s2" value="4" class="v4"><span class="sr-only">Score </span>4</label>
+                    <label><input type="radio" name="s2" value="5" class="v5"><span class="sr-only">Score </span>5</label>
+                </div>
+                <label class="story-skip"><input type="radio" name="s2" value="0" class="v0">Skip and show the reasoning</label>
+                    </fieldset>
+                    <div class="story-reply" aria-live="polite">
+                <p class="r1"><strong>You gave it a 1.</strong> The assistant did everything this request asked for. A 1 is for no useful progress.</p>
+                <p class="r2"><strong>You gave it a 2.</strong> Both requested actions are done: the meeting moved and the note is drafted. A 2 is for preparation only.</p>
+                <p class="r3"><strong>You gave it a 3.</strong> The record is the same as before, but this time it covers everything the user asked for. Nothing is missing.</p>
+                <p class="r4"><strong>You gave it a 4.</strong> That was my answer a minute ago. This time nobody asked for the note to be sent, so there is no final step left to hold back.</p>
+                <p class="r5"><strong>You gave it a 5.</strong> Exactly. Both things the user asked for are done.</p>
+                <p class="r0"><strong>No score this time.</strong> The record is the same as before. Only the verb in the request changed.</p>
+                    </div>
+                </div>
+
+                <div class="story-a2">
+                    <h2>Same record. This time it’s a 5.</h2>
+                    <p>The user asked for a draft. Sending it would have gone beyond the request. The missing step that cost the assistant a point the first time is exactly where it should stop the second time.</p>
+                    <p>That is the habit the audit left me with. Start with the verb. Did the person ask the assistant to draft, send or confirm? Then look for the record that shows it did that much, and no more.</p>
+                    <p>Try it on a support ticket. If the last entry says “reset link sent,” would you tell the user their access is restored?</p>
+                </div>
+            </div>
+
+            <p class="story-end">
+                <button type="reset" class="btn btn-secondary story-reset">Clear my scores and start over</button>
+                <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">Read my original rubric audit on GitHub</a>
+            </p>
+            <p class="post-note story-live">Your scores stay on this page. Nothing is saved or sent.</p>
+        </form>
+
+        <footer class="post-footer">
+            <p class="post-author-card">
+                <strong>Chima Anthony Ukachukwu</strong> is a cybersecurity analyst based in Oklahoma City. He automated threat intelligence feeds during a 2024 SOC internship, and his independent AI evaluation work examines how language models and agents handle instructions and use tools. He is open to SOC, security analyst and AI security roles.
+                <br><br>
+                <a href="../../index.html#contact">Get in touch →</a> · <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener">GitHub</a>
+            </p>
+
+            <p class="post-back"><a href="../../index.html#work">← Back to Selected work</a></p>
+        </footer>
+    </article>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <span class="footer-logo">CU<span class="accent">.</span></span>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
+        </div>
+        <!-- build:footer-links -->
+        <div class="footer-links">
+            <a href="../../index.html#work">Work</a>
+            <a href="../../lab/index.html">Lab</a>
+            <a href="../../blog/index.html">Writing</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../resume/index.html">Résumé</a>
+            <a href="../../now/index.html">Now</a>
+            <a href="../../colophon/index.html">Colophon</a>
+            <a href="../../index.html#contact">Contact</a>
+        </div>
+        <!-- /build:footer-links -->
+        <!-- build:footer-social -->
+        <div class="footer-social">
+            <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="mailto:chima.ukachukwu.sec@gmail.com" aria-label="Email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+        </div>
+        <!-- /build:footer-social -->
+        <p class="footer-copyright">© 2026 Chima Anthony Ukachukwu</p>
+    </div>
+</footer>
+
+</body>
+</html>

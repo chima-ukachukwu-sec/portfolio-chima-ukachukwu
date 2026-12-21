@@ -5,28 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Resume · Chima Anthony Ukachukwu</title>
-    <meta name="description" content="Resume of Chima Anthony Ukachukwu. Cybersecurity Analyst, AI Red Teamer & LLM Security, SOC & Blue Team, Incident Response.">
+    <meta name="description" content="Resume of Chima Anthony Ukachukwu. Cybersecurity Analyst: SOC, SIEM and threat intelligence, plus independent AI evaluation and LLM security.">
     <meta name="author" content="Chima Anthony Ukachukwu">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Resume | Chima Anthony Ukachukwu">
-    <meta property="og:description" content="Cybersecurity Analyst | AI Red Teamer & LLM Security | SOC & Blue Team | Incident Response">
+    <meta property="og:description" content="Cybersecurity Analyst | SOC, SIEM & Threat Intelligence | AI Evaluation & LLM Security">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://chimaukachukwu.com/resume/">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, AI Security Analyst and Red Teamer">
+    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, Cybersecurity Analyst, Security Operations and AI Evaluation">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
 
     <link rel="canonical" href="https://chimaukachukwu.com/resume/">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -37,6 +37,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <!-- JSON-LD Person schema for SEO -->
@@ -45,7 +49,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Chima Anthony Ukachukwu",
-      "jobTitle": "Cybersecurity Analyst & AI Red Teamer",
+      "jobTitle": "Cybersecurity Analyst",
       "url": "https://chimaukachukwu.com",
       "email": "chima.ukachukwu.sec@gmail.com",
       "address": {
@@ -77,18 +81,46 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary">
     <div class="nav-container">
         <a href="../index.html" class="nav-logo">CU<span class="accent">.</span></a>
         <!-- build:nav -->
-        <ul class="nav-menu">
-            <li><a href="../index.html#work" class="nav-link">Work</a></li>
-            <li><a href="../lab/index.html" class="nav-link">Lab</a></li>
-            <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
-            <li><a href="../index.html#about" class="nav-link">About</a></li>
-            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
-            <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-        </ul>
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../lab/index.html" class="nav-link">Lab</a></li>
+                <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
         <!-- /build:nav -->
     </div>
 </nav>
@@ -98,9 +130,9 @@
         <header class="post-header">
             <p class="post-eyebrow"><a href="../index.html">← Home</a></p>
             <h1 class="post-title">Chima Anthony Ukachukwu</h1>
-            <p class="post-dek">Cybersecurity Analyst &nbsp;|&nbsp; AI Red Teamer &amp; LLM Security &nbsp;|&nbsp; SOC &amp; Blue Team &nbsp;|&nbsp; Incident Response</p>
+            <p class="post-dek">Cybersecurity Analyst | Security Operations and AI Evaluation</p>
             <p class="resume-meta">
-                Oklahoma City, OK &nbsp;·&nbsp; Open to Remote (U.S.) &nbsp;·&nbsp; U.S. Green Card Holder &nbsp;·&nbsp; Eligible for Secret Clearance
+                Oklahoma City, OK &nbsp;·&nbsp; Open to Remote (U.S.) &nbsp;·&nbsp; Authorized to work in the U.S.
             </p>
             <p class="resume-contact">
                 <a href="mailto:chima.ukachukwu.sec@gmail.com">chima.ukachukwu.sec@gmail.com</a> &nbsp;·&nbsp;
@@ -118,142 +150,35 @@
 
         <div class="post-body">
 
-            <h2>Professional Summary</h2>
-            <p>Cybersecurity analyst spanning security operations and AI security, built on IT infrastructure and systems administration since 2014. Ran endpoints, Active Directory, networking and Microsoft 365 identity before moving into SOC work on a corporate Network Security team: Splunk Enterprise Security alert triage, Nessus vulnerability scanning, and a containerised MISP platform with Python feed automation that removed an estimated 40% of manual feed handling. Now 1.5+ years of contract AI evaluation and red teaming across multiple frontier LLM platforms, testing for prompt injection, jailbreak and agent reward hacking. M.Sc. Computer Science, Cybersecurity (GPA 3.7), Cisco CyberOps Associate, SC-900, AWS Cloud Practitioner, BTL1 in progress. U.S. Green Card holder, eligible for Secret clearance.</p>
-
-            <h2>Technical Skills</h2>
-            <dl class="resume-skills">
-                <dt>Security Operations</dt>
-                <dd>SOC alert triage, log analysis, threat detection, incident response, vulnerability management, security monitoring</dd>
-                <dt>AI / LLM Security</dt>
-                <dd>AI red teaming, prompt injection testing, jailbreak taxonomy design, AI agent evaluation, reward-hacking detection, adversarial test design, OWASP Top 10 for LLM Applications, OWASP Agentic AI Top 10, NIST AI RMF</dd>
-                <dt>SIEM &amp; Security Tools</dt>
-                <dd>Splunk Enterprise Security, Microsoft Defender, MISP, Nessus, Nmap, Wireshark, Imperva</dd>
-                <dt>Threat Intelligence</dt>
-                <dd>MISP administration, community feed ingestion (CIRCL OSINT, abuse.ch, AlienVault OTX), indicator normalisation, IOC handling</dd>
-                <dt>Programming &amp; Automation</dt>
-                <dd>Python, PowerShell, Bash, JavaScript, Git and GitHub Actions</dd>
-                <dt>Systems &amp; Infrastructure</dt>
-                <dd>Windows Server, Linux, Active Directory, Docker and Docker Compose, networking fundamentals, VPN</dd>
-                <dt>Cloud &amp; Identity</dt>
-                <dd>Microsoft Entra ID (Azure AD), conditional access, MFA, Intune, Microsoft 365 security administration, AWS fundamentals</dd>
-                <dt>Frameworks &amp; Compliance</dt>
-                <dd>NIST CSF, NIST AI RMF, ISO 27001, HIPAA, OWASP Top 10, MITRE ATLAS, risk assessment, access control policy</dd>
-            </dl>
-
-            <h2>Professional Experience</h2>
-
-            <div class="resume-role">
-                <div class="resume-role-header">
-                    <h3>AI Evaluation &amp; Safety Specialist</h3>
-                    <span class="resume-role-dates">2024 – Present</span>
-                </div>
-                <p class="resume-role-meta"><em>Independent / Contract</em> &nbsp;·&nbsp; Remote (United States)</p>
-                <ul>
-                    <li>Design and execute adversarial test cases against frontier LLMs targeting prompt injection, jailbreak and behavioural manipulation, documenting findings in NDA-compliant evaluation reports used to inform safety guardrails.</li>
-                    <li>Audit autonomous AI agent scenarios for reward hacking and evaluator manipulation: review YAML task specifications and scoring rubrics, verify PASS/FAIL trajectories reflect legitimate task completion, and analyse execution logs for world-agent response consistency.</li>
-                    <li>Evaluate model and agent behaviour against the OWASP Top 10 for LLM Applications, the OWASP Agentic AI Top 10 and NIST AI RMF across multiple frontier model families.</li>
-                    <li>Contract across frontier-LLM evaluation and safety platforms including <strong>Snorkel AI, Alignerr, Mercor, Meridian (Invisible)</strong> and <strong>RemoteXperts</strong>, and selected for <strong>LinkedIn's expert verification program</strong>.</li>
-                    <li>Publish an NDA-compliant <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" target="_blank" rel="noopener">AI Evaluation &amp; Safety portfolio</a> on GitHub, including a rubric validation toolkit that identified a scale-anchor defect affecting eight dimensions across my own published rubrics.</li>
-                </ul>
-            </div>
-
-            <div class="resume-role">
-                <div class="resume-role-header">
-                    <h3>Cybersecurity Intern – Corporate Information Systems</h3>
-                    <span class="resume-role-dates">May 2024 – Aug 2024</span>
-                </div>
-                <p class="resume-role-meta"><em>Hobby Lobby</em> &nbsp;·&nbsp; Oklahoma City, OK · On-site</p>
-                <ul>
-                    <li>Deployed and documented a containerised MISP threat-intelligence platform using Docker and Docker Compose, giving the corporate Network Security team a working system for ingesting and operationalising threat indicators.</li>
-                    <li>Automated community threat-feed ingestion in Python across CIRCL OSINT, abuse.ch and AlienVault OTX, normalising per-source schemas and scheduling indicator pushes into MISP, removing an estimated 40% of the manual feed-handling effort.</li>
-                    <li>Triaged alerts and analysed logs in Splunk Enterprise Security alongside the corporate Network Security team.</li>
-                    <li>Ran vulnerability scans with Nessus and contributed to secure architecture reviews.</li>
-                    <li>Presented project outcomes to senior IT staff and authored internal process documentation.</li>
-                </ul>
-            </div>
-
-            <div class="resume-role">
-                <div class="resume-role-header">
-                    <h3>Technical Support Specialist – Microsoft Windows &amp; Office 365</h3>
-                    <span class="resume-role-dates">Jan 2021 – Sep 2024</span>
-                </div>
-                <p class="resume-role-meta"><em>Authorized Microsoft Support Vendor (via Upwork) · Contract</em> &nbsp;·&nbsp; Remote (United States)</p>
-                <ul>
-                    <li>Supported Microsoft 365 environments for customers globally across Exchange, SharePoint, Teams and OneDrive, building endpoint security and identity management depth at enterprise scale.</li>
-                    <li>Resolved Tier-2 identity and access issues covering conditional access policies, MFA enrolment, account recovery and Active Directory permissions.</li>
-                    <li>Automated recurring support workflows in PowerShell, reducing manual ticket-handling time and improving first-response times.</li>
-                    <li>Supported Intune deployment and patch enforcement, and coordinated with internal security teams to maintain endpoint compliance and system hardening.</li>
-                </ul>
-            </div>
-
-            <div class="resume-role">
-                <div class="resume-role-header">
-                    <h3>Student Library Assistant (Research &amp; Information Support)</h3>
-                    <span class="resume-role-dates">Sep 2023 – Apr 2025</span>
-                </div>
-                <p class="resume-role-meta"><em>Oklahoma City University · Part-time</em> &nbsp;·&nbsp; Oklahoma City, OK · On-site</p>
-                <ul>
-                    <li>Resolved patron-facing identity and access issues across Microsoft 365 services (Teams, SharePoint, Exchange, OneDrive) for students and faculty.</li>
-                    <li>Documented recurring workflows to streamline support handover and student onboarding.</li>
-                </ul>
-            </div>
-
-            <div class="resume-role">
-                <div class="resume-role-header">
-                    <h3>IT Support &amp; Systems Administrator</h3>
-                    <span class="resume-role-dates">2014 – Jan 2021</span>
-                </div>
-                <p class="resume-role-meta"><em>Catholic Church of the Resurrection Magodo · Contract</em> &nbsp;·&nbsp; On-site</p>
-                <ul>
-                    <li>Ran day-to-day IT operations for a multi-user site over seven years, delivering Tier 1 and Tier 2 support across endpoints, networking and access management and resolving helpdesk tickets end to end.</li>
-                    <li>Implemented security protocols, managed user access and advised on procurement of secure IT equipment, the systems grounding that later underpinned SOC and cloud identity work.</li>
-                </ul>
-            </div>
-
-            <h2>Projects</h2>
-            <ul class="resume-list resume-projects">
-                <li>
-                    <strong><a href="../lab/">Prompt Injection Simulator and AI Red Team CTF</a></strong>. Browser-based security exhibits. Models prompt-injection attack paths against a deterministic agent and shows which defence layers stop which attack, plus a six-level progressive CTF. Vanilla JavaScript with no backend or model calls, so every result is reproducible. Demonstrates injection attack surface, defence in depth and secure client-side design.
-                </li>
-                <li>
-                    <strong><a href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks" target="_blank" rel="noopener">ai-red-teaming-frameworks</a></strong> <span class="resume-list-meta">(Python, MIT)</span>. Jailbreak taxonomy of 10 categories and 64 patterns published as an installable classifier with a command-line interface, a documented threat model and parity tests that hold the Python and JavaScript implementations to the same behaviour.
-                </li>
-                <li>
-                    <strong><a href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" target="_blank" rel="noopener">MISP Feed Ingest</a></strong> <span class="resume-list-meta">(soc-defensive-portfolio)</span>. Python pipeline that normalises multi-source threat feeds into MISP-ready indicators, with noise suppression for RFC1918 and loopback addresses, Docker Compose deployment and an operator runbook. The test suite caught three defects before release, including a malformed-feed parsing bug.
-                </li>
-                <li>
-                    <strong><a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">Adverse Insight</a></strong> <span class="resume-list-meta">(Streamlit, OpenAI)</span>. Three-agent pipeline that extracts contract clauses, scores them for hidden risk and drafts negotiation language. Built in 48 hours for the Codex Creator Challenge, then red-teamed against its own prompt-injection surface with the findings published as a <a href="../portfolio/case-studies/adverse-insight.html">case study</a>. Hosted on Streamlit's free tier, so the demo sleeps when idle. One click wakes it, about 30 seconds. <a href="https://github.com/chima-ukachukwu-sec/adverse-insight" target="_blank" rel="noopener">[GitHub]</a>
-                </li>
-                <li>
-                    <strong><a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" target="_blank" rel="noopener">Rubric Toolkit</a></strong> <span class="resume-list-meta">(Python)</span>. Inter-rater agreement and rubric validation: Cohen's and Fleiss' kappa, Krippendorff's alpha and per-rater calibration offsets, with statistics checked against published worked examples. Found a scale-anchor gap across eight dimensions of my own rubrics.
-                </li>
-                <li>
-                    <strong>Hands-On Labs &amp; Competitions</strong>. National Cyber League 2023: log analysis, packet inspection, cryptography. TryHackMe and Hack The Box: SOC Level 1, Pre-Security and Junior Penetration Tester paths completed. M.Sc. capstone: identified and remediated network vulnerabilities using Nessus and Nmap. Home lab: Active Directory simulation on Windows Server and Ubuntu with Microsoft 365 configuration.
-                </li>
-            </ul>
-
-            <h2>Certifications</h2>
+            <h2>Professional summary</h2><p>Cybersecurity analyst with a corporate SOC internship, Tier 2 Microsoft 365 experience and independent AI evaluation work. Automated threat intelligence feeds in Python and built a rubric checker that found missing score definitions across eight dimensions.</p>
+<h2>Technical skills</h2><dl class="resume-skills">
+<dt>Security operations</dt><dd>Splunk Enterprise Security, log analysis, MISP, Microsoft Defender, Nessus, Wireshark</dd>
+<dt>AI evaluation</dt><dd>Prompt injection, agent behavior, rubric design, trace analysis, OWASP LLM risks, NIST AI RMF</dd>
+<dt>Automation</dt><dd>Python, PowerShell, Bash, JavaScript, Git, GitHub Actions, Docker Compose, JSON and YAML</dd>
+<dt>Systems and identity</dt><dd>Microsoft 365, Entra ID, MFA, Conditional Access, Active Directory, Intune, Linux</dd>
+</dl>
+<h2>Professional experience</h2>
+<div class="resume-role"><div class="resume-role-header"><h3>Cybersecurity Intern</h3><span class="resume-role-dates">May 2024 – Aug 2024</span></div><p class="resume-role-meta"><em>Hobby Lobby, Corporate Information Systems</em></p><ul><li>Triaged alerts and reviewed logs in Splunk Enterprise Security with the Network Security team. Ran Nessus scans and contributed to security architecture reviews.</li><li>Deployed MISP with Docker Compose. Automated feed ingestion from CIRCL OSINT, abuse.ch and AlienVault OTX in Python, reducing manual feed handling by an estimated 40%.</li><li>Wrote setup and handover instructions and presented the results to senior IT staff.</li></ul></div>
+<div class="resume-role"><div class="resume-role-header"><h3>AI Evaluation &amp; Safety Specialist</h3><span class="resume-role-dates">Jan 2024 – Present</span></div><p class="resume-role-meta"><em>Independent contract work, remote</em></p><ul><li>Design multi-turn tests for language models and agents covering instruction conflicts, prompt injection and inappropriate tool use.</li><li>Review task specifications, scoring rubrics and execution logs to distinguish genuine completion from cases where an agent earns a passing score without meeting the user’s goal.</li><li>Document the expected behavior, observed failure and supporting evidence for reviewers.</li></ul></div>
+<div class="resume-role"><div class="resume-role-header"><h3>Technical Support Specialist, Microsoft 365</h3><span class="resume-role-dates">Jan 2021 – Sep 2024</span></div><p class="resume-role-meta"><em>Authorized Microsoft support vendor</em></p><ul><li>Investigated Tier 2 access issues involving Entra ID, Conditional Access, multifactor authentication and Active Directory permissions. Supported Exchange, Teams, SharePoint and OneDrive.</li><li>Supported Intune deployments and patch enforcement. Automated recurring support tasks in PowerShell.</li></ul></div>
+<div class="resume-role"><div class="resume-role-header"><h3>Student Library Assistant</h3><span class="resume-role-dates">Sep 2023 – Apr 2025</span></div><p class="resume-role-meta"><em>Oklahoma City University, part-time</em></p><ul><li>Resolved Microsoft 365 account and access issues for students and faculty and documented repeatable support procedures.</li></ul></div>
+<div class="resume-role"><div class="resume-role-header"><h3>IT Support &amp; Systems Administrator</h3><span class="resume-role-dates">2014 – Jan 2021</span></div><p class="resume-role-meta"><em>Catholic Church of the Resurrection, Magodo</em></p><ul><li>Managed endpoints, accounts, network connectivity and permissions. Delivered Tier 1 and Tier 2 support and advised on secure equipment purchases.</li></ul></div>
+<h2>Selected independent projects</h2><ul class="resume-list">
+<li><strong><a href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio/tree/main/misp-feed-ingest">MISP Feed Ingest</a></strong> <span class="resume-list-meta">(Python)</span>. Built a Python reference implementation that normalizes threat indicators and records why it drops entries. When a source fails, analysts can distinguish a partial run from a feed that returned no indicators.</li>
+<li><strong><a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">AI Evaluation and Safety</a></strong> <span class="resume-list-meta">(Python)</span>. Ran my rubric validator against two of my own five-point rubrics. All eight dimensions lacked definitions for scores 2 and 4. Revised the scoring anchors and documented the fix. The toolkit also measures agreement between raters.</li>
+<li><strong><a href="https://github.com/chima-ukachukwu-sec/authtrail">AuthTrail</a></strong> <span class="resume-list-meta">(TypeScript and Next.js)</span>. Built a browser-based OpenSSH log analyzer with five detection rules. Each finding links to the original log lines. Rules that depend on timing withhold a finding when the event order is uncertain.</li>
+<li><strong><a href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks">AI Red Teaming Frameworks</a></strong> <span class="resume-list-meta">(Python and JavaScript)</span>. Organized 64 patterns into 10 categories by mechanism. Added regression checks to compare Python and JavaScript classifications. The tool shows which patterns matched and why.</li>
+<li><strong><a href="../lab/injection-sim/index.html">Prompt Injection Simulator</a></strong> <span class="resume-list-meta">(JavaScript)</span>. Built a browser exercise that lets reviewers change one protective control at a time and compare how a simulated support agent behaves. Fixed examples make outcomes repeatable without sending prompts to a model.</li>
+</ul>
+<h2>Certifications</h2><ul class="resume-list">
+<li><strong>CompTIA Security+</strong> (SY0-701)</li><li><strong>CompTIA Network+</strong> (N10-009)</li>
+<li>Microsoft SC-900</li><li>Cisco CyberOps Associate</li><li>Google Cybersecurity Certificate</li><li>Securiti AI Security</li></ul>
+<h2>Education &amp; Training</h2>
             <ul class="resume-list">
-                <li><strong>Cisco CyberOps Associate</strong></li>
-                <li><strong>Microsoft SC-900</strong>, Security, Compliance &amp; Identity Fundamentals</li>
-                <li><strong>AWS Certified Cloud Practitioner</strong></li>
-                <li><strong>Google Cybersecurity Certificate</strong></li>
-                <li><strong>CCEP</strong>, Certified Cybersecurity Educator Professional (Red Team Leaders)</li>
-                <li><strong>CTIGA</strong>, Certified Threat Intelligence &amp; Governance Analyst (Red Team Leaders)</li>
-                <li><strong>AI Security</strong>, Securiti AI</li>
-                <li><strong>Microsoft 365 Fundamentals (MS-900)</strong></li>
-                <li><strong>Microsoft Azure Fundamentals (AZ-900)</strong></li>
-                <li><strong>Microsoft AI Fundamentals (AI-900)</strong></li>
-                <li><strong>BTL1 (Blue Team Labs One)</strong> <span class="resume-list-meta">(in progress)</span></li>
-            </ul>
-
-            <h2>Education &amp; Training</h2>
-            <ul class="resume-list">
-                <li><strong>M.Sc. Computer Science, Cybersecurity</strong>, Oklahoma City University &nbsp;·&nbsp; <span class="resume-list-meta">May 2025 · GPA 3.7 / 4.0</span></li>
+                <li><strong>M.S. Computer Science, Cybersecurity</strong>, Oklahoma City University &nbsp;·&nbsp; <span class="resume-list-meta">May 2025 · GPA 3.7 / 4.0</span></li>
                 <li>
                     <strong>Cybersecurity Mentorship Program (Defensive Security Track)</strong>, Cybersecurity Clarity &nbsp;·&nbsp; <span class="resume-list-meta">Dec 2023 – Dec 2025</span>
-                    <br>Defensive security fundamentals, ethical hacking, OWASP Top 10 and CTF-style labs. Capstone: automated OWASP Top 10 vulnerability tests in Python.
+                    <br>Defensive security fundamentals, ethical hacking, OWASP Top 10 and CTF-style labs.
                 </li>
                 <li><strong>IT Support Graduate</strong>, Per Scholas &nbsp;·&nbsp; <span class="resume-list-meta">2024</span></li>
                 <li><strong>Junior Cloud Practitioner</strong>, ChooseU &nbsp;·&nbsp; <span class="resume-list-meta">2022</span></li>
@@ -273,7 +198,7 @@
     <div class="footer-container">
         <div class="footer-brand">
             <span class="footer-logo">CU<span class="accent">.</span></span>
-            <p>AI Security Analyst &amp; Red Teamer</p>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
         </div>
         <!-- build:footer-links -->
         <div class="footer-links">

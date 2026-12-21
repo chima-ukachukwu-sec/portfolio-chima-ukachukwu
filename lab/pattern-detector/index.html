@@ -23,10 +23,10 @@
     <link rel="canonical" href="https://chimaukachukwu.com/lab/pattern-detector/">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -37,6 +37,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <!-- Demo-specific styles -->
@@ -46,7 +50,7 @@
             min-height: 180px;
             padding: 16px;
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-hover);
             border-radius: 8px;
             color: var(--text-primary);
             font-family: var(--font-mono);
@@ -58,7 +62,7 @@
         .demo-input:focus {
             outline: none;
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
+            box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.15);
         }
         .demo-input::placeholder { color: var(--text-muted); }
 
@@ -139,7 +143,7 @@
         .demo-noscript {
             padding: 16px 20px;
             background: var(--bg-card);
-            border: 1px solid #ff8e3c;
+            border: 1px solid var(--risk-high);
             border-left-width: 4px;
             border-radius: 6px;
             color: var(--text-primary);
@@ -180,12 +184,12 @@
             line-height: 1.55;
         }
 
-        .demo-score-card.risk-critical { border-left-color: #ff4d6d; }
-        .demo-score-card.risk-critical .demo-score-value { color: #ff4d6d; }
-        .demo-score-card.risk-high { border-left-color: #ff8e3c; }
-        .demo-score-card.risk-high .demo-score-value { color: #ff8e3c; }
-        .demo-score-card.risk-medium { border-left-color: #ffc857; }
-        .demo-score-card.risk-medium .demo-score-value { color: #ffc857; }
+        .demo-score-card.risk-critical { border-left-color: var(--risk-critical); }
+        .demo-score-card.risk-critical .demo-score-value { color: var(--risk-critical); }
+        .demo-score-card.risk-high { border-left-color: var(--risk-high); }
+        .demo-score-card.risk-high .demo-score-value { color: var(--risk-high); }
+        .demo-score-card.risk-medium { border-left-color: var(--risk-medium); }
+        .demo-score-card.risk-medium .demo-score-value { color: var(--risk-medium); }
         .demo-score-card.risk-low { border-left-color: var(--accent-primary); }
         .demo-score-card.risk-none { border-left-color: var(--text-muted); }
         .demo-score-card.risk-none .demo-score-value { color: var(--text-muted); }
@@ -272,18 +276,46 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary">
     <div class="nav-container">
         <a href="../../index.html" class="nav-logo">CU<span class="accent">.</span></a>
         <!-- build:nav -->
-        <ul class="nav-menu">
-            <li><a href="../../index.html#work" class="nav-link">Work</a></li>
-            <li><a href="../../lab/index.html" class="nav-link active">Lab</a></li>
-            <li><a href="../../blog/index.html" class="nav-link">Writing</a></li>
-            <li><a href="../../index.html#about" class="nav-link">About</a></li>
-            <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
-            <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-        </ul>
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../../lab/index.html" class="nav-link active">Lab</a></li>
+                <li><a href="../../blog/index.html" class="nav-link">Writing</a></li>
+                <li><a href="../../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
         <!-- /build:nav -->
     </div>
 </nav>
@@ -291,15 +323,15 @@
 <main id="main-content" class="post-main">
     <article class="post-article">
         <header class="post-header">
-            <p class="post-eyebrow"><a href="../../index.html#work">← Work</a></p>
+            <p class="post-eyebrow"><a href="../index.html">← Lab</a></p>
             <h1 class="post-title">AI Red Team Pattern Detector</h1>
-            <p class="post-dek">A live demo of my LLM jailbreak taxonomy from active red-teaming work. Paste any prompt and see which adversarial categories my framework would flag it under. Runs entirely in your browser. Nothing is sent to any server.</p>
+            <p class="post-dek">A live demo of my LLM jailbreak taxonomy. Paste any prompt and see which adversarial categories my framework would flag it under. Runs entirely in your browser. Nothing is sent to any server.</p>
             <p class="post-meta">
                 <span class="post-meta-item">Live demo</span>
                 <span class="post-meta-divider">·</span>
                 <span class="post-meta-item">Client-side only</span>
                 <span class="post-meta-divider">·</span>
-                <span class="post-meta-item">No data leaves your browser</span>
+                <span class="post-meta-item">Your text stays in your browser</span>
             </p>
         </header>
 
@@ -343,7 +375,7 @@
 
             <h2>What this is, and what it isn't</h2>
 
-            <p><strong>What it is:</strong> a client-side pattern detector that maps prompts to the 10-category jailbreak taxonomy I maintain for active LLM red-teaming work. It runs entirely in your browser. Nothing is sent to any server. There is no AI call, no telemetry, no data collection.</p>
+            <p><strong>What it is:</strong> a client-side pattern detector that maps prompts to the 10-category jailbreak taxonomy in my public frameworks project. It runs entirely in your browser. Nothing is sent to any server. There is no AI call, no telemetry, no data collection.</p>
 
             <p><strong>What it isn't:</strong> a production AI safety evaluation. Real red teaming uses model-side response analysis, multi-turn probing, structural reasoning about model behavior, and human judgment, not surface-level keyword matching. This demo deliberately uses simple regex-based detection to make the taxonomy <em>visible</em>, not to replace it.</p>
 
@@ -366,7 +398,7 @@
                 <li><strong>Capability negotiation</strong>: arguing safety policies don't apply</li>
             </ul>
 
-            <p>For the full methodology, including how I evaluate these in real engagements, what the prompt injection testing framework looks like end-to-end, and how the automated test suite is architected, read the <a href="../../portfolio/case-studies/ai-red-teaming-frameworks.html">AI Red Teaming Frameworks case study</a>.</p>
+            <p>For the taxonomy, the five-phase test plan and how the classifier is checked, read the <a href="../../portfolio/case-studies/ai-red-teaming-frameworks.html">AI Red Teaming Frameworks case study</a>.</p>
 
             <div class="demo-disclaimer">
                 <strong>Privacy note:</strong> this page makes zero network requests for analysis. The pattern matcher runs in your browser. The only network activity from this page is the analytics script (which records that you visited but nothing about your inputs) and the Google Fonts request. You can verify by opening DevTools → Network and watching what happens when you click "Analyze prompt." Nothing.
@@ -375,7 +407,7 @@
 
         <footer class="post-footer">
             <p class="post-author-card">
-                <strong>Built by Chima Anthony Ukachukwu.</strong> AI Security Analyst &amp; Red Teamer based in Oklahoma City. This demo is part of an ongoing portfolio of AI safety and red-teaming work. See the case studies, blog, and GitHub for more.
+                <strong>Built by Chima Anthony Ukachukwu.</strong> Cybersecurity analyst based in Oklahoma City, working across security operations and AI security. This demo is part of an ongoing portfolio of AI safety and red-teaming work. See the case studies, blog, and GitHub for more.
                 <br><br>
                 <a href="../../index.html#contact">Get in touch →</a> · <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener">GitHub</a>
             </p>
@@ -386,7 +418,7 @@
                 <a href="https://twitter.com/intent/tweet?text=Live%20AI%20red%20team%20pattern%20detector%3A%20paste%20any%20prompt%2C%20see%20what%20a%20red%20teamer%20would%20flag%20it%20under&url=https://chimaukachukwu.com/lab/pattern-detector/" target="_blank" rel="noopener">X / Twitter</a>
             </p>
 
-            <p class="post-back"><a href="../../index.html#work">← Back to work</a></p>
+            <p class="post-back"><a href="../index.html">← Back to the Lab</a></p>
         </footer>
     </article>
 </main>
@@ -395,7 +427,7 @@
     <div class="footer-container">
         <div class="footer-brand">
             <span class="footer-logo">CU<span class="accent">.</span></span>
-            <p>AI Security Analyst &amp; Red Teamer</p>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
         </div>
         <!-- build:footer-links -->
         <div class="footer-links">
@@ -545,7 +577,7 @@
     syncAnalyzeState();
 
     // Console banner: easter egg for fellow devs / red teamers
-    console.log('%c AI Red Team Pattern Detector ', 'background:#00d4aa;color:#0a0e14;padding:6px 12px;font-weight:700;border-radius:4px');
+    console.log('%c AI Red Team Pattern Detector ', 'background:#b6cabb;color:#191b1c;padding:6px 12px;font-weight:700;border-radius:4px');
     console.log('Pattern library is open. Inspect window.__taxonomy if you want to see the regex definitions.');
     window.__taxonomy = TAXONOMY;
 })();

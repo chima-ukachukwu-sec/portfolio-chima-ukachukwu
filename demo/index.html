@@ -15,10 +15,10 @@
     <meta http-equiv="refresh" content="0; url=../lab/pattern-detector/index.html">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -29,6 +29,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 </head>
 <body>

@@ -1,47 +1,27 @@
 # Copyright
 
-Copyright (c) 2026 Chima Anthony Ukachukwu. All rights reserved.
+Copyright (c) 2026 Chima Anthony Ukachukwu. All rights reserved in my original work.
 
-This repository has no open-source licence, and that is a decision rather than
-an oversight. My other repositories are MIT or CC BY 4.0 because they are meant
-to be used. This one is my personal site: the writing, the case studies, the
-photograph and the biography are mine, and republishing them under someone
-else's name is the specific thing a permissive licence would allow.
+This site has no open-source license, and that is deliberate. It is my personal site. Third-party components are not covered by this reservation.
 
 ## What you may do
 
-Read it, and take ideas from how it is built. I would rather people learned
-something from this than not. In particular you are welcome to study:
-
-- `tools/build-pages.js` and `tools/build-blog.js`, author-time generators that
-  keep the site a plain static build with no runtime dependency
-- `.github/workflows/verify.yml`, which fails the build on stale generated
-  markup, broken links, type errors, or assets over budget
-- `css/style.css`, where the design tokens live in `:root` and nothing invents
-  a value outside the scale
-- `js/lib/`, the deterministic classifiers behind the Lab. The taxonomy in
-  `taxonomy.js` is published separately as a Python package under MIT at
-  [ai-red-teaming-frameworks](https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks)
-  if you want something you can actually reuse
-
-Reimplement any technique here in your own words and your own design. That is
-how everybody learns to build things.
+Read it, and take ideas from how it is built. You are welcome to study `css/style.css`, where the design tokens live, and `js/lib/`, which includes the rule-based classifiers behind the Lab. Reimplement any technique here in your own words and your own design.
 
 ## What you may not do
 
-- Republish the written content: blog posts, case studies, the About text or
-  the resume
-- Reuse the photograph or the personal branding
-- Deploy a copy of this site with the name and biography changed, and present
-  it as your own portfolio
+- Republish the written content: blog posts, case studies, the About text or the résumé.
+- Reuse the photograph or the personal branding.
+- Deploy a copy of this site with the name and biography changed, and present it as your own portfolio.
 
 ## Third-party components
 
-Fonts in `assets/fonts/` are Inter and JetBrains Mono, both under the SIL Open
-Font Licence, self-hosted rather than fetched from a third party. They carry
-their own terms and are not covered by the reservation above.
+The fonts in `assets/fonts/` are Inter and JetBrains Mono. Some inline icons match drawings in the Feather and Lucide icon sets. These stay under their own licenses. The copyright notices and license texts are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+## Separate project
+
+My separate Python project, redteam-taxonomy, is available under the [MIT license](https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks/blob/main/LICENSE).
 
 ## Contact
 
-Questions about reuse, or a request that falls between the lines above:
-chima.ukachukwu.sec@gmail.com
+Questions about reuse, or a request that falls between the lines above: chima.ukachukwu.sec@gmail.com

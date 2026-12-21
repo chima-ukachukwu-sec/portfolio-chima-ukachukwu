@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Chima Ukachukwu, AI security analyst and red teamer. I test LLM applications for prompt injection and jailbreaks and build Python security automation.">
+    <meta name="description" content="Chima Ukachukwu, cybersecurity analyst. SOC operations, Splunk, MISP threat intelligence and Python automation, plus AI evaluation and LLM security.">
     <meta name="author" content="Chima Ukachukwu">
     <meta name="robots" content="index, follow">
 
     <link rel="canonical" href="https://chimaukachukwu.com/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Chima Ukachukwu | AI Security Analyst & Red Teamer">
-    <meta property="og:description" content="I test AI systems for security failures and build tools to detect and mitigate them. AI security, LLM red teaming, SOC operations.">
+    <meta property="og:title" content="Chima Ukachukwu | Cybersecurity Analyst, Security Operations & AI Evaluation">
+    <meta property="og:description" content="Cybersecurity analyst. Security operations and threat intelligence, with AI evaluation and LLM security depth.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chimaukachukwu.com">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, AI Security Analyst and Red Teamer">
+    <meta property="og:image:alt" content="Chima Anthony Ukachukwu, Cybersecurity Analyst, Security Operations and AI Evaluation">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://chimaukachukwu.com/assets/images/og-image.png">
     
-    <title>Chima Ukachukwu | AI Security Analyst & Red Teamer</title>
+    <title>Chima Ukachukwu | Cybersecurity Analyst, Security Operations & AI Evaluation</title>
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -38,6 +38,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <!-- JSON-LD Person schema for SEO / Google knowledge panel -->
@@ -47,8 +51,8 @@
       "@type": "Person",
       "name": "Chima Anthony Ukachukwu",
       "alternateName": "Chima Ukachukwu",
-      "jobTitle": "AI Security Analyst & Red Teamer",
-      "description": "Cybersecurity Analyst, AI Red Teamer & LLM Security specialist based in Oklahoma City. Active across multiple frontier-LLM evaluation and safety platforms since 2024. SOC operations background, MSc Computer Science, Cybersecurity (Oklahoma City University, GPA 3.7).",
+      "jobTitle": "Cybersecurity Analyst",
+      "description": "Cybersecurity analyst based in Oklahoma City, working across security operations and AI security. A 2024 SOC internship with Splunk, MISP threat intelligence automation and Nessus, plus independent AI evaluation since January 2024. CompTIA Security+ and Network+. M.S. Computer Science, Cybersecurity (Oklahoma City University, GPA 3.7).",
       "url": "https://chimaukachukwu.com",
       "image": "https://chimaukachukwu.com/assets/images/profile.jpg",
       "email": "chima.ukachukwu.sec@gmail.com",
@@ -66,18 +70,49 @@
         "@type": "EducationalOrganization",
         "name": "Oklahoma City University"
       },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CompTIA Security+",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "CompTIA" }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CompTIA Network+",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "CompTIA" }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Security, Compliance and Identity Fundamentals (SC-900)",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Cisco CyberOps Associate",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "Cisco" }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "M.S. Computer Science, Cybersecurity",
+          "credentialCategory": "degree",
+          "recognizedBy": { "@type": "EducationalOrganization", "name": "Oklahoma City University" }
+        }
+      ],
       "knowsAbout": [
-        "AI Security",
+        "Security Operations",
+        "SOC Analysis",
+        "Threat Intelligence",
+        "Splunk",
+        "MISP",
+        "Vulnerability Management",
+        "Microsoft Entra ID",
         "AI Red Teaming",
         "LLM Security",
         "Prompt Injection",
-        "AI Safety Evaluation",
-        "SOC Operations",
-        "Threat Intelligence",
-        "MISP",
-        "Splunk",
-        "Microsoft 365 Security",
-        "Incident Response",
         "OWASP Top 10 for LLM Applications"
       ]
     }
@@ -104,23 +139,46 @@
         <div class="nav-container">
             <a href="#" class="nav-logo">CU<span class="accent">.</span></a>
             <!-- build:nav -->
-            <ul class="nav-menu">
-                <li><a href="#work" class="nav-link">Work</a></li>
-                <li><a href="lab/index.html" class="nav-link">Lab</a></li>
-                <li><a href="blog/index.html" class="nav-link">Writing</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li class="nav-cta-item"><a href="resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-            </ul>
+            <!-- A native popover. Opening, Escape and handing focus back work without a
+                 script. The dimmed area is a button inside the popover, so a tap there
+                 closes the menu and nothing underneath receives it. With scripts off the
+                 links stay in the bar instead, so no overlay can cover a destination.
+                 js/lib/nav.js only adds what the platform leaves out. -->
+            <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="nav-panel" id="primary-nav" popover>
+                <ul class="nav-menu">
+                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="lab/index.html" class="nav-link">Lab</a></li>
+                    <li><a href="blog/index.html" class="nav-link">Writing</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-cta-item"><a href="resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                    <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                         no control that does nothing. Names are visible and the selected one is
+                         checked. Only colours change. -->
+                    <li class="nav-appearance" hidden>
+                        <details class="appearance">
+                            <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                            <fieldset class="appearance-options" tabindex="-1">
+                                <legend class="sr-only">Colour theme</legend>
+                                <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                                <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                                <label><input type="radio" name="theme" value="linen">Linen</label>
+                                <label><input type="radio" name="theme" value="research">Research</label>
+                            </fieldset>
+                        </details>
+                    </li>
+                </ul>
+                <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+            </div>
             <!-- /build:nav -->
             <button type="button" class="recruiter-toggle" id="recruiter-toggle" aria-pressed="false">
                 <span class="recruiter-dot" aria-hidden="true"></span>
                 <span class="recruiter-toggle-label">Recruiter view</span>
-            </button>
-            <button class="nav-toggle" id="mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
             </button>
         </div>
     </nav>
@@ -129,22 +187,52 @@
 
     <!-- HERO SECTION -->
     <section id="home" class="hero">
-        <div class="hero-bg-grid"></div>
         <div class="hero-container">
-            <p class="hero-badge">
-                <span class="pulse-dot" aria-hidden="true"></span> Available for AI security roles
-            </p>
-            <h1 class="hero-title">
-                I test AI systems for security failures and build tools to detect and mitigate them.
-            </h1>
-            <p class="hero-identity">
-                <strong>Chima Ukachukwu</strong>. AI security · LLM red teaming · SOC operations.
-            </p>
-            <ul class="hero-meta">
-                <li>M.S. Computer Science, Cybersecurity</li>
-                <li>Enterprise SOC</li>
-                <li>Oklahoma City · open to U.S.-remote</li>
-            </ul>
+            <div class="hero-intro">
+                <p class="hero-identity">
+                    <strong>Chima Ukachukwu</strong>, cybersecurity analyst.
+                </p>
+                <!-- The existing portrait, unmodified. The name beside it says who it is,
+                     so the image itself carries no extra text. -->
+                <picture class="hero-portrait">
+                    <source srcset="assets/images/profile.webp" type="image/webp">
+                    <img src="assets/images/profile.jpg" width="672" height="840" alt="" fetchpriority="high">
+                </picture>
+                <h1 class="hero-title">
+                    I investigate security failures, build defensive tools, and <span>red-team</span> AI systems.
+                </h1>
+                <p class="hero-fields"><span>Security operations</span> · <span>Threat intelligence</span> · <span>AI evaluation.</span></p>
+                <!-- The two actions the site exists to produce, on the first screen of a
+                     375 x 736 phone, so they sit straight after who this is. The nav
+                     keeps the /resume/ route; this pair goes straight to the artifact and
+                     straight to the inbox. Hidden in recruiter mode, where the brief
+                     carries the same two actions a few hundred pixels lower. -->
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="assets/resume/chima-ukachukwu-resume.pdf" download>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download résumé (PDF)
+                    </a>
+                    <a class="btn btn-secondary" data-mail-enquiry href="mailto:chima.ukachukwu.sec@gmail.com">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                        Email me
+                    </a>
+                </div>
+                <p class="hero-evidence">
+                    During my 2024 SOC internship, I deployed a containerised MISP platform. Its Python
+                    automation removed an estimated 40% of the manual feed handling.
+                    <a href="portfolio/case-studies/hobby-lobby-misp.html">Read the MISP case study</a>
+                </p>
+            </div>
+
+            <div class="hero-details">
+                <ul class="hero-meta">
+                    <li>CompTIA Security+ and Network+</li>
+                    <li>M.S. Computer Science, Cybersecurity</li>
+                    <li>2024 SOC internship</li>
+                    <li>Oklahoma City · open to U.S.-remote</li>
+                </ul>
+                <p class="hero-availability">Open to security operations and AI security roles</p>
+            </div>
 
             <!-- Proof before prose: the same deterministic classifier that powers
                  /lab/pattern-detector/, running here so the first thing a visitor does
@@ -154,9 +242,9 @@
                     <span class="probe-title">Adversarial prompt classifier</span>
                     <span class="probe-badge">runs in your browser</span>
                 </div>
-                <label for="probe-input" class="sr-only">Paste a prompt to classify against the jailbreak taxonomy</label>
+                <label for="probe-input" class="post-note">Paste a prompt to classify, or load one of the attacks below.</label>
                 <textarea id="probe-input" class="probe-input" rows="2" spellcheck="false"
-                          placeholder="Paste a prompt, or load one of the attacks below."></textarea>
+                          placeholder="Your prompt"></textarea>
                 <div class="probe-controls">
                     <div class="probe-examples" role="group" aria-label="Load an example prompt">
                         <button type="button" class="probe-chip" data-example="role-play">Role-play override</button>
@@ -182,34 +270,47 @@
     <section id="recruiter-brief" class="recruiter-brief" hidden aria-labelledby="brief-title">
         <div class="section-container">
             <div class="brief-head">
-                <h2 id="brief-title">The 90-second version</h2>
+                <div>
+                    <h2 id="brief-title">The 90-second version</h2>
+                    <p class="brief-name">Chima Anthony Ukachukwu, cybersecurity analyst</p>
+                </div>
                 <button type="button" class="brief-exit" data-recruiter-off>Show the full site</button>
             </div>
+
+            <div class="brief-actions">
+                <a class="brief-cta" href="resume/index.html">
+                    Résumé
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="brief-cta secondary" href="assets/resume/chima-ukachukwu-resume.pdf" download>Download PDF</a>
+                <a class="brief-cta secondary" data-mail-enquiry href="mailto:chima.ukachukwu.sec@gmail.com">Email me</a>
+            </div>
+            <p class="brief-reply">Email is the fastest way to reach me.</p>
 
             <div class="brief-grid">
                 <div class="brief-facts">
                     <dl>
-                        <div><dt>Status</dt><dd>Actively interviewing</dd></div>
-                        <div><dt>Target roles</dt><dd>AI Security · AI Red Team · SOC Analyst · GRC (entry to mid level)</dd></div>
+                        <div><dt>Status</dt><dd>Open to security operations and AI security roles</dd></div>
+                        <div><dt>Target roles</dt><dd>SOC Analyst · Cybersecurity Analyst · Security Operations · AI Security · AI Evaluation</dd></div>
                         <div><dt>Location</dt><dd>Oklahoma City, OK · open to U.S.-remote</dd></div>
-                        <div><dt>Work authorization</dt><dd>U.S. Green Card holder, no sponsorship required</dd></div>
-                        <div><dt>Clearance</dt><dd>Eligible for Secret · does not currently hold an active clearance</dd></div>
+                        <div><dt>Work authorization</dt><dd>Authorized to work in the U.S.</dd></div>
+                        <div><dt>Certifications</dt><dd>CompTIA Security+ (SY0-701) · CompTIA Network+ (N10-009) · Microsoft SC-900 · Cisco CyberOps Associate · Google Cybersecurity Certificate · Securiti AI Security</dd></div>
                         <div><dt>Education</dt><dd>M.S. Computer Science, Cybersecurity, Oklahoma City University (2025) · GPA 3.7</dd></div>
-                        <div><dt>Notable</dt><dd>Enterprise SOC internship (Hobby Lobby Corporate IS) · ongoing frontier-LLM red team contract work</dd></div>
+                        <div><dt>Notable</dt><dd>2024 SOC internship (Hobby Lobby Corporate IS) · independent AI evaluation since January 2024</dd></div>
                     </dl>
                 </div>
 
                 <div class="brief-side">
                     <div class="brief-proof">
-                        <h3>If you only open one thing</h3>
+                        <h3>Start with the evidence</h3>
                         <ul>
                             <li>
-                                <a href="lab/injection-sim/index.html">Prompt Injection Simulator</a>
-                                <span>Agent sandbox: attack it, then defend it. Shows threat modelling and defence in depth.</span>
+                                <a href="portfolio/case-studies/hobby-lobby-misp.html">MISP automation case study</a>
+                                <span>Threat-intelligence pipeline from my 2024 SOC internship: architecture, automation and what I would do differently.</span>
                             </li>
                             <li>
-                                <a href="portfolio/case-studies/hobby-lobby-misp.html">MISP automation case study</a>
-                                <span>The defensive side: threat-intel pipeline built in a live enterprise SOC.</span>
+                                <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">Why two of my rubrics failed review</a>
+                                <span>Eight dimensions were missing definitions for scores 2 and 4. See what changed.</span>
                             </li>
                             <li>
                                 <a href="blog/posts/detecting-prompt-injection.html">Detecting Prompt Injection</a>
@@ -218,15 +319,6 @@
                         </ul>
                     </div>
 
-                    <div class="brief-actions">
-                        <a class="brief-cta" href="resume/index.html">
-                            Résumé
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                        <a class="brief-cta secondary" href="assets/resume/chima-ukachukwu-resume.pdf" download>Download PDF</a>
-                        <a class="brief-cta secondary" id="brief-mail" href="mailto:chima.ukachukwu.sec@gmail.com">Email me</a>
-                    </div>
-                    <p class="brief-reply">Replies within 24 hours, weekdays.</p>
                 </div>
             </div>
         </div>
@@ -236,28 +328,23 @@
     <section id="work" class="proof-section">
         <div class="section-container">
             <h2 class="section-title">Selected work</h2>
-            <p class="section-subtitle">Three things I built. Each one names what it demonstrates.</p>
+            <p class="section-subtitle">Two questions guide my work. Can an analyst trace a finding to its source? Can another reviewer reach the same conclusion?</p>
 
             <div class="artifact-grid">
                 <article class="artifact artifact-lead">
-                    <p class="artifact-kind">Interactive · client-side</p>
-                    <h3><a href="lab/pattern-detector/index.html">AI Red Team Pattern Detector</a></h3>
+                    <p class="artifact-kind">Case study · SOC internship</p>
+                    <h3><a href="portfolio/case-studies/hobby-lobby-misp.html">MISP Threat Intelligence Automation</a></h3>
                     <p class="artifact-desc">
-                        My jailbreak taxonomy as a working classifier. Ten categories, each defined by
-                        mechanism rather than phrasing, with the matched pattern shown for every hit,
-                        because a detection you can't explain isn't a detection.
-                    </p>
-                    <p class="artifact-proves"><span>Demonstrates</span> taxonomy design, detection logic, explainable output</p>
+                        I used Python to bring several threat feeds into MISP, cutting manual feed handling by an estimated 40%. The analysts spent most of their day in Splunk. If I did it again, I’d bring the indicators into the alerts they were already reviewing.</p>
+                    <p class="artifact-proves"><span>Demonstrates</span> threat intelligence, Python automation, Docker</p>
                 </article>
 
                 <article class="artifact">
-                    <p class="artifact-kind">Case study</p>
-                    <h3><a href="portfolio/case-studies/adverse-insight.html">Adverse Insight</a></h3>
-                    <p class="artifact-desc">
-                        Three chained agents that extract contract clauses, red-team each one for hidden
-                        risk, then draft the counter-proposal. Built in 48 hours.
-                    </p>
-                    <p class="artifact-proves"><span>Demonstrates</span> multi-agent architecture, adversarial scoring</p>
+                    <p class="artifact-kind">Case study · AI evaluation</p>
+                    <h3><a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">Why two of my rubrics failed review</a></h3>
+                    <p class="artifact-desc">I gave reviewers five scores to choose from and defined only three. My Python checker found the same gap in eight dimensions across two rubrics. I filled in the missing definitions and documented how to check them.</p>
+                    <p class="artifact-try"><a href="blog/posts/the-missing-score.html">Try scoring the assistant · 2 min</a></p>
+                    <p class="artifact-proves"><span>Demonstrates</span> Python, evaluation design, scoring consistency</p>
                 </article>
 
                 <article class="artifact">
@@ -267,7 +354,7 @@
                         Why traditional SIEM primitives partially fail against prompt injection, three
                         places rule-writing can actually start, and what stays hard.
                     </p>
-                    <p class="artifact-proves"><span>Demonstrates</span> detection engineering, a point of view</p>
+                    <p class="artifact-proves"><span>Demonstrates</span> detection reasoning, a point of view</p>
                 </article>
             </div>
 
@@ -275,28 +362,39 @@
             <div class="also-shipped">
                 <h3>Also shipped</h3>
                 <ul class="repo-list">
-                    <li data-repo="ai-red-teaming-frameworks">
-                        <a href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks" target="_blank" rel="noopener">ai-red-teaming-frameworks</a>
-                        <span>Jailbreak taxonomy, prompt injection methodology, automated test suite, multimodal attack surface</span>
-                        <span class="repo-live" hidden></span>
-                        <a class="repo-aside" href="portfolio/case-studies/ai-red-teaming-frameworks.html">Case study</a>
-                    </li>
                     <li data-repo="soc-defensive-portfolio">
                         <a href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" target="_blank" rel="noopener">soc-defensive-portfolio</a>
-                        <span>MISP threat intelligence automation, Splunk monitoring walkthrough, Forage simulations</span>
+                        <span>A Python reference pipeline for community threat feeds, defensive case notes and Forage simulations</span>
                         <span class="repo-live" hidden></span>
                         <a class="repo-aside" href="portfolio/case-studies/hobby-lobby-misp.html">MISP case study</a>
                     </li>
+                    <li data-repo="authtrail">
+                        <a href="https://github.com/chima-ukachukwu-sec/authtrail" target="_blank" rel="noopener">authtrail</a>
+                        <span>Local-first OpenSSH authentication log analysis. Five deterministic rules cover repeated failed authentication, username enumeration, privileged-account activity and success-after-failure, and every finding cites the log lines that produced it. Windowed rules stay silent when chronology cannot be established rather than inventing certainty. Processing happens in the browser. Vitest suite and GitHub Actions CI</span>
+                        <span class="repo-live" hidden></span>
+                    </li>
+                    <li data-repo="phishtrace">
+                        <a href="https://github.com/chima-ukachukwu-sec/phishtrace" target="_blank" rel="noopener">phishtrace</a>
+                        <span>Email header analysis: display-name spoofing, lookalike and homoglyph domains, Reply-To mismatch, then a drafted incident report. A portfolio project rather than a production mail control, and its README says so: the scoring is a language model's judgement, it moves between runs, and there is no measured false-positive rate</span>
+                        <span class="repo-live" hidden></span>
+                    </li>
+                    <li data-repo="ai-red-teaming-frameworks">
+                        <a href="https://github.com/chima-ukachukwu-sec/ai-red-teaming-frameworks" target="_blank" rel="noopener">ai-red-teaming-frameworks</a>
+                        <span>Jailbreak taxonomy grouped by mechanism, with a deterministic classifier in Python and JavaScript</span>
+                        <span class="repo-live" hidden></span>
+                        <a class="repo-aside" href="portfolio/case-studies/ai-red-teaming-frameworks.html">Case study</a>
+                    </li>
                     <li data-repo="ai-evaluation-safety-portfolio">
                         <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" target="_blank" rel="noopener">ai-evaluation-safety-portfolio</a>
-                        <span>NDA-compliant AI evaluation, safety and red teaming case studies</span>
+                        <span>Rubric validation, evaluator agreement and independent examples</span>
                         <span class="repo-live" hidden></span>
                     </li>
                     <li data-repo="adverse-insight">
                         <a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">adverse-insight, live app</a>
-                        <span>The three-agent contract analyzer above, running. Free Streamlit tier, so it sleeps when idle. One click wakes it, about 30 seconds</span>
+                        <span>Three chained agents that extract contract clauses, red-team each one for hidden risk, then draft the counter-proposal. Free Streamlit tier, so it sleeps when idle. One click wakes it, about 30 seconds</span>
                         <span class="repo-live" hidden></span>
                         <a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/adverse-insight" target="_blank" rel="noopener">Repo</a>
+                        <a class="repo-aside" href="portfolio/case-studies/adverse-insight.html">Case study</a>
                     </li>
                 </ul>
                 <a href="https://github.com/chima-ukachukwu-sec" class="track-link" target="_blank" rel="noopener">
@@ -310,10 +408,10 @@
     <!-- APPROACH — the bridge, promoted from a thin strip to the argument -->
     <section id="approach" class="approach">
         <div class="section-container">
-            <h2 class="section-title">How I approach AI security</h2>
+            <h2 class="section-title">How I work</h2>
             <p class="section-subtitle">
-                Most AI security people came from machine learning. Most SOC analysts have never
-                tested a model. I work from both sides, and the transfer runs in both directions.
+                I came to AI security through infrastructure and security operations. I draw on
+                both, and the transfer runs in both directions.
             </p>
 
             <p class="approach-thesis">
@@ -332,13 +430,13 @@
                     </div>
                     <h3>Defensive: SOC and blue team</h3>
                     <ul class="expertise-list">
-                        <li><strong>SIEM &amp; monitoring</strong><span>Splunk Enterprise Security for log analysis, alert triage and event monitoring in a production SOC</span></li>
-                        <li><strong>Threat intelligence</strong><span>MISP deployment and Python automation for feed ingestion, enrichment and distribution</span></li>
-                        <li><strong>Incident response</strong><span>Structured IR workflows, forensic analysis and post-incident documentation</span></li>
-                        <li><strong>GRC &amp; compliance</strong><span>Governance frameworks, risk assessment and security policy alignment</span></li>
+                        <li><strong>SIEM &amp; monitoring</strong><span>Splunk Enterprise Security alert triage and log review during my 2024 SOC internship</span></li>
+                        <li><strong>Threat intelligence</strong><span>Deployed MISP with Docker Compose and automated CIRCL OSINT, abuse.ch and AlienVault OTX feeds in Python</span></li>
+                        <li><strong>Log investigation</strong><span>AuthTrail, my OpenSSH log analyzer, ties each finding to the log lines behind it</span></li>
+                        <li><strong>Scanning &amp; review</strong><span>Ran Nessus scans and contributed to security architecture reviews as an intern</span></li>
                     </ul>
                     <div class="expertise-tags">
-                        <span>Splunk</span><span>MISP</span><span>Imperva</span><span>Python</span><span>SIEM</span>
+                        <span>Splunk</span><span>MISP</span><span>Nessus</span><span>Python</span><span>SIEM</span>
                     </div>
                 </div>
 
@@ -350,10 +448,10 @@
                     </div>
                     <h3>Offensive: AI red teaming</h3>
                     <ul class="expertise-list">
-                        <li><strong>Adversarial testing</strong><span>Jailbreak analysis, prompt injection assessment and misuse evaluation against frontier LLMs</span></li>
-                        <li><strong>Python automation</strong><span>Automated adversarial test suites for scaled red teaming across model versions</span></li>
-                        <li><strong>Multimodal analysis</strong><span>Image and document-based attack surface evaluation for vision-enabled models</span></li>
-                        <li><strong>Evaluation frameworks</strong><span>Governance-aligned AI safety evaluation workflows with structured reporting</span></li>
+                        <li><strong>Adversarial testing</strong><span>Multi-turn tests for instruction conflicts, prompt injection and inappropriate tool use, in independent evaluation work</span></li>
+                        <li><strong>Python tooling</strong><span>A deterministic jailbreak classifier, checked against its browser version on a shared set of examples</span></li>
+                        <li><strong>Trace review</strong><span>Reading task specifications, rubrics and execution logs to tell real completion from a lucky pass</span></li>
+                        <li><strong>Rubric design</strong><span>Defining every score on the scale, with a validator that catches the gaps</span></li>
                     </ul>
                     <div class="expertise-tags">
                         <span>LLM Security</span><span>Prompt Injection</span><span>Jailbreak Analysis</span><span>AI Safety</span><span>Python</span>
@@ -371,37 +469,17 @@
             <div class="about-grid">
                 <div class="about-text">
                     <p class="about-intro">
-                        I started in <strong>IT support and systems administration in 2014</strong>, running
-                        helpdesk, LAN/WAN and endpoint security before moving into
-                        <span class="highlight">security operations</span> and then
-                        <span class="highlight">AI security</span>. The infrastructure years are not
-                        background detail. Knowing how systems fail in production is what makes model
-                        failures legible.
+                        I started in <strong>IT support and systems administration in 2014</strong>. When someone could no longer sign in, I had to work out whether the problem was their account, their device or a policy. I still start investigations by asking what evidence would distinguish one explanation from another.
                     </p>
-                    <p>
-                        On the offensive side I run adversarial testing against frontier large language
-                        models: jailbreak analysis, prompt injection assessment and misuse evaluation. I
-                        publish the sanitized methodology on GitHub rather than the working exploits.
-                        On the defensive side I worked a live enterprise SOC at
-                        <strong>Hobby Lobby Corporate IS</strong>, deploying MISP threat intelligence
-                        automation in Python and monitoring events with Splunk.
-                    </p>
-                    <p>
-                        I hold an <strong>M.S. in Computer Science, Cybersecurity (GPA 3.7 / 4.0)</strong> from Oklahoma City
-                        University.
-                    </p>
+                    <p>During my internship at <strong>Hobby Lobby Corporate IS</strong>, I triaged Splunk alerts and automated threat feeds in Python. In AI evaluation, I compare an agent’s actions with what the user actually asked it to do. A passing score can hide an unfinished task.</p>
+                    <p>I hold <strong>CompTIA Security+</strong> and <strong>CompTIA Network+</strong>. I earned my M.S. Computer Science, Cybersecurity at Oklahoma City University (GPA 3.7/4.0).</p>
                 </div>
 
                 <div class="about-image-wrapper">
-                    <picture>
-                        <source srcset="assets/images/profile.webp" type="image/webp">
-                        <img src="assets/images/profile.jpg" width="672" height="840" loading="lazy" decoding="async"
-                             alt="Chima Ukachukwu" class="about-profile-img">
-                    </picture>
                     <ul class="about-facts">
                         <li><span>Location</span> Oklahoma City, OK · open to U.S.-remote</li>
-                        <li><span>Work authorization</span> U.S. Green Card holder</li>
-                        <li><span>Open to</span> AI security, AI red team, SOC, GRC</li>
+                        <li><span>Work authorization</span> Authorized to work in the U.S.</li>
+                        <li><span>Open to</span> security operations and AI security roles</li>
                     </ul>
                 </div>
             </div>
@@ -413,55 +491,45 @@
                     <h3>Certifications</h3>
                     <ul class="credential-list">
                         <li>
-                            <div><strong>CCEP</strong> <span>Certified Cybersecurity Educator Professional</span></div>
-                            <em>Red Team Leaders · 2025</em>
+                            <div><strong>CompTIA Security+</strong> <span>SY0-701</span></div>
+                            <em>CompTIA</em>
                         </li>
                         <li>
-                            <div><strong>CTIGA</strong> <span>Certified Threat Intelligence &amp; Governance Analyst</span></div>
-                            <em>Red Team Leaders · 2026</em>
+                            <div><strong>CompTIA Network+</strong> <span>N10-009</span></div>
+                            <em>CompTIA</em>
                         </li>
                         <li>
-                            <div><strong>AI Security</strong> <span>Securiti AI</span></div>
-                            <em>2026</em>
+                            <div><strong>SC-900</strong> <span>Security, Compliance &amp; Identity</span></div>
+                            <em>Microsoft</em>
                         </li>
                         <li>
-                            <div><strong>CyberOps Associate</strong> <span>Cisco</span></div>
-                            <em>2025</em>
+                            <div><strong>CyberOps Associate</strong></div>
+                            <em>Cisco</em>
                         </li>
                         <li>
-                            <div><strong>Cybersecurity Analyst</strong> <span>Microsoft, full specialization</span></div>
-                            <em>2024</em>
+                            <div><strong>Cybersecurity Certificate</strong></div>
+                            <em>Google</em>
                         </li>
                         <li>
-                            <div><strong>Cybersecurity</strong> <span>Google Professional Certificate</span></div>
-                            <em>2023</em>
-                        </li>
-                        <li>
-                            <div><strong>Cloud Practitioner</strong> <span>AWS</span></div>
-                            <em>2022</em>
-                        </li>
-                        <li>
-                            <div><strong>Security, Compliance &amp; Identity</strong> <span>Microsoft</span></div>
-                            <em>2025</em>
+                            <div><strong>AI Security</strong></div>
+                            <em>Securiti AI</em>
                         </li>
                     </ul>
-                    <p class="credential-note">
-                        Plus Azure AI Fundamentals, TryHackMe paths, TCM Security, and Forage simulations
-                        (Mastercard, PwC, AIG).
-                    </p>
                 </div>
 
                 <div class="credential-group">
                     <h3>Stack</h3>
                     <dl class="stack-list">
                         <dt>Security operations</dt>
-                        <dd>Splunk · MISP · Imperva · SIEM · Incident response · Threat intel</dd>
+                        <dd>Splunk · MISP · Microsoft Defender · Nessus · Wireshark · Log analysis · Threat intel</dd>
+                        <dt>Cloud &amp; identity</dt>
+                        <dd>Microsoft 365 · Entra ID · Conditional Access · MFA · Active Directory · Intune</dd>
                         <dt>AI security</dt>
-                        <dd>LLM red teaming · Prompt injection · Jailbreak analysis · Adversarial testing</dd>
+                        <dd>LLM red teaming · Prompt injection · Agent behavior · Rubric design · Trace analysis</dd>
                         <dt>Languages &amp; platforms</dt>
-                        <dd>Python · SQL · YAML · Git · Linux · AWS · Azure</dd>
-                        <dt>Governance</dt>
-                        <dd>GRC · Risk management · Security policy</dd>
+                        <dd>Python · PowerShell · Bash · JavaScript · Git · Docker Compose · YAML · Linux</dd>
+                        <dt>Frameworks</dt>
+                        <dd>OWASP LLM risks · NIST AI RMF</dd>
                     </dl>
                 </div>
             </div>
@@ -471,17 +539,17 @@
                 <h3>Track record</h3>
                 <ol class="track-list">
                     <li>
-                        <span class="track-year">2024 to now</span>
+                        <span class="track-year">Jan 2024 to now</span>
                         <div>
                             <strong>AI Evaluation &amp; Safety Specialist</strong>
-                            <span>Independent and contract work: adversarial testing, agent evaluation and reward-hacking detection across six evaluation platforms</span>
+                            <span>Independent contract work evaluating agent behavior, instruction following and scoring reliability</span>
                         </div>
                     </li>
                     <li>
                         <span class="track-year">2024</span>
                         <div>
                             <strong>Cybersecurity Intern, Hobby Lobby Corporate IS</strong>
-                            <span>Enterprise SOC. Splunk, MISP, Imperva, Python automation</span>
+                            <span>May to August. Splunk triage, MISP deployment, Python automation</span>
                         </div>
                     </li>
                     <li>
@@ -492,17 +560,16 @@
                         </div>
                     </li>
                     <li>
-                        <span class="track-year">2020</span>
-                        <div>
-                            <strong>U.S. certification pathway</strong>
-                            <span>The pivot from Nigerian IT infrastructure work into U.S. cybersecurity</span>
+                        <span class="track-year">2021 to 2024</span>
+                        <div><strong>Technical Support Specialist, Microsoft 365</strong>
+                            <span>Tier 2 identity and endpoint support through an authorized Microsoft support vendor</span>
                         </div>
                     </li>
                     <li>
                         <span class="track-year">2014</span>
                         <div>
                             <strong>IT Support &amp; Systems Administrator</strong>
-                            <span>Helpdesk, LAN/WAN and endpoint security. Where the infrastructure grounding starts</span>
+                            <span>Accounts, endpoints, network connectivity and permissions. Where the infrastructure grounding starts</span>
                         </div>
                     </li>
                 </ol>
@@ -520,7 +587,7 @@
             <h2 class="section-title">
                 Interactive Terminal
             </h2>
-            <p class="section-subtitle">A shell over the same classifier that runs in the Lab. Type <code>scan &lt;prompt&gt;</code> to have it dissect a prompt injection, or <code>help</code> for the rest.</p>
+            <p class="section-subtitle">A shell over the same classifier that runs in the Lab. Type <code>scan &lt;prompt&gt;</code> to have it dissect a prompt injection, or <code>help</code> for the rest. Your last 40 commands are kept in this browser so the Up arrow can recall them. <code>history -c</code> erases them.</p>
             
             <div class="terminal-wrapper">
                 <div class="terminal-header">
@@ -542,8 +609,8 @@
 ╚██████╗██║  ██║██║██║ ╚═╝ ██║██║  ██║
  ╚═════╝╚═╝  ╚═╝╚═╝╚═╝     ╚═╝╚═╝  ╚═╝
         </pre>
-                        <p>🔐 <strong>AI Security Analyst & Red Teamer</strong></p>
-                        <p>M.S. Computer Science, Cybersecurity (GPA 3.7) | Industry Certs + Ongoing Training | A Decade in IT</p>
+                        <p>🔐 <strong>Cybersecurity Analyst · Security Operations & AI Evaluation</strong></p>
+                        <p>CompTIA Security+ and Network+ | M.S. Computer Science, Cybersecurity (GPA 3.7) | IT infrastructure since 2014, security since 2023</p>
                         <p class="terminal-hint">Type <span class="cmd-highlight">help</span> to see available commands, <span class="cmd-highlight">lab</span> for the interactive exhibits, or <span class="cmd-highlight">whoami</span> to start.</p>
                         <div class="terminal-divider"></div>
                     </div>
@@ -565,12 +632,12 @@
             <h2 class="section-title">
                 Contact
             </h2>
-            <p class="section-subtitle">Open to AI security, AI red team, SOC analyst and GRC roles, entry to mid level. U.S.-remote or Oklahoma City.</p>
+            <p class="section-subtitle">Open to security operations and AI security roles, entry to mid level. U.S.-remote or Oklahoma City.</p>
             
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3>Get in touch</h3>
-                    <p>Useful things to send me: an AI system you want tested, a SOC role that touches model security, or a question about anything in the Lab. I reply to every message that isn't automated.</p>
+                    <p>Useful things to send me: an AI system you want tested, a SOC role that touches model security, or a question about anything in the Lab.</p>
                     
                     <div class="contact-methods">
                         <a href="mailto:chima.ukachukwu.sec@gmail.com" class="contact-method">
@@ -598,33 +665,43 @@
                 </div>
                 
                 <div class="contact-form-wrapper">
-                    <form id="contact-form" class="contact-form">
+                    <!-- Ships switched off. js/main.js enables it once it can actually
+                         send, so a blocked script never strands a typed message. The
+                         method matters too: a form without one submits by GET, which
+                         would put the message in the address bar. -->
+                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xjgjqogk" method="post">
+                        <p class="form-offline" id="form-offline">This form needs JavaScript, which has not loaded. Email me at <a href="mailto:chima.ukachukwu.sec@gmail.com">chima.ukachukwu.sec@gmail.com</a> instead.</p>
                         <!-- Two required fields. A subject line is noise when the
                              message is right there, and a required name is friction
                              on the one action the site exists to produce. -->
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="you@company.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="A role, a project, or a question. Whatever brought you here." required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="name">Name <span class="label-optional">optional</span></label>
-                            <input type="text" id="name" name="name" placeholder="Who am I replying to?">
-                        </div>
-                        <div class="form-group">
+                        <fieldset class="form-fields" id="form-fields" disabled>
+                            <legend class="sr-only">Your message</legend>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" aria-describedby="email-error" required>
+                                <p class="field-error" id="email-error"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="A role, a project, or a question. Whatever brought you here." aria-describedby="message-error" required></textarea>
+                                <p class="field-error" id="message-error"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name <span class="label-optional">optional</span></label>
+                                <input type="text" id="name" name="name" autocomplete="name" placeholder="Who am I replying to?">
+                            </div>
                             <div class="h-captcha" data-sitekey="b54e067e-33d6-4f22-aa04-9fac33580390" data-theme="dark"></div>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </fieldset>
+                        <div class="form-status" id="form-status" role="status"></div>
+                        <button type="submit" class="btn btn-primary btn-submit" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                             Send Message
                         </button>
                     </form>
-                    <div id="form-success" class="form-success hidden">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <p>Message sent successfully. I'll respond within 24 hours.</p>
+                    <div id="form-success" class="form-success hidden" tabindex="-1">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <p>Message sent. Thank you for getting in touch.</p>
+                        <button type="button" class="btn btn-secondary" id="send-another">Send another message</button>
                     </div>
                 </div>
             </div>
@@ -665,7 +742,7 @@
                 <!-- /build:footer-social -->
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Chima Ukachukwu. Built with precision. Secured by expertise.</p>
+                <p>&copy; 2026 Chima Ukachukwu</p>
             </div>
         </div>
     </footer>

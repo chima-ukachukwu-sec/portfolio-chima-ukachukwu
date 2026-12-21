@@ -10,7 +10,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Lab: interactive AI security exhibits">
-    <meta property="og:description" content="Deterministic, client-side AI security tools built from active red teaming work. No backend, no model call, no telemetry.">
+    <meta property="og:description" content="Deterministic, client-side tools that make prompt injection and jailbreaks inspectable. No backend, no model call, no telemetry.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chimaukachukwu.com/lab/">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/lab.png">
@@ -23,10 +23,10 @@
     <link rel="canonical" href="https://chimaukachukwu.com/lab/">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -37,6 +37,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <!-- build:head-analytics -->
@@ -55,18 +59,43 @@
     <div class="nav-container">
         <a href="../index.html" class="nav-logo">CU<span class="accent">.</span></a>
         <!-- build:nav -->
-        <ul class="nav-menu">
-            <li><a href="../index.html#work" class="nav-link">Work</a></li>
-            <li><a href="../lab/index.html" class="nav-link active">Lab</a></li>
-            <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
-            <li><a href="../index.html#about" class="nav-link">About</a></li>
-            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
-            <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-        </ul>
-        <!-- /build:nav -->
-        <button class="nav-toggle" id="mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
         </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../lab/index.html" class="nav-link active">Lab</a></li>
+                <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
+        <!-- /build:nav -->
     </div>
 </nav>
 
@@ -75,8 +104,8 @@
         <p class="post-eyebrow">Lab</p>
         <h1 class="lab-title">Things you can use, not screenshots of things I made</h1>
         <p class="lab-dek">
-            Working exhibits from active AI red teaming. Every one runs entirely in your browser:
-            no backend, no model call, no API key, nothing sent anywhere. Same input, same output,
+            Working exhibits about prompt injection and jailbreaks. Every one runs entirely in your browser:
+            no backend, no model call, no API key, and what you type stays in your browser. Same input, same output,
             every time. These are detection artefacts, not a model grading itself.
         </p>
     </header>
@@ -215,7 +244,7 @@
     <div class="footer-container">
         <div class="footer-brand">
             <span class="footer-logo">CU<span class="accent">.</span></span>
-            <p>AI Security Analyst &amp; Red Teamer</p>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
         </div>
         <!-- build:footer-links -->
         <div class="footer-links">

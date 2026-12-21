@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Colophon · Chima Ukachukwu</title>
-    <meta name="description" content="How this site is built: zero runtime dependencies, two author-time generators, CI checks that fail the build, and the decisions behind each.">
+    <meta name="description" content="How I build and check this static portfolio, from page generation to theme choices.">
     <meta name="author" content="Chima Anthony Ukachukwu">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Colophon: how this site is built">
-    <meta property="og:description" content="Zero runtime dependencies, two generators, real CI checks, and the reasoning behind each decision. A security engineer's site, held to the standard he'd hold yours to.">
+    <meta property="og:description" content="How I build and check this static portfolio, from page generation to theme choices.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://chimaukachukwu.com/colophon/">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/colophon.png">
@@ -23,10 +23,10 @@
     <link rel="canonical" href="https://chimaukachukwu.com/colophon/">
 
     <!-- build:head-assets -->
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#191b1c">
 
     <!-- Favicon — "C" brand mark -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4aa'/%3E%3Cstop offset='100%25' style='stop-color:%2300a3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%230a0e14' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
          and no render-blocking round trip to another origin. Preloaded because the
@@ -37,6 +37,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../js/lib/nav.js"></script>
     <!-- /build:head-assets -->
 
     <script type="application/ld+json">
@@ -66,18 +70,43 @@
     <div class="nav-container">
         <a href="../index.html" class="nav-logo">CU<span class="accent">.</span></a>
         <!-- build:nav -->
-        <ul class="nav-menu">
-            <li><a href="../index.html#work" class="nav-link">Work</a></li>
-            <li><a href="../lab/index.html" class="nav-link">Lab</a></li>
-            <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
-            <li><a href="../index.html#about" class="nav-link">About</a></li>
-            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
-            <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
-        </ul>
-        <!-- /build:nav -->
-        <button class="nav-toggle" id="mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
         </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../lab/index.html" class="nav-link">Lab</a></li>
+                <li><a href="../blog/index.html" class="nav-link">Writing</a></li>
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
+        <!-- /build:nav -->
     </div>
 </nav>
 
@@ -98,18 +127,19 @@
                  The first version of this page was hand-written and was wrong within
                  one commit. -->
             <!-- build:colophon-stats -->
-            <div class="colophon-stats">
-                <div><dt>Runtime dependencies</dt><dd>0</dd></div>
+            <dl class="colophon-stats">
+                <div><dt>Packages to install</dt><dd>0</dd></div>
+                <div><dt>Third-party scripts</dt><dd>2</dd></div>
                 <div><dt>Build step to deploy</dt><dd>None</dd></div>
-                <div><dt>Pages</dt><dd>19</dd></div>
-                <div><dt>CSS</dt><dd>99 KB</dd></div>
-                <div><dt>JavaScript</dt><dd>104 KB</dd></div>
+                <div><dt>Pages</dt><dd>20</dd></div>
+                <div><dt>CSS</dt><dd>108 KB</dd></div>
+                <div><dt>JavaScript</dt><dd>115 KB</dd></div>
                 <div><dt>Fonts</dt><dd>78 KB, self-hosted</dd></div>
-                <div><dt>CI checks</dt><dd>5</dd></div>
-            </div>
+                <div><dt>CI jobs defined</dt><dd>4</dd></div>
+            </dl>
             <!-- /build:colophon-stats -->
 
-            <h2>Zero dependencies is a decision, not an accident</h2>
+            <h2>No packages is a decision, not an accident</h2>
             <p>
                 There is no framework here. No bundler, no CSS library, no icon package, no
                 <code>node_modules</code> directory, and nothing to <code>npm install</code> before
@@ -124,24 +154,40 @@
                 almost never favours the package.
             </p>
             <p>
-                The practical effect is that this site cannot be compromised through a dependency,
-                because it has none. That is a small claim about a small site. It is also the kind
-                of claim most sites cannot make.
+                The practical effect is that there is no package tree here to audit, or to be
+                poisoned. That is narrower than saying nothing third-party runs, because something
+                does.
             </p>
 
-            <h2>Two generators, run by hand, output committed</h2>
+            <h2>What still comes from someone else</h2>
             <p>
-                Zero dependencies at runtime does not mean zero tooling. Two Node scripts run at
-                author time, and their output is committed so the repository stays a plain static
-                site that deploys with <code>git push</code>.
+                Most pages use <a href="https://plausible.io/data-policy" target="_blank" rel="noopener">Plausible Analytics</a>. The Missing Score runs without
+                analytics and keeps your choices on the page. The contact form loads hCaptcha when you first touch it, and posts
+                your message to Formspree when you send it. The homepage asks GitHub&rsquo;s public API
+                when each repository was last updated. The site is hosted on GitHub Pages.
+            </p>
+            <p>
+                The analytics and captcha scripts matter most. They run with the same access to
+                the page as my own code, they are not pinned to a known hash, and a compromise of
+                either provider would reach this site. I accept that for analytics without an
+                advertising network and for a form that isn&rsquo;t buried in spam. It is a trade, and it
+                is the reason the section above says <em>no packages</em> rather than <em>no
+                dependencies</em>.
+            </p>
+
+            <h2>Three generators, run by hand, output committed</h2>
+            <p>
+                No packages does not mean no tooling. Three Node scripts run at
+                author time: two produce HTML and one draws the social preview images. Their output
+                is committed, so every page is finished HTML before anything is published.
             </p>
             <p>
                 <strong><code>tools/build-pages.js</code></strong> stamps shared markup (navigation,
-                footer, head assets, analytics) into every page. It exists because of a specific
+                footer, head assets and, on the pages that use it, analytics) into every page it manages. It exists because of a specific
                 failure: the navigation was hand-copied across every page, I changed an anchor on
                 the homepage, and ten sub-pages silently kept pointing at a section that no longer
                 existed. Nothing caught it because nothing could. Now a partial changes in one place
-                and CI fails if any page is out of date.
+                and a check fails if any page is out of date.
             </p>
             <p>
                 <strong><code>tools/build-blog.js</code></strong> generates the writing index,
@@ -155,6 +201,17 @@
                 drifted. That last part is what makes them trustworthy rather than merely
                 convenient.
             </p>
+            <p>
+                <strong><code>tools/build-og.js</code></strong> draws the social preview cards for the
+                posts, the Lab pages and this page. It leans on two tools that come with macOS,
+                <code>qlmanage</code> and <code>sips</code>, so it is the one generator that needs a Mac.
+            </p>
+            <p>
+                Publishing is a separate step from building. A local export copies a fixed list of website
+                files (pages, styles, scripts, images, fonts, the résumé and a few site files) into a
+                clean folder, checks each copy against its recorded digest, and stops if it meets a file
+                it cannot account for. GitHub Pages only has to serve the files as they are.
+            </p>
 
             <h2>The Lab runs on rules, not on a model</h2>
             <p>
@@ -162,7 +219,8 @@
                 simulator</a>, the <a href="../lab/pattern-detector/index.html">pattern
                 detector</a>, the <a href="../lab/red-team-atlas/index.html">atlas</a>, is
                 deterministic and runs entirely in your browser. No backend, no API key, no model
-                call, nothing sent anywhere.
+                call. What you type into an exhibit stays there; analytics counts that one was used,
+                not what was typed.
             </p>
             <p>
                 Partly that is forced: this is a static site on GitHub Pages, so there is no server
@@ -178,12 +236,12 @@
                 doesn&rsquo;t actually have.
             </p>
 
-            <h2>Accessibility, verified rather than assumed</h2>
+            <h2>Accessibility, measured where it can be</h2>
             <p>
                 Colour contrast is checked with a compositing-aware sweep over every text node on
                 the page, resolving alpha layers and inherited opacity down to the real background
-                rather than eyeballing swatches. Every page currently passes WCAG AA with zero
-                failures, and the sweep runs again after any visual change.
+                rather than eyeballing swatches. It covers text contrast, which is one part of WCAG.
+                It is not a claim that the whole site conforms.
             </p>
             <p>
                 That method has caught things review would not. A recruiter-mode design that dimmed
@@ -193,10 +251,14 @@
             </p>
             <p>
                 Everything else follows the same rule. <code>prefers-reduced-motion</code>
-                throughout with substitutions rather than removals, 44px touch targets, visible
+                throughout with substitutions rather than removals, 44px touch targets on the primary controls, visible
                 focus rings, one <code>h1</code> per page, skip links, live regions on anything that
-                updates. The only <code>!important</code> declarations in the stylesheet are inside
-                the reduced-motion block, where overriding is the entire point.
+                updates. Choose Charcoal, Porcelain, Linen or Research from the Appearance menu. On a phone the navigation menu is a native popover: it opens, closes and
+                returns focus without help from a script, and a tap on the dimmed page closes it
+                rather than pressing whatever is underneath. With scripts off the links stay in the
+                bar, so the menu can never be left covering the place a link went to. The only <code>!important</code> declarations in
+                the stylesheet are in the print and reduced-motion blocks, where overriding is the
+                entire point.
             </p>
 
             <h2>Performance, and what it cost</h2>
@@ -208,9 +270,9 @@
             </p>
             <p>
                 Images are sized to their slot and served as WebP with a JPEG fallback, with
-                dimensions declared so nothing shifts as they load. Third-party scripts are
-                deferred until they are needed. The captcha loads on first interaction with the
-                contact form rather than on every page view, since almost nobody reaches that form.
+                dimensions declared so nothing shifts as they load. The analytics
+                script loads asynchronously. The captcha loads on first interaction with the contact
+                form rather than on every page view, since almost nobody reaches that form.
             </p>
             <p>
                 Not everything survived measurement. An SVG sprite was planned until I measured it:
@@ -219,10 +281,11 @@
                 preview image is still heavier than it should be.
             </p>
 
-            <h2>What CI actually checks</h2>
+            <h2>What the checks cover</h2>
             <p>
                 The checks are chosen for the failures a static site really has rather than the ones a
-                template suggests:
+                template suggests. The source configures them as four CI jobs. They check the source,
+                not the exported copy, and a configured job is not the same as a passing run:
             </p>
             <p>
                 <strong>Generated markup is current</strong>, guarding the failure that already happened
@@ -232,7 +295,9 @@
                 JavaScript, no compile step, nothing shipped; it found dead code in the simulator
                 and a documentation comment that disagreed with its own function.
                 <strong>Asset budget</strong>: a guard against someone dropping in a 2 MB image or
-                a library &ldquo;just this once&rdquo;.
+                a library &ldquo;just this once&rdquo;. <strong>Site rules</strong>, run in the same job as the first check: a script that fails
+                if a defect this site has already shipped comes back, such as a page with no
+                phone menu or a form that could put a message in the address bar.
             </p>
 
             <h2>Where it&rsquo;s weak</h2>
@@ -245,14 +310,10 @@
                 reason about before it gets easier.
             </p>
             <p>
-                <strong>There are no unit tests.</strong> Verification is a link check, a type
-                check, and manual browser passes. That is proportionate to a static site today, but
+                <strong>There are no unit tests.</strong> Verification is the checks above and browser
+                passes run by hand. That is proportionate to a static site today, but
                 the simulator&rsquo;s rule engine has real branching logic and deserves better than my
                 confidence that I checked the truth table once.
-            </p>
-            <p>
-                <strong>No light mode.</strong> A dark-only site is a choice that also happens to
-                be the easy one.
             </p>
             <p>
                 <strong>Assets are cached for ten minutes by GitHub Pages</strong> and I do not
@@ -268,7 +329,7 @@
                 measurement, and the parts I have not got to yet.
             </p>
             <p>
-                <a href="https://github.com/chima-ukachukwu-sec/portfolio-chima-ukachukwu" target="_blank" rel="noopener">The whole thing is on GitHub →</a>
+                <a href="https://github.com/chima-ukachukwu-sec/portfolio-chima-ukachukwu" target="_blank" rel="noopener">View this site’s repository on GitHub →</a>
             </p>
 
             <p class="post-back"><a href="../index.html">← Back home</a></p>
@@ -280,7 +341,7 @@
     <div class="footer-container">
         <div class="footer-brand">
             <span class="footer-logo">CU<span class="accent">.</span></span>
-            <p>AI Security Analyst &amp; Red Teamer</p>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
         </div>
         <!-- build:footer-links -->
         <div class="footer-links">
