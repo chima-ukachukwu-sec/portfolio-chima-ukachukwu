@@ -93,7 +93,22 @@ footer{border-top:1px solid var(--line);border-bottom:0;padding-bottom:2rem}
 .exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
 .exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 .exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
-@media print {.exercise-nav {display:none}}
+/* A separate case, connected by a question. The host exercise supplies its palette. */
+.case-link {
+  --case-color:var(--accent,var(--teal,var(--green,var(--blue,#116157))));
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;
+  margin-block:2rem 0;padding-block:1.6rem;border-top:1px solid var(--rule,var(--line,#a0aaa5));
+  font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left
+}
+.workspace ~ .case-link {--case-color:var(--mint);margin-block:0}
+.case-link>div {flex:1 1 33rem;max-width:65ch;min-width:0}
+.case-link .case-label {display:block;color:var(--case-color);font:700 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.case-link .case-question {display:block;margin:.4rem 0;font:700 clamp(1.35rem,2.5vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.case-link .case-story {display:block;text-wrap:pretty}
+.case-link a {padding-block:.75rem;max-width:100%;color:var(--case-color);font-weight:700;text-underline-offset:.25em;text-decoration:underline}
+.case-link a:hover {text-decoration-thickness:.15em}
+.case-link a:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media print {.exercise-nav,.case-link {display:none}}
 </style>
 <!-- /build:exercise-style -->
 </head>
@@ -174,6 +189,16 @@ footer{border-top:1px solid var(--line);border-bottom:0;padding-bottom:2rem}
 <p>I’d check that the scores were recorded against the right items. Then I’d ask each reviewer to quote the part of the answer that led to their score and point to the relevant rubric definition. I’d compare those explanations before deciding whether to revise the instructions.</p>
 <p>That first check matters to me. When I audited two of my own rubrics, I found I’d left scores 2 and 4 undefined across eight dimensions. This exercise illustrates a separate question about how to measure disagreement.</p>
 </details>
+<!-- build:exercise-story -->
+<nav id="next-case" class="case-link" aria-label="Related exercise">
+  <div>
+    <span class="case-label">Next case · SOC Feed Lab</span>
+    <strong class="case-question">Would you call this run a success?</strong>
+    <span class="case-story">One agreement score can stay steady while two ratings move. At the end of your shift, a threat feed times out and the job still reports success. What do you tell the next analyst?</span>
+  </div>
+  <a href="feeds.html" aria-label="Read the run summary · SOC Feed Lab">Read the run summary <span aria-hidden="true">→</span></a>
+</nav>
+<!-- /build:exercise-story -->
 </main>
 <footer>Chima Anthony Ukachukwu <a href="../blog/posts/the-missing-score.html" rel="noreferrer">Try The Missing Score →</a></footer>
 <script type="application/json" id="data">{"rows":[[5,5,4],[3,4,3],[1,2,1],[4,5,4],[2,2,3],[5,4,5],[3,3,2],[1,1,1],[4,4,3],[2,3,2],[5,5,5],[3,2,3]],"kappa":"0.300","alpha":["0.846","0.599"]}</script>

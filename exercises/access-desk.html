@@ -161,7 +161,22 @@ pre{overflow-wrap:anywhere}
 .exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
 .exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 .exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
-@media print {.exercise-nav {display:none}}
+/* A separate case, connected by a question. The host exercise supplies its palette. */
+.case-link {
+  --case-color:var(--accent,var(--teal,var(--green,var(--blue,#116157))));
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;
+  margin-block:2rem 0;padding-block:1.6rem;border-top:1px solid var(--rule,var(--line,#a0aaa5));
+  font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left
+}
+.workspace ~ .case-link {--case-color:var(--mint);margin-block:0}
+.case-link>div {flex:1 1 33rem;max-width:65ch;min-width:0}
+.case-link .case-label {display:block;color:var(--case-color);font:700 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.case-link .case-question {display:block;margin:.4rem 0;font:700 clamp(1.35rem,2.5vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.case-link .case-story {display:block;text-wrap:pretty}
+.case-link a {padding-block:.75rem;max-width:100%;color:var(--case-color);font-weight:700;text-underline-offset:.25em;text-decoration:underline}
+.case-link a:hover {text-decoration-thickness:.15em}
+.case-link a:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media print {.exercise-nav,.case-link {display:none}}
 </style>
 <!-- /build:exercise-style -->
 <style>.exercise-nav{width:min(92%,1312px);margin:0 auto;color:var(--dim);font-size:.875rem}.exercise-nav a{padding-block:.65rem}</style>
@@ -183,10 +198,20 @@ pre{overflow-wrap:anywhere}
 <aside id="tickets" aria-label="Ticket queue"></aside>
 <main id="desk" tabindex="-1"></main>
 </div>
+<noscript><section class="wrap pad"><h1>Still locked out of Outlook</h1><p>Maya received a verification code at 09:09. Her next sign-in failed at 09:12. Can you close the ticket?</p><details><summary>Review the evidence</summary><p>The code only started recovery. Verify that Maya completed the reset, signed in successfully and opened the mailbox. Enable JavaScript to try all six fictional cases.</p></details></section></noscript>
+<!-- build:exercise-story -->
+<nav id="next-case" class="case-link wrap" aria-label="Related exercise">
+  <div>
+    <span class="case-label">First case · AuthTrail</span>
+    <strong class="case-question">Can you trust the clock?</strong>
+    <span class="case-story">Noah says he was in a meeting during a series of failed sign-ins. In a separate SSH log, the username “sam” appears in three failed attempts and one successful login. Can you place all four within ten minutes?</span>
+  </div>
+  <a href="timing.html" aria-label="Inspect the SSH log · AuthTrail">Inspect the SSH log <span aria-hidden="true">→</span></a>
+</nav>
+<!-- /build:exercise-story -->
 <footer class="wrap"><span>Access Desk <span class="slash">/</span> By <a href="https://chimaukachukwu.com/" target="_blank" rel="noopener noreferrer">Chima Ukachukwu</a></span><span>Fictional data only · No live tenant</span></footer>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="announce" class="sr" aria-live="polite"></div>
-<noscript><section class="wrap pad"><h1>Still locked out of Outlook</h1><p>Maya received a verification code at 09:09. Her next sign-in failed at 09:12. Can you close the ticket?</p><details><summary>Review the evidence</summary><p>The code only started recovery. Verify that Maya completed the reset, signed in successfully and opened the mailbox. Enable JavaScript to try all six fictional cases.</p></details></section></noscript>
 <script>
 'use strict';
 /* All people, identifiers, organizations and records are fictional.
