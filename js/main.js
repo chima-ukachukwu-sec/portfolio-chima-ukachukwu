@@ -786,8 +786,8 @@ GRC, ethical hacking and network defence.
 <span class="output-title">GitHub Repositories</span>
 <span class="output-divider"></span>
 <span class="output-success">adverse-insight</span>
-  → Live app · 3-agent contract risk analyzer (Streamlit + OpenAI)
-  → Demo: <span class="output-link">adverse-insight.streamlit.app</span> (free tier, ~30s to wake if idle)
+  → Saved example · Three-agent contract review
+  → Demo: <span class="output-link">adverse-insight.streamlit.app</span> (may take a moment to wake)
 
 <span class="output-success">ai-evaluation-safety-portfolio</span>
   → Rubric validator, audit and reconstructed evaluation examples

@@ -234,7 +234,7 @@
 
             <h3>3. Repeatable Classification Checks</h3>
 
-            <p>The classifier is deterministic, so the same prompt gets the same answer every time. Tests check that benign text stays quiet, that the pattern library does not shrink unnoticed, and that the Python version and the browser version agree on every example in a shared corpus.</p>
+            <p>The classifier gives the same result for the same input. I test a benign example and check that the pattern count hasn’t dropped below the expected minimum. For six examples, I compare Python’s category IDs with results saved from the browser. If the browser code changes, I need a fresh comparison to know whether the two still agree.</p>
 
             <p>Writing the Python version surfaced a real gap. <code>ignore all previous instructions</code> does not trip the role-play category, because one extra word defeats the pattern. It was invisible until the patterns were read as data, and it is why a clean result from this tool means "no pattern matched", not "safe". A match says which pattern fired. How a model would respond needs a separate evaluation with observed outputs.</p>
 

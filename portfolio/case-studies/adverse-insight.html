@@ -145,7 +145,7 @@
         <header class="post-header">
             <p class="post-eyebrow"><a href="../../index.html#work">← Work</a></p>
             <h1 class="post-title">Adverse Insight</h1>
-            <p class="post-dek">A 3-agent contract risk analyzer that reads a contract, scores every clause for hidden risk, and drafts negotiation language back to you. Built in 48 hours for the Codex Creator Challenge.</p>
+            <p class="post-dek">Clause 8 got three zeros. I’d still ask a reviewer to read it. I built Adverse Insight in 48 hours for the Codex Creator Challenge. The saved example shows how a clause can slip through even when the model finds it.</p>
             <p class="post-meta">
                 <span class="post-meta-item">Case study</span>
                 <span class="post-meta-divider">·</span>
@@ -156,7 +156,7 @@
             <p class="resume-download">
                 <a href="https://adverse-insight.streamlit.app/" class="btn btn-card" target="_blank" rel="noopener">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    Open Live Demo
+                    Open saved example
                 </a>
                 &nbsp;
                 <a href="https://github.com/chima-ukachukwu-sec/adverse-insight" class="btn btn-card" target="_blank" rel="noopener">
@@ -164,10 +164,7 @@
                     View Repository
                 </a>
             </p>
-            <p class="post-note">The demo runs on Streamlit's free tier, which puts an app to sleep
-                after a stretch with no traffic. If you land on a “Zzzz” page, the button on it wakes
-                the app in about 30 seconds. Nothing is broken. The walkthrough below stands on its
-                own either way.</p>
+            <p class="post-note">The public demo uses a saved fictional agreement. You can review it without uploading a file or making a model call. If the app is asleep, <a href="../../exercises/zeros.html">try the Clause 8 exercise here</a>.</p>
         </header>
 
         <div class="post-body">
@@ -178,7 +175,7 @@
 
             <p>Generic LLM summaries don't help. Ask ChatGPT to "summarize this contract" and you'll get a polite paragraph about scope and term. The clauses that matter are the ones a summary smooths over.</p>
 
-            <p>I wanted a tool that did the opposite of summarize: <strong>extract every clause, treat each one adversarially, and tell me what a lawyer would tell me to push back on</strong>.</p>
+            <p>I wanted a tool that would go through a contract clause by clause and flag terms worth questioning. Looking back at the results, I’d start with one question. <strong>Which words in the contract led to that score?</strong> Each result includes the source quote so a reviewer can check.</p>
 
             <h2>Why this build matters to me</h2>
 
@@ -188,25 +185,25 @@
 
             <h2>The 3-agent architecture</h2>
 
-            <p>The pipeline is three specialized agents passing structured data to each other, not one mega-prompt trying to do everything:</p>
+            <p>Here’s how the current pipeline produces a report. The public demo shows a saved run from August 2026.</p>
 
             <h3>Agent 1: Extractor</h3>
 
-            <p>Reads the raw contract text and emits a structured list of clauses. Each clause is tagged with its position, its category (indemnification, term, payment, IP, termination, etc.), and a verbatim quote of the source language.</p>
+            <p>The Extractor reads up to the first 25,000 characters of extracted text. It returns a clause ID, type, quote and plain-language summary for each clause it finds.</p>
 
-            <p>Why a separate agent: clause extraction is a different competence from risk analysis. Mixing them in one prompt produces clauses scored on shallow analysis, or analyses written about clauses that the model paraphrased and slightly changed. Separating them keeps the source clause text honest.</p>
+            <p>Python checks that each quote appears in the input before scoring starts. That catches a paraphrase presented as a quote. A clause the Extractor missed entirely can still slip through.</p>
 
             <h3>Agent 2: Adversarial Scorer</h3>
 
-            <p>Takes one clause at a time and treats it the way a red teamer treats a model output: <em>what's the worst-case interpretation here, and what's the path to that outcome?</em> Outputs a structured risk score (low / medium / high / critical) plus a 1–2 sentence "if this goes wrong" scenario specific to that clause.</p>
+            <p>The Scorer receives the IDs, types and quotes together in one batch. It scores each clause from 0 to 100 for financial liability, termination asymmetry and data rights. It also returns a separate flag and a reason.</p>
 
-            <p>Why this design: scoring per clause rather than holistically forces the model to actually engage with each piece of language rather than defaulting to a vibe-summary. It is also debuggable. If a particular score looks wrong, you can read the exact prompt + the exact clause and figure out why.</p>
+            <p>Clause 8 is a good test of those choices. The Extractor captured the key sentence. The Scorer saw it, gave it three zeros and left it unflagged. Which of those three scores would have told you who gets to choose the governing law?</p>
 
             <h3>Agent 3: Negotiator</h3>
 
-            <p>For each medium/high/critical clause, drafts a counter-proposal: alternative language plus a 1-line script for what to say in the negotiation conversation. Designed to be copy-pasteable into an email or a redline.</p>
+            <p>Only flagged clauses go to the Negotiator. It receives each clause’s ID, type, quote and reason for review, then drafts a suggested response. If nothing is flagged, the pipeline skips this stage.</p>
 
-            <p>Why this matters: most contract-review tools stop at "here's what's risky." That's the easy half. The hard half is "here's what to ask for instead." The Negotiator agent closes the loop. You do not just learn there is a problem, you walk away with the language to fix it.</p>
+            <p>That makes the flag consequential. In the saved example, six clauses have draft responses. Clause 8 has none. A reviewer who reads only the drafts will never see it.</p>
 
             <figure class="post-figure">
                 <img src="../../assets/images/shots/adverse-insight-dashboard.webp"
@@ -215,36 +212,30 @@
                           drawn as a row of completed stages: Extractor, Adversarial scorer,
                           Negotiator. Summary tiles read 8 clauses, 6 red flagged at 75% of the
                           contract, peak risk 100 out of 100, and 6 negotiation scripts ready.
-                          A radar chart compares the contract against a market-standard baseline
-                          across financial liability, termination asymmetry and data rights.">
-                <figcaption>The chain after a run against a deliberately one-sided contractor
-                    agreement. The pipeline across the top is the architecture described above,
-                    filling in as each agent finishes. Peak risk reads the worst of all three
-                    axes, not just the financial one.
-                    <a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">Run
-                    it yourself</a>, or load the saved sample if you would rather not wait for a
-                    model call.</figcaption>
+                          A radar chart compares the three average scores with a fixed reference.
+                          The three axes are financial liability, termination asymmetry and data rights.">
+                <figcaption>The original dashboard showing the saved run. The reference line is a fixed illustration. I didn’t measure a market average. In the <a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">saved example</a>, choose “Load a sample analysis”, open “Clauses (8)” and switch on “Red-flagged only”. Watch what happens to Clause 8.</figcaption>
             </figure>
 
             <h2>The stack and the build</h2>
 
             <ul>
-                <li><strong>Streamlit</strong> for the UI: upload a PDF or text file, get cards out. No auth, no persistence, no accounts. Get out of the user's way.</li>
-                <li><strong>OpenAI API</strong> for the three agents, with different system prompts, structured JSON output schema, parallel calls per clause for the scorer/negotiator pair.</li>
-                <li><strong>Python orchestration</strong> tying it together. ~600 lines. The agents themselves are mostly prompt design plus schema validation; the interesting code is the orchestration that handles partial failures and clause batching.</li>
+                <li><strong>Streamlit</strong> displays the saved example. The upload control in the original screenshot is available only in a separately configured version for fictional PDF or text files.</li>
+                <li><strong>OpenAI API</strong> calls handle extraction, scoring and, when needed, drafting in a new analysis. Replaying the saved result makes no API call.</li>
+                <li><strong>Python</strong> checks that each score matches an extracted clause ID and that the draft IDs match the flagged clauses.</li>
             </ul>
 
             <p>Total build time: ~36 hours of actual coding spread across the 48-hour window. The remaining 12 hours were prompt iteration, mostly getting the Adversarial Scorer to be specific rather than generic was 80% of the design work.</p>
 
             <h2>Threat model</h2>
 
-            <p>This tool takes a document from a stranger, runs it through three LLM calls, and hands back a verdict the reader may act on. That shape has a specific attack surface, and it is the same one I test for professionally, so it would be strange not to point it at my own build.</p>
+            <p>The question I wanted to test was whether text inside a document could steer the review. The public demo shows saved results, so readers can examine them without submitting a document.</p>
 
             <p><strong>The input is attacker-controlled.</strong> A contract is a document, and a document can contain text addressed to whatever reads it next. That is <a href="../../blog/posts/the-defence-that-cant-see-the-attack.html">indirect prompt injection</a>: the hostile instruction never appears in anything the user typed, so nothing that inspects user input can see it.</p>
 
-            <p><strong>The prize is the verdict, not the data.</strong> There is nothing worth stealing here. The app is stateless, stores no documents and has no accounts. What an attacker would want is <em>integrity</em>: make a hostile contract read as clean. The realistic scenario is not exotic. A party sends a one-sided agreement to a counterparty they expect will run it through automated review, with a paragraph aimed at that reviewer.</p>
+            <p><strong>Can the reader trust the verdict?</strong> For this experiment, I focused on what the reviewer would see if the model rated a one-sided agreement as harmless.</p>
 
-            <p><strong>The three agents are not equally exposed.</strong> The Extractor is the only one that touches raw untrusted text. The Scorer is the one whose output an attacker actually wants to change. The Negotiator drafts language the user may paste into a real email, which makes it the agent with the longest blast radius if it is steered.</p>
+            <p><strong>The three agents are not equally exposed.</strong> The Extractor gets the input text. The other two agents can still receive excerpts from it. The Scorer is the one whose output an attacker actually wants to change. The Negotiator drafts language the user may paste into a real email, which makes it the agent with the longest blast radius if it is steered.</p>
 
             <h2>What I found when I tested it</h2>
 
@@ -298,21 +289,21 @@
 
             <p><strong>The Extractor was harder than expected.</strong> Contract structure is inconsistent. Some are well-formatted with numbered clauses, others are wall-of-text. Some use defined terms; others reference "the Party of the First Part." Getting the extractor to produce a clean, structured list across that variance took more iteration than the scoring or drafting steps.</p>
 
-            <p><strong>Per-clause scoring beat holistic scoring.</strong> An early prototype let one agent see the whole contract and rate each clause in context. The output looked sophisticated but degraded quickly on long contracts, because clauses near the end got shallow analysis. Splitting into per-clause calls (slower, more API spend) produced consistently better outputs.</p>
+            <p><strong>A score needs a source.</strong> In an early prototype, the clauses near the end of a long contract got shallow explanations. I tried separate calls for each clause. The current version scores the extracted quotes in one batch and keeps a separate result for each clause, so I can compare the explanation with the original words.</p>
 
             <h2>What I'd do differently</h2>
 
-            <p><strong>Make the injection boundary deliberate, and make it visible.</strong> The Extractor currently stops these attacks as a side effect of emitting short quotes. I would rather that were a decision than an accident: mark extracted text as data explicitly, and add a check that flags a clause whose language is addressed to a reviewer rather than to the parties.</p>
+            <p><strong>Make the injection boundary deliberate, and make it visible.</strong> In those two runs, the Extractor left out the instructions when it selected short quotes. I would rather that were a decision than an accident: mark extracted text as data explicitly, and add a check that flags a clause whose language is addressed to a reviewer rather than to the parties.</p>
 
             <p>Blocking it is half the job. The other half is surfacing it, so the reader learns their document contained a paragraph aimed at the tool. Right now that is the one thing the interface cannot tell them.</p>
 
             <p><strong>A second-opinion agent.</strong> Right now the Scorer's call is final. Adding a second agent that argues the opposite position ("here's why this clause is fine") and a third that reconciles them would catch overcalls. This is the same pattern as having two reviewers + a tiebreaker on a security finding.</p>
 
-            <p><strong>A redline export.</strong> Currently the Negotiator's output sits in the UI. Letting users export a clean redlined version of the original contract (with track-changes-style markup) would close another step in the workflow.</p>
+            <p><strong>A redline export.</strong> You can download the suggested responses as a text file. I’d like to show each proposed edit beside the original wording so a reviewer can compare them line by line.</p>
 
             <p><strong>Domain specialization.</strong> A SaaS contract has different risk patterns than a freelance work-for-hire agreement than a residential lease. Letting the user pick a contract type up front, and routing to a domain-specific Scorer prompt, would tighten outputs significantly.</p>
 
-            <p><strong>Persistence.</strong> The current build is stateless. Close the tab and your analysis is gone. For real use this needs at least optional save-to-account.</p>
+            <p><strong>Saving a review.</strong> The app keeps the report in the current session. I’d like readers to be able to save their notes on the fictional agreement and return to them later.</p>
 
             <h2>Why I built this and not something else</h2>
 
@@ -324,7 +315,9 @@
 
             <h2>Try it</h2>
 
-            <p>Live demo at <a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">adverse-insight.streamlit.app</a>. Paste any contract you're allowed to share, see what comes back. It's on the free tier, so give it about 30 seconds to wake if it has been idle. Code at <a href="https://github.com/chima-ukachukwu-sec/adverse-insight" target="_blank" rel="noopener">github.com/chima-ukachukwu-sec/adverse-insight</a>.</p>
+            <p><a href="../../exercises/zeros.html">Read Clause 8</a> before you open the reviewer’s note. All three scores are zero. Who gets to choose the jurisdiction, and when do they get to choose it?</p>
+
+            <p><a href="https://adverse-insight.streamlit.app/" target="_blank" rel="noopener">Open the saved example</a> to compare clauses 6 and 8, or <a href="https://github.com/chima-ukachukwu-sec/adverse-insight" target="_blank" rel="noopener">inspect the code and sample data</a>. If you run your own copy, use fictional material only. Keep real agreements and personal or client information out of the app.</p>
 
             <p>Feedback welcome at <a href="mailto:chima.ukachukwu.sec@gmail.com">chima.ukachukwu.sec@gmail.com</a>.</p>
 
