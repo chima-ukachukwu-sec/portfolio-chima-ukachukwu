@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Investigate six fictional Microsoft 365 and Entra ID tickets. Review sign-ins, test a response and write a handoff. A lab by Chima Ukachukwu.">
+<meta name="theme-color" content="#101415">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oiI+rjWMASJxpq59rMqRMZyT0HEcfrIxW0j9u2Grqtw='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Access Desk | Microsoft 365 &amp; Entra ID Lab</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1011;--card:#15191b;--in:#1c2123;--over:#22282a;--line:#303537;--soft:#242a2c;--text:#f3f5f4;--dim:#b5bfc0;--mute:#98a5a6;--mint:#92ebc5;--accent:#9cebc9;--tint:#1c322c;--edge:#4d9278;--warn:#f8c079;--bad:#ff988f;--info:#9cbff9;--violet:#c5b2ff;--hero:#13251f;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:16px;font:100%/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+:root.light{color-scheme:light;--bg:#f3f6f6;--card:#fff;--in:#f1f5f4;--over:#ebf0ef;--line:#d7dfdd;--soft:#e6ecea;--text:#152320;--dim:#415655;--mute:#536868;--mint:#13614a;--accent:#a1efcf;--tint:#e5f6ef;--edge:#3b876e;--warn:#8c510c;--bad:#af3935;--info:#295d99;--violet:#7547a7;--hero:#e7f8f1}
+body,h1,h2,h3,p,blockquote{margin:0}body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,textarea,select,input{font:inherit;color:inherit}
+button,select,summary,label.pick{cursor:pointer}
+button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;font-size:.93rem;line-height:1.35;transition:background .14s,color .14s}
+button:disabled{cursor:default;opacity:.46}
+button,a,summary{touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--mint);text-underline-offset:.24em}
+svg{display:block;flex-shrink:0}
+.wrap{width:min(100% - clamp(44px,8vw,144px),1312px);margin-inline:auto}
+header{background:var(--bg);border-bottom:1px solid var(--soft)}
+.bar,.barend,.brand,.actions,.line,.tagline,.person,.label,.qp,.ct,.tools,.boxHead,.row,.chip,footer,.user,.kicker,.sourced,.indicate{display:flex;align-items:center}
+.bar{min-height:78px;gap:22px}
+.brand{font-weight:680;font-size:1.39rem;letter-spacing:-.045em;gap:10px;white-space:nowrap}
+.brand svg{color:var(--mint)}
+.subbrand{font-size:.95rem;color:var(--dim);padding-left:22px;border-left:1px solid var(--line)}
+.barend{margin-left:auto;gap:16px}
+.sim{display:inline-flex;align-items:center;gap:8px;font-size:.866rem;color:var(--dim);padding-right:22px;border-right:1px solid var(--line)}
+.sim i{height:7px;width:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 10%,transparent)}
+.flat,.ghost,.primary{border-radius:9px;min-height:43px;padding:10px 16px}
+.flat{color:var(--dim);padding:9px 10px;font-weight:500}
+.flat:not(:disabled):hover,.ghost:not(:disabled):hover{background:var(--over);color:var(--text)}
+.icononly{min-width:42px}
+.ghost{border:1px solid var(--line);color:var(--dim)}
+.primary{color:#09271e;background:var(--accent);padding-inline:21px;font-weight:650;min-height:46px}
+.primary:not(:disabled):hover{background:#b4f6db}
+.workspace{display:grid;grid-template-columns:clamp(278px,25vw,334px) minmax(0,1fr);gap:clamp(26px,3vw,48px);align-items:start;padding:36px 0 42px;flex:1}
+aside{min-width:0;padding-top:3px}
+.line,.actions,.boxHead,footer{justify-content:space-between;gap:12px}
+h2{font-size:1.27rem;letter-spacing:-.025em;line-height:1.3}
+h3{font-size:1.04rem;letter-spacing:-.015em}
+.counter,.meta,.mono,.kicker,.step,.stepT,.logtime{font-family:var(--mono);font-size:.8125rem;letter-spacing:.015em}
+.counter,.meta,.step,.stepT,.logtime,.muted{color:var(--mute)}
+.counter{font-family:inherit;font-size:.875rem;letter-spacing:0}
+.progress{display:flex;gap:5px;margin-top:15px}
+.progress i{height:4px;border-radius:5px;background:var(--line);flex:1}
+.progress i.full{background:var(--mint)}
+.queue{display:grid;gap:7px;margin-top:24px}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:17px 15px;border:1px solid transparent;border-radius:12px;color:var(--dim)}
+.ticket:hover{background:var(--card)}
+.ticket[aria-current]{background:var(--tint);border-color:var(--edge);color:var(--mint)}
+.ico{display:grid;place-items:center;background:var(--in);color:var(--dim);width:42px;height:42px;border-radius:11px}
+[aria-current] .ico{color:var(--mint);background:color-mix(in srgb,var(--mint) 11%,transparent)}
+.ticket strong,.ticket small{display:block}
+.ticket strong{font-weight:570;font-size:1rem;color:var(--text);letter-spacing:-.013em}
+.ticket[aria-current] strong,.ticket[aria-current] small,.ok,.sourced{color:var(--mint)}
+.ticket small{font-family:var(--mono);font-size:.78rem;color:var(--mute);margin-top:5px;font-weight:400}
+.qmark{color:var(--mute);display:grid;place-items:center}
+.ticket[aria-current] .qmark,.ticket.done .qmark{color:var(--mint)}
+.queueEnd{margin-top:24px;border-top:1px solid var(--soft);padding-top:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.queueEnd button{font-size:.875rem}
+.mobileQueue{display:none}
+main{min-width:0;display:grid;gap:23px}
+.hero,.box{border-radius:var(--round);border:1px solid var(--line);background:var(--card);overflow:hidden}
+.hero{position:relative;isolation:isolate;padding:clamp(24px,2.45vw,38px);background:var(--card);border-color:color-mix(in srgb,var(--line),var(--edge) 20%)}
+.heroArt{position:absolute;width:43%;height:100%;right:0;top:0;z-index:-1;pointer-events:none;color:var(--mint)}
+.heroArt svg{width:100%;height:100%}
+.kicker{color:var(--mint);gap:12px;font-weight:550;letter-spacing:.055em}
+.chip{font:550 .79rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;gap:6px;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent);width:fit-content;letter-spacing:.006em;white-space:nowrap}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}.violet{color:var(--violet)}
+h1{font-size:clamp(1.88rem,2.7vw,2.55rem);letter-spacing:-.046em;line-height:1.14;font-weight:640;margin:16px 0 19px;max-width:72%;text-wrap:balance}
+.person{gap:10px;font-size:.91rem;color:var(--dim);flex-wrap:wrap;line-height:1.4}
+.person strong{font-weight:580;color:var(--text)}
+.avatar{display:inline-grid;place-items:center;background:#e0d5ff;color:#4c396a;font-size:.76rem;height:30px;width:30px;font-weight:680;border-radius:50%}
+.dot{color:var(--mute)}
+blockquote{margin-top:13px;font-size:1.035rem;line-height:1.58;max-width:64%;color:var(--dim);text-wrap:pretty}
+.boxHead{padding:24px 27px 18px}
+.step{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tablist{display:flex;gap:25px;padding-inline:27px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tablist button{position:relative;padding:5px 0 15px;font-size:.92rem;font-weight:540;color:var(--mute)}
+.tablist button.active,.tablist button:hover{color:var(--mint)}
+.tablist button.active:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:var(--mint)}
+.tablist button svg{width:17px}
+.logs{padding:3px 27px}
+details{border-bottom:1px solid var(--soft)}
+details:last-child{border-bottom:none}
+summary{list-style:none;display:grid;grid-template-columns:64px 16px minmax(0,1fr) auto 16px;align-items:center;gap:16px;min-height:70px;padding:12px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:hover .event strong{color:var(--mint)}
+summary>svg{color:var(--mute);transition:transform .15s}details[open] summary>svg{transform:rotate(180deg)}
+.event{display:grid;gap:1px}
+.event strong,.row strong{font-size:.98rem;font-weight:550;line-height:1.4}
+.event small,.row small,.sm{font-size:.85rem;line-height:1.4;color:var(--mute)}
+.point{width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 9%,transparent);justify-self:center}
+.reason{font-size:.95rem;background:var(--in);padding:12px 16px;margin:0 0 14px 112px;border-radius:8px;color:var(--dim);line-height:1.6}
+.actions{border-top:1px solid var(--line);padding:17px 26px;flex-wrap:wrap}
+.actions .flat{margin-left:-8px}
+.hint{background:var(--tint);padding:14px 25px;line-height:1.6;color:var(--text);font-size:.95rem}
+.hint strong{color:var(--mint);margin-right:6px}
+[hidden]{display:none!important}
+.pad{padding:22px 27px 25px}
+.pad.noTop{padding-top:4px}
+.row{padding-block:17px;gap:20px;border-bottom:1px solid var(--soft)}
+.row:last-child{border:0}
+.row small{width:30%;flex-shrink:0}
+.row span{align-self:flex-start}
+.row p{color:var(--dim)}
+.tabsurface{min-height:288px}
+.options{display:grid;gap:11px;margin:20px 0 0;padding:0;border:none;min-width:0}
+.pick{display:flex;align-items:center;gap:14px;padding:15px 17px;border:1px solid var(--line);border-radius:11px;color:var(--dim);background:var(--bg);line-height:1.48}
+.pick:hover{border-color:var(--edge)}
+.pick:has(:checked){background:var(--tint);border-color:var(--edge);color:var(--text)}
+.pick input{width:18px;height:18px;flex:none;accent-color:var(--mint);margin:0}
+.pick span{min-width:0}
+.question{font-size:1.19rem;font-weight:550;line-height:1.4;text-wrap:pretty}
+.feedback{margin-top:17px;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent);padding:16px 18px}
+.feedback p{margin-top:4px;color:var(--text)}
+.duo{display:flex;gap:10px;flex-wrap:wrap}
+.duo label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:min(100%,210px);color:var(--dim);font-size:.9rem}
+select,textarea{font:inherit;border:1px solid var(--line);padding:12px;border-radius:8px;background:var(--bg);width:100%;color:var(--text)}
+select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23909c99' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 10px) center}
+pre{font: .88rem/1.65 var(--mono);background:#0a1212;color:#a9eccf;border-radius:10px;padding:15px 18px;white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}
+textarea{resize:vertical;display:block;margin-top:9px;min-height:100px}
+.spaced{margin-top:19px;display:block}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px 19px;border-left:3px solid var(--mint);background:var(--in);border-radius:0 10px 10px 0;margin-top:16px}
+.sourced{gap:7px;font-size:.89rem;margin-top:20px;width:fit-content}
+footer{font-size:.85rem;color:var(--mute);padding:21px 0 26px;border-top:1px solid var(--soft);flex-wrap:wrap}
+footer a{color:var(--dim);text-decoration:none}footer a:hover{text-decoration:underline}.slash{padding:0 8px;color:var(--mute)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(94vw,570px);padding:0;max-height:90dvh}
+dialog::backdrop{background:#030709b8;backdrop-filter:blur(4px)}
+dialog .pad p{color:var(--dim);margin:0 0 15px}
+dialog ol{padding-left:21px;margin:15px 0 20px}dialog li{margin-block:9px}
+dialog .boxHead{padding-block:17px 10px}
+dialog .actions{justify-content:flex-end}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.overview{display:flex;align-items:center;gap:12px;padding:14px 0;width:100%;border-bottom:1px solid var(--line);text-align:left;justify-content:space-between}
+.overview:hover{color:var(--mint)}.overview span{flex:1}
+@media(max-width:1130px){.wrap{width:calc(100% - 52px)}.workspace{grid-template-columns:255px minmax(0,1fr);gap:22px}.ticket{padding:14px 10px;gap:10px}.ticket strong{font-size:.94rem}.heroArt{width:39%}.hero{padding:25px}.person{gap:7px}blockquote{max-width:68%}.tablist{gap:18px}.logs,.tablist,.pad,.actions,.boxHead{padding-inline:21px}}
+@media(max-width:950px){.workspace{grid-template-columns:1fr;gap:15px;padding-top:20px}.mobileQueue{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);padding:14px;border-radius:10px}.mobileQueue .ct{gap:8px}.mobileQueue .counter{margin-left:auto}.queuePanel{display:none}.queuePanel.expanded{display:block;margin:13px 0 16px}.queuePanel .line{display:none}.queue{grid-template-columns:1fr 1fr;margin-top:12px}.queueEnd{margin-top:10px;padding-top:5px}.subbrand{font-size:.85rem;padding-left:14px}.bar{gap:15px}.barend{gap:6px}.sim{display:none}.heroArt{width:41%}h1{max-width:64%}main{gap:16px}}
+@media(max-width:660px){.wrap{width:calc(100% - 30px)}.bar{padding-block:14px;flex-wrap:wrap;column-gap:3px;row-gap:3px;min-height:0}.brand{font-size:1.15rem;gap:6px}.brand svg{height:30px;width:30px}.barend{gap:0}.barend button{font-size:.86rem;padding:8px;min-height:38px}.barend .icononly{min-width:36px}.subbrand{order:3;width:100%;border:0;padding:0;font-size:.83rem;color:var(--mute)}.queue{grid-template-columns:1fr;gap:2px}.ticket{padding-block:11px}.workspace{padding-block:10px 28px}.hero{padding:20px 18px}.heroArt{width:41%;height:145px;top:0;right:-10px}.kicker{gap:8px;font-size:.75rem}.chip{font-size:.75rem;padding:4px 7px}h1{max-width:68%;font-size:1.75rem;min-height:63px;margin:14px 0 24px}.person{gap:7px;font-size:.82rem}.avatar{height:27px;width:27px;font-size:.7rem}blockquote{max-width:none;font-size:1rem}.boxHead,.tablist,.pad,.logs,.actions{padding-inline:16px}.boxHead{padding-block:19px 15px}h2{font-size:1.13rem}.tablist{gap:17px}.tablist button{font-size:.87rem;padding-bottom:12px}.tablist svg{display:none}summary{grid-template-columns:44px minmax(0,1fr) auto 14px;gap:9px;min-height:80px}.event strong{font-size:.9rem}.event small{font-size:.8rem;overflow-wrap:anywhere}.point{display:none}.logtime{font-size:.75rem}.reason{margin-left:0}.actions{padding-block:13px;gap:9px}.primary,.flat,.ghost{font-size:.895rem;padding:10px 13px}.row{align-items:start;gap:11px;font-size:.93rem}.row small{width:33%}.tabsurface{min-height:0}.pick{padding:13px;font-size:.945rem}.question{font-size:1.08rem}.step{font-size:.75rem}footer{justify-content:center;gap:4px}.barend .flat{gap:5px}.hint{padding:14px 16px}}
+@media(max-width:390px){.tablist{column-gap:12px}.tablist button{font-size:.82rem}.actions .primary{flex:1}.person .dot{display:none}.person{gap:6px}.person strong{margin-right:3px}.person span:last-child{margin-left:3px}.brand{font-size:1.07rem}.heroArt{right:-16px}.step{letter-spacing:0}.queueEnd button{padding-inline:7px}.barend button{padding-inline:5px}summary{grid-template-columns:minmax(0,1fr) auto 15px}.logtime{grid-column:1/-1}.pick{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){.pick:has(:checked),button[aria-current],.tablist .active{outline:2px solid Highlight;outline-offset:-3px}.progress i.full{border:2px solid Highlight}}
+
+#modal .overview + p.spaced{margin-top:18px}
+fieldset.duo .pick{flex-direction:row;gap:10px}
+#feedback:focus-visible .feedback{outline:2px solid var(--warn);outline-offset:2px}
+pre{overflow-wrap:anywhere}
+
+</style>
+
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/access-desk.html">
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+@media print {.exercise-nav {display:none}}
+</style>
+<!-- /build:exercise-style -->
+<style>.exercise-nav{width:min(92%,1312px);margin:0 auto;color:var(--dim);font-size:.875rem}.exercise-nav a{padding-block:.65rem}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 17C7 0 33 0 35 17M4 24l1-3m30 1c0 4-1 7-2 10M8 30c3-4 0-12 5-17 7-7 18-1 17 8 0 6-1 10-3 14M12 34c4-6 1-12 5-17 3-3 8 0 8 4 0 4 0 10-4 16M20 21c0 6-1 11-3 15"/></svg> Access Desk</div>
+ <div class="subbrand">Microsoft 365 &amp; Entra ID Lab</div>
+ <div class="barend"><span class="sim"><i></i> Simulation</span><button id="guide" class="flat"></button><button id="theme" class="flat icononly"></button></div>
+</div></header>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-access-desk">← Back to projects</a>
+  <a href="../index.html#projects">All eight exercises →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<p class="wrap feedback warn" id="storageNotice" hidden></p>
+<div class="wrap workspace">
+<aside id="tickets" aria-label="Ticket queue"></aside>
+<main id="desk" tabindex="-1"></main>
+</div>
+<footer class="wrap"><span>Access Desk <span class="slash">/</span> By <a href="https://chimaukachukwu.com/" target="_blank" rel="noopener noreferrer">Chima Ukachukwu</a></span><span>Fictional data only · No live tenant</span></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="announce" class="sr" aria-live="polite"></div>
+<noscript><section class="wrap pad"><h1>Still locked out of Outlook</h1><p>Maya received a verification code at 09:09. Her next sign-in failed at 09:12. Can you close the ticket?</p><details><summary>Review the evidence</summary><p>The code only started recovery. Verify that Maya completed the reset, signed in successfully and opened the mailbox. Enable JavaScript to try all six fictional cases.</p></details></section></noscript>
+<script>
+'use strict';
+/* All people, identifiers, organizations and records are fictional.
+   Rows are local, normalized teaching examples, not raw Microsoft data. */
+const tickets = [
+{
+ id:1042,topic:"Sign-in failure",icon:"key",title:"Still locked out of Outlook",level:"High",name:"Maya Chen",unit:"Finance",time:"09:14",
+ message:"I got the verification code in my other email, but Outlook still won’t let me in. I need the payroll file before our 10 a.m. run.",
+ profile:["Enabled","Managed laptop · compliant","Outlook on the web","Verified by service desk at 09:13"],
+ history:["09:07|Maya reported a sign-in failure. The payroll file is in her work mailbox.","09:09|Maya started a self-service password reset. No completed reset in the audit record.","09:14|Maya reopened the ticket. The payroll deadline is in 46 minutes."],
+ events:[
+ ["09:06","Outlook sign-in","Microsoft Entra ID","Failed","bad","AADSTS50126 · Credential validation failed. The error alone doesn’t distinguish an incorrect username from a bad password."],
+ ["09:09","Email verification code","Self-service password reset","Sent","info","Entra sent a one-time code to the registered alternate email. There is no event showing that Maya completed the reset."],
+ ["09:12","Outlook sign-in","Microsoft Entra ID","Failed","bad","AADSTS50126 · Same account and managed laptop. Authentication stopped before MFA."],
+ ["09:14","User follow-up","Service desk","Open","warn","Maya confirms receipt of the code. She has not confirmed opening Outlook."] ],
+ question:"What should you do before the payroll run?",
+ options:[
+ ["Close the ticket because the code arrived.","Receiving a code only confirms that the reset process started. The latest sign-in still failed."],
+ ["Confirm the account, guide Maya through the approved reset and test Outlook.","Maya enters the code privately and completes the reset herself. At 09:19, Entra records a successful sign-in. At 09:20, Maya confirms she can open Outlook and retrieve the file."],
+ ["Escalate this as an MFA failure.","These events stop at credential validation. There is no failed second factor here."]],
+ answer:1,hint:"Compare the time of the verification code with the last sign-in. What did Maya actually confirm?",
+ owner:"Resolved",record:"Confirmed the account and guided the verified user through self-service recovery. A new sign-in succeeded and Maya confirmed mailbox access at 09:20.",wrong:"Mailbox access was restored when the verification code was sent at 09:09.",why:"The user’s successful task is the strongest evidence of recovery. Record the test and its time.",ref:0
+},
+{
+ id:1045,topic:"MFA recovery",icon:"phone",title:"The old phone gets the prompt",level:"Medium",name:"Jon Bell",unit:"Operations",time:"10:22",
+ message:"I replaced my phone yesterday. Teams asks me to approve a sign-in on the old one. Can someone move it to this phone?",
+ profile:["Enabled","Managed laptop · compliant","Microsoft Teams","Callback to a registered number required"],
+ history:["10:14|Jon reports replacing his phone yesterday and returning the old handset to the carrier.","10:17|No backup method on file. The request came from a new number.","10:22|Policy requires independent verification before recovery. Only the identity team may issue recovery credentials."],
+ events:[["10:13","Primary authentication","Microsoft Entra ID","Passed","ok","The password step succeeded. It does not establish the caller’s identity."],["10:14","Authenticator prompt","Authentication details","Expired","warn","The registered app did not respond before the request timed out."],["10:18","Registered methods","Identity directory","1 method","info","Only the previous Authenticator registration exists."],["10:22","Callback verification","Service desk","Pending","warn","The caller’s new number does not match the directory. No verification has occurred."]],
+ question:"How should the service desk handle this phone change?",
+ options:[["Use the approved callback process, then request controlled re-registration.","The verified callback succeeds. Identity support accepts the recovery request. Jon has not yet registered the replacement phone or tested Teams."],["Treat the correct password as sufficient proof of the caller’s identity.","The password step and caller verification answer different questions. Follow the independent verification policy."],["Keep sending prompts until one is accepted.","The enrolled device is gone. Additional prompts create risk and won’t establish a safe recovery path."]],
+ answer:0,hint:"Read the callback requirement and check which methods are still registered.",owner:"Escalated",record:"Callback verified. Identity support owns re-registration. Keep the ticket active until Jon signs in with the new method and confirms Teams access.",wrong:"Jon’s new phone is enrolled and Teams access was verified during the callback.",why:"A verified caller can begin recovery. A replacement method still has to be registered and tested.",ref:5
+},
+{
+ id:1049,topic:"Conditional Access",icon:"shield",title:"One device gets through",level:"Medium",name:"Asha Patel",unit:"Design",time:"11:08",
+ message:"SharePoint worked on my office computer. On my tablet I enter my password, approve the prompt and still get blocked.",
+ profile:["Enabled","Personal tablet · not compliant","SharePoint Online","Verified through managed workstation"],
+ history:["10:52|Policy CA-17 requires a compliant device for SharePoint, including design files.","11:04|Asha has a managed laptop available.","11:08|The deadline is today. The support desk cannot grant policy exceptions."],
+ events:[["10:53","Workstation access","SharePoint Online","Passed","ok","The managed workstation met policy CA-17."],["11:01","Tablet authentication","Password and MFA","Passed","ok","Both factors were satisfied on the tablet."],["11:02","Device compliance","Device inventory","Unmet","warn","The personal tablet has no compliant device record."],["11:02","Access policy CA-17","Conditional Access","Blocked","bad","AADSTS53000 · DeviceNotCompliant. The required grant control was not satisfied."]],
+ question:"Which action gets Asha working while preserving policy?",
+ options:[["Repeat the password reset on both devices.","Primary authentication and MFA already succeeded on the tablet."],["Request a blanket exception for the design team.","The policy is operating as configured. A managed alternative is available."],["Use the compliant laptop and verify access to the specific file.","At 11:13 CA-17 succeeds on the compliant laptop. Asha opens the file and confirms she can work there. She does not need tablet enrollment."]],
+ answer:2,hint:"Compare the devices. Which control applies even after successful MFA?",owner:"Resolved",record:"Verified file access on a compliant laptop. The personal tablet remains blocked as intended. No policy exception was made.",wrong:"The personal tablet was marked compliant after a successful MFA prompt.",why:"State exactly where access worked. MFA and device compliance are independent requirements.",ref:2
+},
+{
+ id:1051,topic:"Account lockout",icon:"lock",title:"The lockout keeps returning",level:"High",name:"Noah Brooks",unit:"Sales",time:"12:36",
+ message:"My account locked twice this morning. I was in a client meeting during the second set of attempts. Are those sign-ins mine?",
+ profile:["Temporarily locked","Known laptop · compliant","Microsoft 365","Verified by approved callback at 12:35"],
+ history:["12:12|The first lockout cleared. The source of the attempts was not established.","12:35|Noah denies making the latest attempts. No new client setup reported.","12:36|Policy requires security review for repeated, unrecognized activity. Preserve event IDs and times."],
+ events:[["12:25","Usual laptop sign-in","192.0.2.12 · E-511","Passed","ok","Noah recognizes this session. No evidence links it to subsequent attempts."],["12:29","Repeated failed sign-ins","198.51.100.71 · E-512","Failed","bad","Credential errors from a source that Noah does not recognize. A source address alone does not identify anyone."],["12:31","Account lockout","Microsoft Entra ID · E-513","Locked","bad","AADSTS50053 · The failure reason in this record explicitly cites repeated incorrect credentials. The code alone can have other causes."],["12:35","Callback to Noah","Service desk · E-514","Verified","warn","Noah does not recognize the repeated attempts. No successful login from that address is in this sample."]],
+ question:"Which response fits what the evidence establishes?",
+ options:[["Close as a stale password on the laptop.","There is no evidence of a cached password. The repeated attempts are unrecognized."],["Preserve the events and escalate to security for investigation and controlled recovery.","Security accepts the timeline and begins reviewing sign-ins and sessions. At 12:40 access remains restricted pending recovery. No compromise is confirmed."],["Record a confirmed takeover based on the lockout alone.","A failed attempt and a lockout cannot establish who had access. Escalate with the facts you can support."]],
+ answer:1,hint:"Read the failure reason behind the lockout and the user’s response. Separate a warning sign from proof of compromise.",owner:"Escalated",record:"Sent E-511 through E-514 to security for review of repeated, unrecognized attempts. Recovery is pending. No successful sign-in from the unfamiliar address was observed in this sample.",wrong:"Confirmed a takeover by the owner of 198.51.100.71 and restored access.",why:"Document the evidence, its limits, and who owns the next step.",ref:3
+},
+{
+ id:1056,topic:"PowerShell audit",icon:"terminal",title:"Which sign-ins failed?",level:"Low",name:"Elena Ruiz",unit:"Engineering",time:"13:44",
+ message:"I’m back in now. Can you check which sign-ins failed in my 13:30 to 13:40 UTC sample? Please keep the report limited to my account.",
+ profile:["Enabled","Managed laptop · compliant","PowerShell · offline sign-in sample","Verified internal request · read-only audit"],
+ history:["13:38|Elena confirmed that the app now works.","13:40|A four-event sample covering 13:30 to 13:40 UTC is available for review.","13:44|Return only Elena’s failed events. Include times, application and error codes."],
+ events:[["13:31","Outlook • 50126","elena@northline.example","Failed","bad","Credential validation failed."],["13:33","Teams • 50126","sam@northline.example","Failed","bad","Different account. Exclude this event."],["13:35","Outlook • 50126","elena@northline.example","Failed","bad","Second credential failure."],["13:38","Outlook • 0","elena@northline.example","Passed","ok","Successful event. Exclude from the failure report."]],
+ question:"Which summary is supported by Elena’s sample?",
+ options:[["The sample shows two Outlook failures, at 13:31 and 13:35, both with code 50126.","The scoped report contains two failures for Elena. You deliver the report through the approved channel. Elena confirms receipt."],["Three failures across Teams and Outlook.","The Teams event belongs to a different account. Narrow the report to the requester."],["One failure because the two codes are identical.","The events occurred at different times. Grouping by code alone loses an occurrence."]],
+ answer:0,hint:"Use the PowerShell tab to scope the query to Elena and exclude successful events. Run the sample before deciding.",owner:"Resolved",record:"Delivered two sampled Outlook failure records for Elena, 13:31 and 13:35 UTC, both 50126. Excluded other accounts and successful events. Elena confirmed receipt.",wrong:"Delivered all four records because they were collected in the same time window.",why:"The sample supports two failures in this window. It cannot establish a full afternoon count. Report only the requested account.",ref:4
+},
+{
+ id:1060,topic:"Ticket escalation",icon:"route",title:"Signed in, still denied",level:"High",name:"Theo Davis",unit:"Procurement",time:"14:17",
+ message:"I can open Microsoft 365, but the vendor approvals folder still says access denied. I moved to Procurement this week. Can you help?",
+ profile:["Enabled","Managed laptop · compliant","SharePoint Online","Verified employee · new department"],
+ history:["13:45|Transfer completed. Folder access is managed separately.","14:12|The user needs read access to Vendor Approvals only.","14:17|The resource owner approves membership. Service desk staff can route the request but cannot grant access."],
+ events:[["14:05","Microsoft 365 sign-in","Microsoft Entra ID","Passed","ok","Successful interactive sign-in. The account is active."],["14:05","Access policy CA-17","Conditional Access","Passed","ok","Compliant device and required verification satisfied."],["14:07","Vendor Approvals folder","SharePoint Online","Denied","bad","The authenticated request returned HTTP 403. Other folders are accessible."],["14:15","Folder group check","Resource permissions","Missing","warn","Theo is not in the approved readers group. No owner approval is attached."]],
+ question:"Who should take the next action?",
+ options:[["Send the ticket to password support.","The user is already authenticated. The failure is scoped to a resource."],["Ask for broad site administrator access.","That exceeds the requested read access and skips the owner’s review."],["Route the read-access request to the folder owner with the failed test.","The resource owner acknowledges the request. Membership is under review. Theo still sees a denial on the folder."]],
+ answer:2,hint:"Identify the first failed step after a successful sign-in. Who can authorize the missing permission?",owner:"Escalated",record:"Requested read access from the Vendor Approvals owner. Sign-in passed, folder returned 403, and membership was missing. Test the folder with Theo after approval.",wrong:"Closed the issue because the Microsoft 365 sign-in succeeded.",why:"The requested task was opening a specific folder. An accepted handoff keeps responsibility visible until that task works.",ref:1
+}];
+const sources=["https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes","https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details","https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-conditional-access","https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout","https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/where-object","https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings"];
+
+'use strict';
+const $=s=>document.querySelector(s);
+const paths={
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+sun:'M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+moon:'M20.8 14a9 9 0 0 1-11-11A9.3 9.3 0 1 0 20.8 14Z',
+key:'M14 13a6 6 0 1 0-3-3l-8 8v3h4v-3h3v-2h2z M17 7h.01',
+phone:'M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2 M10 5h4m-3 13.5h2',
+shield:'M12 2q4 3 9 3v6q0 7-9 11-9-4-9-11V5q5 0 9-3Z M8 12l3 3 5-6',
+lock:'M7 10V7a5 5 0 0 1 10 0v3 M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M12 15v2',
+terminal:'M4 5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V7q0-2 2-2 M6 9l3 3-3 3m6 0h5',
+route:'M7 9v6m10-6v3q0 3-3 3H7M10 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M10 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 21v-2q0-5 7-5t7 5v2',
+history:'M3 11a9 9 0 1 1 2 7M3 4v7h6m3-4v5l3 2',
+pulse:'M1 12h5l3-9 5 18 3-9h6',down:'M6 9l6 6 6-6',right:'M9 5l7 7-7 7',
+check:'M5 12l5 5L20 6',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+done:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',
+hint:'M9 18c0-5-4-4-4-9a7 7 0 0 1 14 0c0 5-4 4-4 9Zm1 4h4',
+queue:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+close:'M6 6l12 12M6 18 18 6',export:'M4 16v5h16v-5M12 3v13m-5-5 5 5 5-5',
+file:'M14 2H5v20h14V7l-5-5v6h5M9 12h6M9 16h5',
+flag:'M5 22V3c5-4 10 4 15 0v11c-5 4-10-4-15 0',link:'M10 5H4v15h15v-6M14 3h7v7M21 3 10 14'
+};
+function icon(name,size=19){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+function art(){
+ const stacks=[36,24,12,0].map((y,i)=>`<g transform="translate(0 ${y})"><path d="M93 187L203 134Q211 130 219 134L329 187Q337 191 329 195L219 248Q211 252 203 248L93 195Q85 191 93 187Z" stroke="#76eec0" stroke-opacity="${.28+i*.15}" fill="#175746"/><path d="M98 197L204 248Q211 251 218 248L322 198" fill="none" stroke="#9dffca" opacity=".5"/></g>`).join('');
+ return `<div class="heroArt" aria-hidden="true"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2" cy="2" r=".65" fill="#ecfff4"/></pattern>
+ </defs>
+ <g fill="none" stroke="currentColor" opacity=".22">
+ <circle cx="211" cy="150" r="128" stroke-dasharray="2 6" stroke-width="2"/>
+ <path d="M44 137h58l34 18m156 6 29-21h53M64 172h27m242 4h28"/>
+ </g>
+ <g stroke="currentColor" fill="none" stroke-dasharray="3 5" stroke-width=".9" opacity=".6"><path d="M102 72v167M320 48v172M211 4v291"/><path d="M53 164l158-79 158 79-158 79Z"/></g>
+ <g fill="currentColor">${[[102,72],[320,92],[308,234],[78,173],[368,142],[136,39],[280,58],[48,100],[348,176],[99,225]].map(([x,y],i)=>i%2?`<path transform="translate(${x} ${y})" d="M-4 0h8M0-4v8" stroke="currentColor"/>`:`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>
+ <g transform="translate(0 -6)">${stacks}
+ <path d="M101 195l105 51m12-1 105-50" stroke="#bcffe2" stroke-width="1.7" fill="none"/>
+ <g transform="translate(156 128) skewY(-17)">
+ <path d="M24 12v-31C24-72 94-73 94-19V1" fill="none" stroke="#174536" stroke-width="22"/>
+ <path d="M22 12v-31C22-72 93-73 93-19V1" fill="none" stroke="#8eeac7" stroke-width="17"/>
+ <path d="M16 12v-31C16-78 95-78 95-19V1" fill="none" stroke="#e0fff4" stroke-width="2" opacity=".8"/>
+ <path d="M0 4q0-8 8-8h112l-17-16H-7q-9 0-9 9v72q0 5 4 9L5 88Z" fill="#398e72" stroke="#bcffe7"/>
+ <path d="M-14-16L4 1M-8-20L9-3M5-20 21-3" stroke="#c8fff1" opacity=".5"/>
+ <rect width="123" height="92" y="-5" rx="9" fill="#51c49a" stroke="#c2ffe4" stroke-width="1.6"/>
+ <rect width="117" height="86" x="3" y="-2" rx="7" fill="url(#dots)" opacity=".33" stroke="#cbffe7"/>
+ <path d="M4 60l60-63h40L20 85H9q-6 0-6-5Z" fill="#ebfff7" opacity=".11"/>
+ <path d="M56 44a13 13 0 1 1 13 0l4 20H52Z" fill="#0d4035" stroke="#adefd2" stroke-width="1.5"/>
+ </g></g></svg></div>`
+}
+const queue=$('#tickets'),desk=$('#desk'),modal=$('#modal'),memoryKey='cu-accessdesk-v2:';
+const fresh=()=>({attempt:'',tab:0,step:0,pick:-1,correctFirst:Math.random()<0.5,status:'',fact:'',draft:'',done:false,misses:0,hint:false,scope:'all',filter:'all',ran:false});
+let current=0,records=tickets.map(fresh),light=false,menu=false,canSave=true;
+const t=()=>tickets[current],r=()=>records[current],count=()=>records.filter(v=>v.done).length;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// A reset changes the queue namespace. Retry changes only that ticket's
+// pointer. A delayed completion can write only to its original attempt.
+const themeKey=memoryKey+'theme', resetKey=memoryKey+'restart';
+const revision=()=>Date.now()+'-'+Math.random();
+const seen=new Map();
+let announcement,storageWarning='',generation='';
+const keyFor=i=>memoryKey+tickets[i].id+(generation.startsWith('g-')?':'+generation:'');
+const resultKey=(base,attempt)=>attempt?base+':result:'+attempt:base;
+function unavailable(reason=''){
+ canSave=false;
+ storageWarning='Storage unavailable. '+(reason?reason+' ':'')+'Changes stay in this tab. Reloading may restore earlier results.';
+ const notice=$('#storageNotice');
+ notice.textContent=storageWarning;
+ notice.hidden=false;
+ alertLine('');
+}
+function readKey(key){
+ if(!canSave)return null;
+ try{return localStorage.getItem(key)}
+ catch{unavailable();return null}
+}
+function writeKey(key,value,reason){
+ if(!canSave)return false;
+ try{localStorage.setItem(key,value);return true}
+ catch{unavailable(reason);return false}
+}
+// Cleanup is best effort. Failure cannot undo a committed pointer change.
+function retire(key){
+ try{localStorage.removeItem(key)}catch{/* Inactive keys are ignored. */}
+}
+function refresh(i,initial=false){
+ const base=keyFor(i),attempt=readKey(base+':retry')||'';
+ const raw=readKey(resultKey(base,attempt)),previous=seen.get(i);
+ if(!canSave||(previous&&previous.raw===raw&&previous.attempt===attempt))return false;
+ seen.set(i,{raw,attempt});
+ let item;
+ try{item=JSON.parse(raw)}catch{/* Ignore a damaged record for this ticket. */}
+ const state=fresh(),local=records[i];
+ state.attempt=attempt;
+ if(item&&(item.generation??'')===generation&&item.done===true&&Number.isSafeInteger(item.misses)&&item.misses>=0){
+  const same=attempt===local.attempt;
+  if(same)state.draft=local.draft;
+  // This tab's practice errors belong with its note. The saved result
+  // still describes the tab that actually completed the ticket.
+  const remote=!initial;
+  Object.assign(state,{done:true,step:3,remote,savedMisses:item.misses,
+    misses:initial?item.misses:(same?local.misses:0),pick:tickets[i].answer,
+    status:tickets[i].owner,fact:'correct'});
+ }
+ records[i]=state;
+ return true;
+}
+function storeTicket(i,state){
+ if(!canSave){unavailable();return false}
+ const base=keyFor(i),{done,misses,attempt}=state,key=resultKey(base,attempt);
+ const raw=JSON.stringify({generation,attempt,done,misses,revision:revision()});
+ if(!writeKey(key,raw))return;
+ seen.set(i,{raw,attempt});
+ // A retry or reset can occur between the click-time read and setItem.
+ if(sync()&&canSave&&(base!==keyFor(i)||attempt!==records[i].attempt)){
+  retire(key);
+  return true;
+ }
+}
+function restart(){
+ const next='g-'+revision();
+ if(canSave){
+  const obsolete=records.map((record,i)=>[keyFor(i),record.attempt]);
+  if(!writeKey(resetKey,next,'Restart was not saved. Your current results are unchanged.'))return;
+  for(const [base,attempt] of obsolete){
+   retire(resultKey(base,attempt));
+   if(attempt)retire(base+':retry');
+  }
+ }else unavailable('Lab restarted in this tab only.');
+ generation=next;
+ seen.clear();
+ records=tickets.map(fresh);
+ // Remember the empty slots so a later sync keeps new drafts intact.
+ tickets.forEach((_,i)=>seen.set(i,{raw:null,attempt:''}));
+ selectTicket(0);
+}
+function retry(){
+ const wasSaving=canSave;
+ const active=sync();
+ if(wasSaving&&!canSave){unavailable('Retry canceled. Your ticket was not reset.');return}
+ if(active)return;
+ const next=fresh();
+ next.attempt=revision();
+ if(canSave){
+  const base=keyFor(current);
+  if(!writeKey(base+':retry',next.attempt,'Retry was not saved. Your current result is unchanged.'))return;
+  retire(resultKey(base,r().attempt));
+  seen.set(current,{raw:null,attempt:next.attempt});
+ }else unavailable('Ticket reopened in this tab only.');
+ records[current]=next;
+ selectTicket(current);
+}
+function sync(){
+ if(!canSave)return false;
+ const latest=readKey(resetKey)||'';
+ if(!canSave)return false;
+ const restarted=latest!==generation;
+ if(restarted){
+  generation=latest;seen.clear();records=tickets.map(fresh);
+ }
+ let changed=restarted,active=restarted;
+ tickets.forEach((_,i)=>{if(refresh(i)){changed=true;if(i===current)active=true}});
+ if(!changed)return false;
+ if(modal.open)modal.close();
+ const focused=document.activeElement;
+ const action=focused?.dataset?.a;
+ const inDesk=focused&&desk.contains(focused);
+ const inQueue=focused&&queue.contains(focused);
+ if(active)show('#sectionTitle');
+ else{
+  if(r().done)show();else renderQueue();
+  if(inQueue){
+   const buttons=queue.querySelectorAll('button');
+   [...buttons].find(b=>b.dataset.a===action&&b.dataset.i===focused.dataset.i)?.focus({preventScroll:true});
+  }else if(r().done&&inDesk){
+   let target='#sectionTitle';
+   if(focused.tagName==='A')target='a.sourced';
+   else if(['next','summary'].includes(action))target='.actions .primary';
+   else if(action)target='[data-a="'+action+'"]';
+   desk.querySelector(target)?.focus({preventScroll:true});
+  }
+ }
+ alertLine(restarted?'The lab was restarted in another tab.':'Progress updated in another tab. '+count()+' of 6 completed.');
+ return active;
+}
+light=readKey(themeKey)==='light';
+generation=readKey(resetKey)||'';
+tickets.forEach((_,i)=>refresh(i,true));
+current=Math.max(0,records.findIndex(a=>!a.done));
+window.addEventListener('storage',event=>{
+ if(event.key===themeKey||event.key===null){
+  light=readKey(themeKey)==='light';theme();
+ }
+ if(event.key!==themeKey)sync();
+});
+window.addEventListener('pageshow',sync);
+function theme(){document.documentElement.classList.toggle('light',light);$('#theme').innerHTML=icon(light?'moon':'sun',21);$('#theme').setAttribute('aria-label',light?'Use charcoal theme':'Use light theme')}
+function renderQueue(){
+ queue.innerHTML=`<button class="mobileQueue" aria-controls="queuePanel" aria-expanded="${menu}" data-a="menu"><span class="ct">${icon('queue')} Ticket queue</span><span class="counter">${count()}/6 completed</span>${icon('down')}</button>
+ <div id="queuePanel" class="queuePanel ${menu?'expanded':''}"><div class="line"><h2>Ticket queue</h2><span class="counter">${count()} of 6 completed</span></div>
+ <div class="progress" aria-hidden="true">${records.map(a=>'<i class="'+(a.done?'full':'')+'"></i>').join('')}</div>
+ <nav class="queue" aria-label="Cases">${tickets.map((v,i)=>`<button data-a="ticket" data-i="${i}" class="ticket ${records[i].done?'done':''}" ${current===i?'aria-current="page"':''}>
+ <span class="ico">${icon(v.icon,22)}</span><span><strong>${v.topic}</strong><small>INC-${v.id}${records[i].done?' · Done':records[i].step?' · In progress':''}</small></span>
+ <span class="qmark">${icon(records[i].done?'done':current===i?'right':'circle',records[i].done?19:16)}</span></button>`).join('')}</nav>
+ <div class="queueEnd"><button class="flat" data-a="reset">${icon('reset',16)} Restart lab</button><button class="flat" data-a="summary">${icon('file',16)} Summary</button></div></div>`
+}
+function hero(){
+ const a=t();
+ return `<div class="hero">${art()}<div class="kicker">INC-${a.id} <span class="chip ${r().done?'ok':a.level==='High'?'bad':a.level==='Medium'?'warn':'info'}">${r().done?icon('done',14)+' '+a.owner:icon('flag',13)+' '+a.level+' priority'}</span></div>
+ <h1>${a.title}</h1><div class="person"><span class="avatar">${a.name.split(' ').map(x=>x[0]).join('')}</span><strong>${a.name}</strong><span class="dot">·</span><span>${a.unit}</span><span class="dot">·</span><span>${a.time} UTC</span></div><blockquote>“${a.message}”</blockquote></div>`
+}
+function heading(title,step){return `<div class="boxHead"><h2 id="sectionTitle" tabindex="-1">${title}</h2><span class="step">${step?'Step '+step+' of 3':'Complete'}</span></div>`}
+function evidence(){
+ const tabs=[['pulse','Activity log'],['user','User details'],['history','Ticket history']];
+ if(current===4)tabs.push(['terminal','PowerShell']);
+ return heading('Evidence',1)+`<div class="tablist" role="group" aria-label="Evidence views">${tabs.map(([ic,n],i)=>`<button data-a="tab" data-i="${i}" aria-pressed="${r().tab===i}" class="${r().tab===i?'active':''}">${icon(ic)}${n}</button>`).join('')}</div><div class="tabsurface" id="panel">${tabBody()}</div>
+ <div id="tip" class="hint" ${r().hint?'':'hidden'}><strong>Hint</strong> ${t().hint}</div>
+ <div class="actions"><button data-a="hint" aria-expanded="${r().hint}" aria-controls="tip" class="flat">${icon('hint')}${r().hint?'Hide hint':'Show hint'}</button>${current===4&&!r().ran?(r().tab===3?'<button class="primary" data-a="decide" disabled>Make a decision</button>':'<button class="primary" data-a="query">Open PowerShell</button>'):`<button data-a="decide" class="primary">Make a decision</button>`}</div>`
+}
+function tabBody(){
+ const a=t();
+ if(r().tab===0)return `<div class="logs">${a.events.map(([tm,name,src,status,tone,why])=>`<details><summary><span class="logtime">${tm}</span><span class="point ${tone}"></span><span class="event"><strong>${name}</strong><small>${src}</small></span><span class="chip ${tone}">${status}</span>${icon('down',17)}</summary><p class="reason">${why}</p></details>`).join('')}</div>`;
+ if(r().tab===1)return '<div class="pad noTop">'+a.profile.map((v,i)=>`<div class="row"><small>${['Account status','Device','Service','Verification'][i]}</small><strong>${v}</strong></div>`).join('')+'</div>';
+ if(r().tab===2)return '<div class="pad noTop">'+a.history.map(v=>`<div class="row"><span class="logtime">${v.split('|')[0]}</span><p>${v.split('|')[1]}</p></div>`).join('')+'</div>';
+ return queryPanel()
+}
+function queryPanel(){
+ const s=r();
+ const scoped=s.scope==='user',fail=s.filter==='failed';
+ const sample=t().events.filter(e=>(!scoped||e[2].startsWith('elena@'))&&(!fail||e[4]==='bad'));
+ const script="$sample |\n  Where-Object { "+[scoped?"$_.UserPrincipalName -eq 'elena@northline.example'":"",fail?"$_.Status.ErrorCode -ne 0":""].filter(Boolean).join(" -and ")+" } |\n  Select-Object CreatedDateTime, "+(scoped?"":"UserPrincipalName, ")+"AppDisplayName, @{n='Code';e={$_.Status.ErrorCode}}";
+ return `<div class="pad"><p>Filter the four fictional events in <code>$sample</code> from 13:30 to 13:40 UTC. Return only Elena’s failed sign-ins. This simulation runs in your browser without querying Microsoft.</p>
+ <div class="duo spaced" style="display:flex"><label>Account<select id="scope"><option value="all">All accounts</option><option value="user" ${scoped?'selected':''}>Elena only</option></select></label><label>Result<select id="filter"><option value="all">All outcomes</option><option value="failed" ${fail?'selected':''}>Failures only</option></select></label></div>
+ <pre>${esc(!scoped&&!fail?script.replace('  Where-Object {  } |\n',''):script)}</pre>
+ <button class="ghost" data-a="run">${icon('terminal')} Run simulation</button>
+ <div>${s.executed?`<pre>${sample.map(e=>e[0]+' UTC  '+(scoped?'':e[2]+'  ')+e[1].replace(' • ','  ')).join('\n')}</pre><p>${s.ran?'The filters match the request. Review the result and make a decision.':!scoped?'The sample still includes another account. Scope it to Elena.':'The result includes a successful event. Review the outcome filter.'}</p>`:''}</div></div>`
+}
+function decision(){
+ const a=t(),s=r();
+ return heading('Take action',2)+`<div class="pad noTop">
+ <p class="question" id="decisionQ">${a.question}</p>
+ <fieldset aria-labelledby="decisionQ" class="options">${a.options.map((o,i)=>`<label class="pick"><input type="radio" name="pick" value="${i}" ${s.pick===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</fieldset>
+ <div id="feedback" tabindex="-1" role="group"></div></div><div class="actions"><button class="flat" data-a="back">Review evidence</button><button class="primary" data-a="apply" ${s.pick===-1?'disabled':''}>Check action</button></div>`
+}
+function handoff(){
+ const s=r(),a=t(),facts=!s.correctFirst?['wrong','correct']:['correct','wrong'];
+ return heading('Document the outcome',3)+`<div class="pad noTop">
+ <div class="feedback ok" style="margin-top:0"><strong>Action taken</strong><p>${a.options[a.answer][1]}</p></div>
+ <h3 class="spaced" id="labelStatus">How should this ticket be recorded?</h3>
+ <fieldset class="options duo" aria-labelledby="labelStatus" style="display:flex;margin-top:10px">${['Resolved','Escalated'].map(x=>`<label class="pick"><input type="radio" name="status" value="${x}" ${s.status===x?'checked':''}>${x}</label>`).join('')}</fieldset>
+ <h3 class="spaced" id="labelNote">Select the note supported by the evidence.</h3>
+ <fieldset class="options" aria-labelledby="labelNote" style="margin-top:10px">${facts.map(x=>`<label class="pick"><input type="radio" name="fact" value="${x}" ${s.fact===x?'checked':''}><span>${x==='correct'?a.record:a.wrong}</span></label>`).join('')}</fieldset>
+ <label for="note" class="spaced">Your handoff <span class="sm">· Optional, ungraded</span></label>
+ <textarea id="note" maxlength="600" placeholder="What changed? What did you verify? Who owns the next step?">${esc(s.draft)}</textarea>
+ <p class="sm">Fictional details only. Download the report before reloading to keep your note.</p>
+ <div id="feedback" tabindex="-1" role="group"></div></div><div class="actions"><button class="flat" data-a="back">Review evidence</button><button class="primary" data-a="finish" ${!s.status||!s.fact?'disabled':''}>Complete ticket</button></div>`
+}
+const references=['Sign-in error codes','Sign-in log details','Conditional Access troubleshooting','Smart lockout','Where-Object','Authentication methods'];
+function done(){
+ const a=t(),s=r();
+ return heading('Ticket complete',0)+`<div class="pad noTop"><span class="chip ok">${icon('done',16)} ${a.owner}</span>
+ <p class="note">${a.record}</p><h3 class="spaced">Why it matters</h3><p>${a.why}</p>
+ ${s.draft?'<h3 class="spaced">Your handoff</h3><p class="note">'+esc(s.draft)+'</p>':''}
+ <a class="sourced" href="${sources[a.ref]}" target="_blank" rel="noopener noreferrer">Microsoft Learn · ${references[a.ref]} ${icon('link',16)}</a>
+ <div class="feedback ok"><strong>${count()===6?'All six cases complete':count()+' of 6 cases complete'}</strong><p>${s.remote?'Completed in another tab. You made '+s.misses+' revision'+(s.misses===1?'':'s')+' in this tab.':s.misses?s.misses+' revision'+(s.misses===1?'':'s')+' before completing this ticket.':'Correct on your first try.'}</p></div></div>
+ <div class="actions"><button class="flat" data-a="retry">${icon('reset',16)} Retry case</button><button class="ghost" data-a="download">Save report</button><button class="primary" data-a="${count()===6?'summary':'next'}">${count()===6?'View summary':'Next ticket'}</button></div>`
+}
+function show(target){
+ renderQueue();desk.innerHTML=hero()+'<section class="box" aria-labelledby="sectionTitle">'+[evidence,decision,handoff,done][r().step]()+'</section>';
+ if(target){const el=$(target);el.focus({preventScroll:true});if(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>window.innerHeight*.6||target==='#desk')el.scrollIntoView({block:'start'})}
+}
+function alertLine(s){
+ const el=$('#announce');el.textContent='';
+ clearTimeout(announcement);
+ announcement=setTimeout(()=>{el.textContent=[s,storageWarning].filter(Boolean).join(' ')},60)
+}
+function feedback(s){
+ const f=$('#feedback');f.innerHTML='<div class="feedback warn"><strong>Take another look</strong><p>'+s+'</p></div>';f.setAttribute('aria-label','Take another look. '+s);f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'});r().misses++
+}
+function revisionLines(state){
+ if(!state.remote)return ['Revisions: '+state.misses];
+ return ['Completed in another tab.','Practice in this tab | Revisions: '+state.misses,
+  'Saved completion | Revisions: '+state.savedMisses];
+}
+function report(){
+ sync();
+ let lines=['ACCESS DESK | Microsoft 365 & Entra ID','Fictional training cases · '+count()+' of 6 completed','Chima Ukachukwu · chimaukachukwu.com',''];
+ tickets.forEach((a,i)=>{const s=records[i];if(s.done)lines.push('INC-'+a.id+' | '+a.title+' | '+a.owner,'Action: '+a.options[a.answer][0],'Outcome: '+a.options[a.answer][1],'Note: '+a.record,...(s.draft?['Practice handoff: '+s.draft]:[]),...revisionLines(s),'Reference: '+sources[a.ref],'')});
+ const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=UTF-8'})),a=document.createElement('a');a.href=url;a.download='Access-Desk-report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);alertLine('Report prepared for download.')
+}
+function pop(kind){
+ const guide=kind==='guide',summary=kind==='summary',single=kind==='retry';
+ const help=`<p>You're on the identity support desk at Northline, a fictional company. Help six people get back to work without taking shortcuts.</p>
+ <ol><li><strong>Investigate.</strong> Open activity rows for details. Check user details and ticket history. All times are UTC.</li>
+ <li><strong>Take action.</strong> Choose a response. Revisit the evidence whenever you like. Every incorrect submission counts as a revision.</li>
+ <li><strong>Document.</strong> Choose a status and a defensible note. Resolved means the requested task is verified. Escalated means another owner still has work to do.</li></ol>
+ <p>The PowerShell case uses a fixed sample. It never runs a command or connects to Microsoft. Records are simplified for this exercise.</p>
+ <p>${canSave?'Completed tickets and theme are saved in this browser. Retry and restart also reset matching cases in your other tabs.':'Storage unavailable. Keep this tab open to retain progress.'} Unfinished cases and typed notes clear on reload. Use Summary to download your completed work.</p>
+ <details><summary style="display:flex;gap:8px">Microsoft Learn references ${icon('down',16)}</summary>${sources.map((url,i)=>`<a class="sourced" target="_blank" rel="noopener noreferrer" href="${url}">${references[i]}${icon('link',16)}</a>`).join('')}</details>`;
+ const imported=records.filter(v=>v.remote).length;
+ const results=`<p>${count()} of 6 completed · ${records.filter(v=>v.done&&!v.remote&&!v.misses).length} correct on the first try${imported?' · '+imported+' completed in another tab':''}</p>${tickets.map((a,i)=>`<button data-a="ticket" class="overview" data-i="${i}">${icon(a.icon)}<span>${a.topic}</span><small class="${records[i].done?'ok':'muted'}">${records[i].done?a.owner:records[i].step?'In progress':'Open'}</small></button>`).join('')}<p class="sm spaced">Your report includes completed tickets and their practice notes from this tab.</p>`;
+ modal.innerHTML=`<div class="boxHead"><h2 id="modalTitle">${guide?'Lab guide':summary?'Lab summary':single?'Retry this ticket?':'Restart the lab?'}</h2><button class="flat icononly" data-a="dismiss" aria-label="Close">${icon('close')}</button></div><div class="pad">${guide?help:summary?results:single?'This clears the current ticket’s result and practice note. Your other tickets stay intact. When storage is unavailable, only this tab changes.':'This clears all six tickets, results and practice notes. When storage is unavailable, only this tab changes.'}</div>
+ <div class="actions"><button class="flat" data-a="dismiss">${guide||summary?'Close':'Cancel'}</button>${guide?'':summary?`<button class="primary" data-a="download" ${count()?'':'disabled'}>${icon('export',17)} Save report</button>`:`<button class="primary" data-a="${single?'redo':'clear'}">${single?'Retry ticket':'Restart lab'}</button>`}</div>`;modal.showModal()
+}
+function selectTicket(i){if(modal.open)modal.close();current=i;menu=false;show();desk.focus({preventScroll:true});window.scrollTo(0,0);alertLine(t().title)}
+function goStep(n){r().step=n;show('#sectionTitle')}
+function setTab(i){r().tab=i;show();const el=$('.tablist .active');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const a=b.dataset.a||b.id,s=r(),c=t(),i=Number(b.dataset.i);
+ switch(a){
+ case 'theme':light=!light;theme();writeKey(themeKey,light?'light':'dark');break;
+ case 'guide':case 'reset':case 'retry':case 'summary':pop(a);break;
+ case 'dismiss':modal.close();break;
+ case 'clear':modal.close();restart();break;
+ case 'redo':modal.close();retry();break;
+ case 'menu':menu=!menu;$('#queuePanel').classList.toggle('expanded',menu);b.setAttribute('aria-expanded',menu);break;
+ case 'ticket':selectTicket(i);break;
+ case 'next':if(sync())break;if(count()===tickets.length){pop('summary');break}for(let n=1;n<=6;n++){let idx=(current+n)%6;if(!records[idx].done){selectTicket(idx);break}}break;
+ case 'tab':setTab(i);break;
+ case 'query':setTab(3);$('#scope').focus();break;
+ case 'run':s.executed=true;s.ran=s.scope==='user'&&s.filter==='failed';show();$('[data-a=run]').focus();alertLine(s.ran?'Two Outlook failures at 13:31 and 13:35 UTC, both code 50126. You can now make a decision.':s.scope==='all'?'Another account is included. Limit the results to Elena.':'A successful sign-in is included. Select failures only.');break;
+ case 'hint':s.hint=!s.hint;$('#tip').hidden=!s.hint;b.setAttribute('aria-expanded',s.hint);b.innerHTML=icon('hint')+(s.hint?'Hide hint':'Show hint');alertLine(s.hint?c.hint:'Hint hidden.');b.scrollIntoView({block:'nearest'});break;
+ case 'decide':if(current!==4||s.ran)goStep(1);break;
+ case 'back':goStep(0);break;
+ case 'apply':if(s.pick===c.answer)goStep(2);else if(s.pick>=0)feedback(c.options[s.pick][1]);break;
+ case 'finish':
+ if(!s.status||!s.fact)return;
+ if(s.status!==c.owner){feedback(c.owner==='Resolved'?'The requested task was verified and nobody else has outstanding work.':'Another team still owns a recovery or approval step. Has access been verified?');break}
+ if(s.fact!=='correct'){feedback(c.why);break}
+ if(sync())break;
+ s.done=true;if(storeTicket(current,s))break;goStep(3);alertLine('Ticket complete. '+count()+' of 6 completed.');break;
+ case 'download':report();break;
+ }
+});
+desk.addEventListener('input',e=>{if(e.target.id==='note')r().draft=e.target.value});
+desk.addEventListener('change',e=>{
+ const el=e.target,s=r();
+ if(el.tagName==='SELECT'){s[el.id]=el.value;s.executed=false;s.ran=false;show();$('#'+el.id).focus({preventScroll:true});return}
+ if(el.type==='radio'){if(el.name==='pick')s.pick=Number(el.value);else s[el.name]=el.value;
+ $('#feedback').textContent='';$('#feedback').removeAttribute('aria-label');if(s.step===1)$('[data-a=apply]').disabled=false;else $('[data-a=finish]').disabled=!(s.status&&s.fact)}
+});
+$('#guide').innerHTML=icon('book')+' Lab guide';theme();show();
+
+</script>
+</body></html>
