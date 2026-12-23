@@ -6,7 +6,18 @@
   <atom:link href="https://chimaukachukwu.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on AI security, SOC operations, and the bridge between them.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 07 Aug 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+    <title>How One Phishing Click Put Three People on the Call List</title>
+    <link>https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html</link>
+    <guid isPermaLink="true">https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A Defender query returns three names. Before calling all three people, check which column gave you the names.</description>
+    <category>SOC</category>
+    <category>Phishing</category>
+    <category>Microsoft Defender XDR</category>
+    <category>KQL</category>
+  </item>
   <item>
     <title>The Defence That Can&#39;t See the Attack</title>
     <link>https://chimaukachukwu.com/blog/posts/the-defence-that-cant-see-the-attack.html</link>
