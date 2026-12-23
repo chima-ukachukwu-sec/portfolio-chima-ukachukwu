@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How One Phishing Click Put Three People on the Call List · Chima Ukachukwu</title>
+    <meta name="description" content="A Defender query returns three names. Before calling all three people, check which column gave you the names.">
+    <meta name="author" content="Chima Anthony Ukachukwu">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="How One Phishing Click Put Three People on the Call List">
+    <meta property="og:description" content="A Defender query returns three names. Before calling all three people, check which column gave you the names.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html">
+    <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/one-phishing-click-three-recipients.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Chima Ukachukwu, How One Phishing Click Put Three People on the Call List">
+    <meta property="article:published_time" content="2026-12-22">
+    <meta property="article:author" content="Chima Anthony Ukachukwu">
+    <meta property="article:section" content="SOC">
+    <meta property="article:tag" content="SOC">
+    <meta property="article:tag" content="Phishing">
+    <meta property="article:tag" content="Microsoft Defender XDR">
+    <meta property="article:tag" content="KQL">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://chimaukachukwu.com/assets/images/og/one-phishing-click-three-recipients.png">
+
+    <link rel="canonical" href="https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html">
+    <link rel="alternate" type="application/rss+xml" title="Chima Ukachukwu Writing (RSS)" href="https://chimaukachukwu.com/blog/feed.xml">
+
+    <!-- build:head-assets -->
+    <meta name="theme-color" content="#191b1c">
+
+    <!-- Favicon — "C" brand mark -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b6cabb'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%23191b1c' font-family='Inter,sans-serif' font-weight='900' font-size='62'%3EC%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts are self-hosted (assets/fonts/), so there is no third-party request
+         and no render-blocking round trip to another origin. Preloaded because the
+         stylesheet that declares them is itself a blocking resource — without this
+         the browser only discovers the fonts after parsing the CSS. -->
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Runs here, after the stylesheet and before first paint, so a saved theme does
+         not flash Charcoal first. It also wires the menu once the page has parsed. -->
+    <script src="../../js/lib/nav.js"></script>
+    <!-- /build:head-assets -->
+
+    <!-- JSON-LD Article schema for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "How One Phishing Click Put Three People on the Call List",
+      "description": "A Defender query returns three names. Before calling all three people, check which column gave you the names.",
+      "author": {
+        "@type": "Person",
+        "name": "Chima Anthony Ukachukwu",
+        "url": "https://chimaukachukwu.com"
+      },
+      "datePublished": "2026-12-22",
+      "url": "https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html",
+      "publisher": {
+        "@type": "Person",
+        "name": "Chima Anthony Ukachukwu"
+      },
+      "image": "https://chimaukachukwu.com/assets/images/og/one-phishing-click-three-recipients.png"
+    }
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chimaukachukwu.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Writing",
+      "item": "https://chimaukachukwu.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How One Phishing Click Put Three People on the Call List",
+      "item": "https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html"
+    }
+  ]
+}
+    </script>
+
+    <!-- build:head-analytics -->
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-CULpUfeL2Juc-qRc9ARc9.js"></script>
+    <script>
+        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+        plausible.init()
+    </script>
+    <!-- /build:head-analytics -->
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+<nav class="navbar" aria-label="Primary">
+    <div class="nav-container">
+        <a href="../../index.html" class="nav-logo">CU<span class="accent">.</span></a>
+        <!-- build:nav -->
+        <!-- A native popover. Opening, Escape and handing focus back work without a
+             script. The dimmed area is a button inside the popover, so a tap there
+             closes the menu and nothing underneath receives it. With scripts off the
+             links stay in the bar instead, so no overlay can cover a destination.
+             js/lib/nav.js only adds what the platform leaves out. -->
+        <button class="nav-toggle" type="button" popovertarget="primary-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <div class="nav-panel" id="primary-nav" popover>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#work" class="nav-link">Work</a></li>
+                <li><a href="../../lab/index.html" class="nav-link">Lab</a></li>
+                <li><a href="../../blog/index.html" class="nav-link active">Writing</a></li>
+                <li><a href="../../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta-item"><a href="../../resume/index.html" class="nav-cta">Résumé <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+                <!-- Hidden until js/lib/nav.js can remember a choice, so without scripts there is
+                     no control that does nothing. Names are visible and the selected one is
+                     checked. Only colours change. -->
+                <li class="nav-appearance" hidden>
+                    <details class="appearance">
+                        <summary class="appearance-toggle"><span class="appearance-dot" aria-hidden="true"></span><span class="appearance-label">Appearance</span></summary>
+                        <fieldset class="appearance-options" tabindex="-1">
+                            <legend class="sr-only">Colour theme</legend>
+                            <label><input type="radio" name="theme" value="charcoal" checked>Charcoal</label>
+                            <label><input type="radio" name="theme" value="porcelain">Porcelain</label>
+                            <label><input type="radio" name="theme" value="linen">Linen</label>
+                            <label><input type="radio" name="theme" value="research">Research</label>
+                        </fieldset>
+                    </details>
+                </li>
+            </ul>
+            <button class="nav-scrim" type="button" popovertarget="primary-nav" popovertargetaction="hide" tabindex="-1" aria-label="Close menu"></button>
+        </div>
+        <!-- /build:nav -->
+    </div>
+</nav>
+
+<main id="main-content" class="post-main">
+    <article class="post-article">
+        <header class="post-header">
+            <p class="post-eyebrow"><a href="../index.html">← All writing</a></p>
+            <h1 class="post-title">How One Phishing Click Put Three People on the Call List</h1>
+            <p class="post-dek">A Defender query returns three names. Before calling all three people, check which column gave you the names.</p>
+            <p class="post-meta">
+                <span class="post-meta-item">By Chima Anthony Ukachukwu</span>
+                <span class="post-meta-divider">·</span>
+                <time datetime="2026-12-22">December 22, 2026</time>
+                <span class="post-meta-divider">·</span>
+                <span class="post-meta-item">3 min read</span>
+            </p>
+        </header>
+
+        <div class="post-body">
+            <p>The service desk is ready to call three people and ask what they entered on a phishing page. You have the query results open. Three email addresses, three rows, the same click time down to the second. Do you hand over the list?</p>
+
+            <p>I’d ask the analyst who ran the query to put two columns back on screen.</p>
+
+            <h2>The two columns that went missing</h2>
+
+            <p>In this <strong>fictional example</strong>, a message reaches Alex, Jo and Sam at 09:02 UTC. At 09:07, Microsoft Defender records a Safe Links click. At 09:14, zero-hour auto purge (ZAP) moves all three copies to quarantine.</p>
+
+            <p>The team has a good reason to check for clicks. <a href="https://learn.microsoft.com/en-us/defender-office-365/zero-hour-auto-purge">Microsoft documents that ZAP can quarantine high-confidence phishing messages even after someone has read them</a>. The quarantine action tells us what happened at 09:14. The click happened nearly seven minutes earlier.</p>
+
+            <p>The analyst joined email deliveries to clicks on <code>NetworkMessageId</code>, then kept just the recipient address and click time for the service desk. Here’s the same result with <code>AccountUpn</code> and <code>ReportId</code> restored. All values are synthetic, and the identifiers are shortened for readability.</p>
+
+            <div class="post-table-wrap"><table class="post-table"><caption tabindex="0">Three synthetic deliveries matched to one click</caption><thead><tr><th scope="col">RecipientEmailAddress</th><th scope="col">Click time (UTC)</th><th scope="col">AccountUpn</th><th scope="col">ReportId</th></tr></thead><tbody><tr><td>alex@example.org</td><td>09:07:12</td><td>jo@example.org</td><td>C8</td></tr><tr><td>jo@example.org</td><td>09:07:12</td><td>jo@example.org</td><td>C8</td></tr><tr><td>sam@example.org</td><td>09:07:12</td><td>jo@example.org</td><td>C8</td></tr></tbody></table></div>
+
+            <p>Read the first row aloud. Alex received a message. Defender recorded a click by Jo’s account on a link in that message. Both statements can be true without Alex ever opening the email.</p>
+
+            <h2>How the list grew</h2>
+
+            <p>In Defender’s <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table">EmailEvents table</a>, <code>RecipientEmailAddress</code> identifies a recipient, including an address resolved through distribution list expansion. In this example, the three delivery records share one message ID.</p>
+
+            <p>The analyst used an <a href="https://learn.microsoft.com/en-us/kusto/query/join-inner?view=microsoft-fabric">explicit Kusto inner join</a> (<code>join kind=inner</code>). It returns every matching pair. Each delivery record matched the same click record because the only question the join asked was “Is this the same message?”</p>
+
+            <p>Try one change. Give Sam a separate click with report ID <code>C9</code>. The query now returns six rows. Removing duplicate recipient addresses still leaves the same three names on the call list. You could run that cleanup before and after Sam’s click and never notice that a second account needs attention.</p>
+
+            <h2>Who gets the first call?</h2>
+
+            <p>I’d call Jo first. The <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-urlclickevents-table">UrlClickEvents schema</a> identifies the clicking account in <code>AccountUpn</code>. Microsoft also documents that related records can share a <code>ReportId</code> when someone clicks through a warning. Keep those records together so you can follow the sequence.</p>
+
+            <p>For a message with a known, usable ID, I’d start with this narrow check in Defender XDR advanced hunting. Replace the placeholder with the actual message ID and set the hunting time range to cover the incident.</p>
+
+            <pre class="post-table-wrap" tabindex="0" aria-label="Defender XDR query"><code style="display:block;width:max-content;min-width:100%;padding:var(--space-5);font-size:var(--text-sm);line-height:1.7">UrlClickEvents
+| where Workload == "Email"
+| where NetworkMessageId == "REPLACE_WITH_MESSAGE_ID"
+| project Timestamp, AccountUpn, ReportId, ActionType,
+          IsClickedThrough, Url, UrlChain
+| order by Timestamp asc</code></pre>
+
+            <p>Check the URL, too. A perfectly ordinary explanation for a click on a phishing email is that Jo selected a legitimate link in the footer. If the recorded URL is unfamiliar, inspect the redirect chain in <code>UrlChain</code> before deciding where it led.</p>
+
+            <p>In this example, the URL matches the fake sign-in link and <code>ActionType</code> is <code>ClickAllowed</code>. I’d ask Jo what appeared next and whether they entered anything. An allowed click alone gives me no basis to record that Jo submitted a password.</p>
+
+            <p>If Sam reports entering a password, I’d start the account compromise response immediately, even if the query still returns only Jo. This table depends on Defender for Office 365 and covers Safe Links activity in supported apps. Microsoft also documents cases involving Drafts and Sent Items where the message ID can’t tie a click back to an email.</p>
+
+            <p>With only Jo’s click on record and no other reports, I’d send the service desk two lines.</p>
+
+            <blockquote><strong>Message cleanup:</strong> Quarantine confirmed for Alex, Jo and Sam at 09:14 UTC.<br><strong>Click follow-up:</strong> Contact Jo about the 09:07 click. Credential entry unknown.</blockquote>
+
+            <p>Before reusing the service desk report, I’d save the three synthetic deliveries and one click as a test. Add Sam’s click and run it again. The cleanup list should stay at three. The call list should grow from one to two.</p>
+        </div>
+
+        <!-- blog:rail -->
+        <nav class="post-related" aria-label="Related writing">
+            <h2>Related</h2>
+            <ul>
+                <li>
+                    <a href="detecting-prompt-injection.html">Detecting Prompt Injection: The Playbook Your SIEM Doesn&#39;t Have Yet</a>
+                    <span>Prompt injection is succeeding in production right now, and most SOCs can&#39;t see it. Why traditional detection primiti…</span>
+                </li>
+                <li>
+                    <a href="the-bridge.html">The Bridge: Why AI Security Needs SOC People, and SOC Needs AI Red Teamers</a>
+                    <span>Two communities that should be talking to each other are mostly not. Here&#39;s what each side is missing, and what bridg…</span>
+                </li>
+            </ul>
+        </nav>
+        <nav class="post-pager" aria-label="More writing">
+            <a class="post-pager-prev" href="the-defence-that-cant-see-the-attack.html"><span>Older</span>The Defence That Can&#39;t See the Attack</a>
+            <span></span>
+        </nav>
+        <!-- /blog:rail -->
+
+        <footer class="post-footer">
+            <p class="post-author-card">
+                <strong>Chima Anthony Ukachukwu</strong> is a cybersecurity analyst based in Oklahoma City. He automated threat intelligence feeds during a 2024 SOC internship, and his independent AI evaluation work examines how language models and agents handle instructions and use tools. He is open to SOC, security analyst and AI security roles.
+                <br><br>
+                <a href="../../index.html#contact">Get in touch →</a> · <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener">GitHub</a>
+            </p>
+
+            <p class="post-share">
+                Share this post:
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html" target="_blank" rel="noopener">LinkedIn</a> ·
+                <a href="https://twitter.com/intent/tweet?text=How%20One%20Phishing%20Click%20Put%20Three%20People%20on%20the%20Call%20List&url=https://chimaukachukwu.com/blog/posts/one-phishing-click-three-recipients.html" target="_blank" rel="noopener">X / Twitter</a>
+            </p>
+
+            <p class="post-back"><a href="../index.html">← All writing</a></p>
+        </footer>
+    </article>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <span class="footer-logo">CU<span class="accent">.</span></span>
+            <p>Cybersecurity Analyst · Security Operations &amp; AI Evaluation</p>
+        </div>
+        <!-- build:footer-links -->
+        <div class="footer-links">
+            <a href="../../index.html#work">Work</a>
+            <a href="../../lab/index.html">Lab</a>
+            <a href="../../blog/index.html">Writing</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../resume/index.html">Résumé</a>
+            <a href="../../now/index.html">Now</a>
+            <a href="../../colophon/index.html">Colophon</a>
+            <a href="../../index.html#contact">Contact</a>
+        </div>
+        <!-- /build:footer-links -->
+        <!-- build:footer-social -->
+        <div class="footer-social">
+            <a href="https://linkedin.com/in/chima-anthony-u" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/chima-ukachukwu-sec" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="mailto:chima.ukachukwu.sec@gmail.com" aria-label="Email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+        </div>
+        <!-- /build:footer-social -->
+        <p class="footer-copyright">© 2026 Chima Anthony Ukachukwu</p>
+    </div>
+</footer>
+
+</body>
+</html>
