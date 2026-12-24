@@ -856,9 +856,10 @@ section {
 
 .contact-grid {
     display: grid;
-    /* minmax(0, 1fr): plain 1fr will not shrink, so a long address widened the page. */
+    /* Plain 1fr will not shrink, so a long address widened the page. */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-11);
+    margin-top: var(--space-8);
 }
 
 .contact-info h3 {
@@ -2243,6 +2244,7 @@ main[class] ~ .footer .footer-copyright {
 }
 
 .artifact {
+    position: relative;
     display: flex;
     flex-direction: column;
     padding: var(--space-8);
@@ -2296,10 +2298,8 @@ main[class] ~ .footer .footer-copyright {
     inset: 0;
 }
 
-.artifact { position: relative; }
-
-.artifact-try { position: relative; pointer-events:none; margin-bottom: var(--space-7); font-size: var(--text-md); }
-.artifact-try a { pointer-events:auto; color: var(--color-link); text-decoration: underline; }
+.artifact-try { position: relative; pointer-events:none; display:flex; flex-wrap:wrap; gap:0 var(--space-7); margin-bottom: var(--space-5); font-size: var(--text-md); }
+.artifact-try a { padding:var(--space-4) 0; pointer-events:auto; color: var(--color-link); text-decoration: underline; }
 
 .artifact-desc {
     margin-bottom: var(--space-7);

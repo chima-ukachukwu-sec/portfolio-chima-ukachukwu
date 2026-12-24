@@ -45,7 +45,7 @@
     <link>https://chimaukachukwu.com/blog/posts/detecting-prompt-injection.html</link>
     <guid isPermaLink="true">https://chimaukachukwu.com/blog/posts/detecting-prompt-injection.html</guid>
     <pubDate>Sun, 17 May 2026 12:00:00 GMT</pubDate>
-    <description>Prompt injection is succeeding in production right now, and most SOCs can&#39;t see it. Why traditional detection primitives partially-fail, three places where they can work, and what&#39;s still hard.</description>
+    <description>In my view, most SOCs aren&#39;t ready to see prompt injection yet. Why traditional detection primitives partially-fail, three places where they can work, and what&#39;s still hard.</description>
     <category>AI Security</category>
     <category>SOC</category>
     <category>Detection Engineering</category>

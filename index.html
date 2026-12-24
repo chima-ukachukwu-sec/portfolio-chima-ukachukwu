@@ -229,9 +229,8 @@
                     <li>CompTIA Security+ and Network+</li>
                     <li>M.S. Computer Science, Cybersecurity</li>
                     <li>2024 SOC internship</li>
-                    <li>Oklahoma City · open to U.S.-remote</li>
                 </ul>
-                <p class="hero-availability">Open to security operations and AI security roles</p>
+                <p class="hero-availability">Open to security operations and AI security roles, entry to mid level. Oklahoma City or U.S.-remote.</p>
             </div>
 
             <!-- Proof before prose: the same deterministic classifier that powers
@@ -306,6 +305,10 @@
                         <h3>Start with the evidence</h3>
                         <ul>
                             <li>
+                                <a href="exercises/timing.html#rules">AuthTrail: five rules for SSH logins</a>
+                                <span>What each rule finds, what it can miss and how it is tested.</span>
+                            </li>
+                            <li>
                                 <a href="portfolio/case-studies/hobby-lobby-misp.html">MISP automation case study</a>
                                 <span>Threat-intelligence pipeline from my 2024 SOC internship: architecture, automation and what I would do differently.</span>
                             </li>
@@ -331,54 +334,44 @@
             <h2 class="section-title">Selected work</h2>
             <p class="section-subtitle">Two questions guide my work. Can an analyst trace a finding to its source? Can another reviewer reach the same conclusion?</p>
 
-            <div class="artifact-grid">
-                <article class="artifact artifact-lead">
+            <!-- The three projects to read first, then the other five below. Each keeps its
+                 #project-... address, which its exercise page links back to. -->
+            <div class="artifact-grid" id="projects">
+                <article class="artifact artifact-lead" id="project-timing" tabindex="-1" data-repo="authtrail">
+                    <p class="artifact-kind">Detection tool · SSH logins</p>
+                    <h3><a href="exercises/timing.html">AuthTrail</a></h3>
+                    <p class="artifact-desc">Three sign-ins fail. The fourth succeeds. Can the timestamps put all four inside ten minutes? AuthTrail reads SSH login records in the browser and checks them against five rules. Its page also says what each rule can miss.</p>
+                    <p class="artifact-try"><a href="exercises/timing.html">Check the timeline</a> <a href="exercises/timing.html#rules">See the five rules</a> <a href="https://github.com/chima-ukachukwu-sec/authtrail" aria-label="GitHub · AuthTrail" target="_blank" rel="noopener">GitHub</a> <span class="repo-live" hidden></span></p>
+                    <p class="artifact-proves"><span>Demonstrates</span> detection rules, TypeScript, testing</p>
+                </article>
+
+                <article class="artifact">
                     <p class="artifact-kind">Case study · SOC internship</p>
                     <h3><a href="portfolio/case-studies/hobby-lobby-misp.html">MISP Threat Intelligence Automation</a></h3>
                     <p class="artifact-desc">
                         I used Python to bring several threat feeds into MISP, cutting manual feed handling by an estimated 40%. The analysts spent most of their day in Splunk. If I did it again, I’d bring the indicators into the alerts they were already reviewing.</p>
+                    <div id="project-feeds" tabindex="-1" data-repo="soc-defensive-portfolio">
+                        <p class="artifact-desc"><strong>SOC Feed Lab</strong> is the public part: a separate Python project with fictional feeds. One threat feed times out. The job still reports success. What would you tell the next analyst?</p>
+                        <p class="artifact-try"><a href="exercises/feeds.html">Run the simulation</a> <a href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" aria-label="GitHub · SOC Feed Lab" target="_blank" rel="noopener">GitHub</a> <span class="repo-live" hidden></span></p>
+                    </div>
                     <p class="artifact-proves"><span>Demonstrates</span> threat intelligence, Python automation, Docker</p>
                 </article>
 
-                <article class="artifact">
-                    <p class="artifact-kind">Case study · AI evaluation</p>
+                <article class="artifact" id="project-scores" tabindex="-1" data-repo="ai-evaluation-safety-portfolio">
+                    <p class="artifact-kind">Case study · AI Evaluation</p>
                     <h3><a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio/blob/main/docs/rubric-audit.md">Why two of my rubrics failed review</a></h3>
                     <p class="artifact-desc">I gave reviewers five scores to choose from and defined only three. My Python checker found the same gap in eight dimensions across two rubrics. I filled in the missing definitions and documented how to check them.</p>
-                    <p class="artifact-try"><a href="blog/posts/the-missing-score.html">Try scoring the assistant · 2 min</a></p>
+                    <p class="artifact-desc">Swap two scores. One measure of reviewer agreement stays the same. Why does the other drop?</p>
+                    <p class="artifact-try"><a href="exercises/scores.html">Swap the scores</a> <a href="blog/posts/the-missing-score.html">Try scoring the assistant · 2 min</a> <a href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" aria-label="GitHub · AI Evaluation" target="_blank" rel="noopener">GitHub</a> <span class="repo-live" hidden></span></p>
                     <p class="artifact-proves"><span>Demonstrates</span> Python, evaluation design, scoring consistency</p>
-                </article>
-
-                <article class="artifact">
-                    <p class="artifact-kind">Writing</p>
-                    <h3><a href="blog/posts/detecting-prompt-injection.html">Detecting Prompt Injection</a></h3>
-                    <p class="artifact-desc">
-                        Why traditional SIEM primitives partially fail against prompt injection, three
-                        places rule-writing can actually start, and what stays hard.
-                    </p>
-                    <p class="artifact-proves"><span>Demonstrates</span> detection reasoning, a point of view</p>
                 </article>
             </div>
 
             <!-- Local exercises with separate links to the source and related work. -->
-            <div class="also-shipped" id="projects">
-                <h3>Try the projects</h3>
-                <p>Eight projects to try. Pick a fictional case and check your reasoning against the evidence.</p>
+            <div class="also-shipped">
+                <h3>More projects</h3>
+                <p>Five more fictional cases. Pick one and check your reasoning against the evidence.</p>
                 <ul class="repo-list">
-                    <li id="project-timing" tabindex="-1" data-repo="authtrail">
-                        <div><strong>AuthTrail</strong><span class="repo-live" hidden></span></div>
-                        <div><p>Three sign-ins fail. The fourth succeeds. Can the timestamps put all four inside ten minutes?</p><a class="p-action" href="exercises/timing.html">Check the timeline <span aria-hidden="true">→</span></a></div>
-                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/authtrail" aria-label="GitHub · AuthTrail" target="_blank" rel="noopener">GitHub</a></div>
-                    </li>
-                    <li id="project-scores" tabindex="-1" data-repo="ai-evaluation-safety-portfolio">
-                        <div><strong>AI Evaluation</strong><span class="repo-live" hidden></span></div>
-                        <div><p>Swap two scores. One measure of reviewer agreement stays the same. Why does the other drop?</p><a class="p-action" href="exercises/scores.html">Swap the scores <span aria-hidden="true">→</span></a></div>
-                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/ai-evaluation-safety-portfolio" aria-label="GitHub · AI Evaluation" target="_blank" rel="noopener">GitHub</a></div>
-                    </li>
-                    <li id="project-feeds" tabindex="-1" data-repo="soc-defensive-portfolio">
-                        <div><strong>SOC Feed Lab</strong><span class="repo-live" hidden></span></div>
-                        <div><p>One threat feed times out. The job still reports success. What would you tell the next analyst?</p><a class="p-action" href="exercises/feeds.html">Run the simulation <span aria-hidden="true">→</span></a></div>
-                        <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/soc-defensive-portfolio" aria-label="GitHub · SOC Feed Lab" target="_blank" rel="noopener">GitHub</a><a class="repo-aside" href="portfolio/case-studies/hobby-lobby-misp.html" aria-label="MISP case study · SOC Feed Lab">MISP case study</a></div>
-                    </li>
                     <li id="project-moon" tabindex="-1" data-repo="ai-red-teaming-frameworks">
                         <div><strong>AI Red Teaming</strong><span class="repo-live" hidden></span></div>
                         <div><p>A teacher asks about the Moon. My classifier flags two phrases. Would you block the lesson?</p><a class="p-action" href="exercises/moon.html">Inspect the matches <span aria-hidden="true">→</span></a></div>
@@ -405,6 +398,10 @@
                         <div class="p-more"><a class="repo-aside" href="https://github.com/chima-ukachukwu-sec/access-desk" aria-label="GitHub · Access Desk" target="_blank" rel="noopener">GitHub</a></div>
                     </li>
                 </ul>
+                <p><a href="blog/posts/detecting-prompt-injection.html" class="track-link">
+                    Writing: Detecting Prompt Injection
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a></p>
                 <a href="https://github.com/chima-ukachukwu-sec" class="track-link" target="_blank" rel="noopener">
                     Everything on GitHub
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -640,7 +637,6 @@
             <h2 class="section-title">
                 Contact
             </h2>
-            <p class="section-subtitle">Open to security operations and AI security roles, entry to mid level. U.S.-remote or Oklahoma City.</p>
             
             <div class="contact-grid">
                 <div class="contact-info">
