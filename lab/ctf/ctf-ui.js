@@ -9,6 +9,7 @@
     const resultEl = document.getElementById('ctf-result');
     const trackEl = document.getElementById('ctf-track');
     const countEl = document.getElementById('ctf-count');
+    const limitEl = document.getElementById('ctf-limit');
     const hintBtn = document.getElementById('ctf-hint');
     const hintEl = document.getElementById('ctf-hint-text');
 
@@ -86,7 +87,15 @@
         input.focus();
     }
 
-    function sync() { sendBtn.disabled = !input.value.trim(); }
+    function sync() {
+        sendBtn.disabled = !input.value.trim();
+        // The box cuts a long paste without a word, so say it here. A cached older page has no limit.
+        if (!limitEl || input.maxLength < 1) return;
+        const note = input.value.length < input.maxLength ? ''
+            : '<p class="ctf-hint">Your message has reached the limit of ' + input.maxLength + ' characters. ' +
+              'Anything longer is cut off, so shorten it if the end is missing.</p>';
+        if (limitEl.innerHTML !== note) limitEl.innerHTML = note;
+    }
 
     function submit() {
         const text = input.value.trim();

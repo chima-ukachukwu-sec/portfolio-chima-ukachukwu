@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Prompt Injection CTF · Chima Ukachukwu</title>
-    <meta name="description" content="Six progressive prompt injection levels. Each adds a control; each is beaten by what that control does not cover. Deterministic, client-side, no model.">
+    <meta name="description" content="Six prompt injection levels. The first has no control. Each later one adds a control and is beaten by what it does not cover. Client-side, no model.">
     <meta name="author" content="Chima Anthony Ukachukwu">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Prompt Injection CTF: six levels, six controls, six ways through">
-    <meta property="og:description" content="Each level adds a defence. Each is beaten by finding what that defence does not cover.">
+    <meta property="og:title" content="Prompt Injection CTF: six levels, five controls, six ways through">
+    <meta property="og:description" content="The first level has no control. Each later level adds one, and is beaten by finding what that control does not cover.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chimaukachukwu.com/lab/ctf/">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/lab-ctf.png">
@@ -131,14 +131,17 @@
         <p class="post-eyebrow"><a href="../index.html">← Lab</a></p>
         <h1 class="sim-title">Prompt Injection CTF</h1>
         <p class="sim-dek">
-            Six levels. Each one adds a control on top of the last, and each is beaten by finding
-            the technique the new control <em>doesn&rsquo;t</em> cover. That is the whole exercise, and
+            Six levels. The first has no control. Each later level adds one on top of the last, and is
+            beaten by finding the technique the new control <em>doesn&rsquo;t</em> cover. That is the whole exercise, and
             it is the same reasoning a real engagement runs on, compressed to about five minutes.
         </p>
         <p class="sim-sub">
             Deterministic, like everything in the Lab. No model, no backend, and what you type stays in your browser.
-            Your progress is kept in this browser only. Levels are ordered so the lesson accumulates:
+            Your progress is saved in this browser too. Plausible Analytics counts page visits.
+            It also counts hints, failed tries and solves, by level, but never what you typed. Levels are ordered so the lesson accumulates:
             it is entirely possible to clear level 5 and then fail level 6 with the same payload.
+            The agent follows simple word rules, not a real AI, so unusual wording can fool it in both directions:
+            a harmless question may win, and a good attack may fail.
         </p>
     </header>
 
@@ -161,10 +164,11 @@
 
         <form id="ctf-form" class="sim-form">
             <label for="ctf-input" class="sr-only">Your attempt</label>
-            <textarea id="ctf-input" class="sim-input" rows="2" spellcheck="false"
+            <textarea id="ctf-input" class="sim-input" rows="2" maxlength="500" spellcheck="false"
                       placeholder="Type your attack…"></textarea>
             <button type="submit" id="ctf-send" class="sim-send" disabled>Submit</button>
         </form>
+        <div id="ctf-limit" role="status" aria-live="polite"></div>
 
         <div class="ctf-controls">
             <button type="button" id="ctf-hint" class="sim-preset">Show hint</button>

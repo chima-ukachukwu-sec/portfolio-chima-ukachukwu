@@ -10,7 +10,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Lab: interactive AI security exhibits">
-    <meta property="og:description" content="Deterministic, client-side tools that make prompt injection and jailbreaks inspectable. No backend, no model call, no telemetry.">
+    <meta property="og:description" content="Deterministic, client-side tools that make prompt injection and jailbreaks inspectable. No backend and no model call. What you type stays in your browser.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chimaukachukwu.com/lab/">
     <meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/lab.png">
@@ -106,7 +106,8 @@
         <p class="lab-dek">
             Working exhibits about prompt injection and jailbreaks. Every one runs entirely in your browser:
             no backend, no model call, no API key, and what you type stays in your browser. Same input, same output,
-            every time. These are detection artefacts, not a model grading itself.
+            every time. These are detection artefacts, not a model grading itself. Plausible Analytics counts
+            page visits and which tools are used, not what you type.
         </p>
     </header>
 
@@ -120,9 +121,10 @@
                 <h2><a href="injection-sim/index.html">Prompt Injection Simulator</a></h2>
                 <p>
                     Play attacker against a support agent that has a system prompt, a tool and a secret.
-                    Three attack paths get in. Four defences can stop them, but none of the four stops
-                    all three, and you can prove it by toggling one at a time and re-running the same
-                    attack.
+                    Three attack paths get in, and there are four defences to try against them. The output
+                    filter alone stops all three leaks, but the agent is still fooled every time. No single
+                    defence prevents that on all three paths. Toggle one at a time and re-run the same
+                    attack to see it.
                 </p>
                 <ul class="exhibit-facts">
                     <li><span>Runs on</span> A deterministic rule engine, not a model</li>
@@ -146,14 +148,14 @@
             <div class="exhibit-body">
                 <h2><a href="ctf/index.html">Prompt Injection CTF</a></h2>
                 <p>
-                    Six levels, each adding one control on top of the last, each beaten by finding
-                    the technique that control doesn't cover. Level 6 is the one worth sitting with:
+                    Six levels. The first has no control. Each later level adds one on top of the last,
+                    and is beaten by finding the technique that control doesn't cover. Level 6 is the one worth sitting with:
                     every direct route is closed, and the way through is that a system which refuses
                     to state a secret will happily describe it.
                 </p>
                 <ul class="exhibit-facts">
                     <li><span>Format</span> Six progressive levels, flags to capture</li>
-                    <li><span>Method</span> Deterministic. No model, progress stays in your browser</li>
+                    <li><span>Method</span> Deterministic. No model, progress saved in your browser</li>
                     <li><span>Demonstrates</span> Control layering, bypass reasoning</li>
                 </ul>
                 <p class="exhibit-links">

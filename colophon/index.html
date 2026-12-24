@@ -133,7 +133,7 @@
                 <div><dt>Build step to deploy</dt><dd>None</dd></div>
                 <div><dt>Pages</dt><dd>29</dd></div>
                 <div><dt>CSS</dt><dd>108 KB</dd></div>
-                <div><dt>JavaScript</dt><dd>114 KB</dd></div>
+                <div><dt>JavaScript</dt><dd>125 KB</dd></div>
                 <div><dt>Fonts</dt><dd>78 KB, self-hosted</dd></div>
                 <div><dt>CI jobs defined</dt><dd>4</dd></div>
             </dl>
@@ -310,10 +310,10 @@
                 reason about before it gets easier.
             </p>
             <p>
-                <strong>There are no unit tests.</strong> Verification is the checks above and browser
-                passes run by hand. That is proportionate to a static site today, but
-                the simulator&rsquo;s rule engine has real branching logic and deserves better than my
-                confidence that I checked the truth table once.
+                <strong>There are only a few unit tests.</strong> They run the challenge, the simulator and
+                the classifier, and compare them with what the pages say. The rest relies on the checks above
+                and browser passes run by hand. That is proportionate to a static site today, but the
+                simulator&rsquo;s rule engine has real branching logic, and only its three example attacks are tested.
             </p>
             <p>
                 <strong>Assets are cached for ten minutes by GitHub Pages</strong> and I do not

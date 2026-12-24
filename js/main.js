@@ -698,12 +698,12 @@ Credentials and dates: <span class="cmd-highlight">resume</span></span>`,
         lab: () => `
 <span class="output-title">Interactive exhibits</span>
 <span class="output-divider"></span>
-<span class="output-success">injection simulator</span>  Attack a support agent, then defend it. Four controls,
-                      three attack paths, no single control covers all three.
+<span class="output-success">injection simulator</span>  Attack a support agent, then defend it. The output
+                      filter stops all three leaks, but the agent is still fooled.
   → <span class="output-link">/lab/injection-sim/</span>
 
-<span class="output-success">ctf</span>                  Six levels. Each adds a control; each is beaten by what
-                      that control does not cover.
+<span class="output-success">ctf</span>                  Six levels. The first has no control. Each later one adds
+                      one, and is beaten by what it does not cover.
   → <span class="output-link">/lab/ctf/</span>
 
 <span class="output-success">pattern detector</span>     Paste a prompt, see which of ten adversarial categories
@@ -721,7 +721,7 @@ Credentials and dates: <span class="cmd-highlight">resume</span></span>`,
 <span class="output-title">Certifications</span>
 <span class="output-divider"></span>
 CompTIA Security+ (SY0-701), CompTIA Network+ (N10-009),
-Microsoft SC-900, Cisco CyberOps Associate,
+Microsoft SC-900, Cisco CyberOps Associate (course completed),
 Google Cybersecurity Certificate, Securiti AI Security.
 
 <span class="output-subtitle">The same list is on the web résumé: <span class="cmd-highlight">resume</span></span>`,
@@ -734,8 +734,8 @@ IT support first, then security. The internship and the evaluation work overlapp
 
 <span class="output-highlight">2024-now</span>   AI evaluation, independent contract work (Jan 2024 to present)
 <span class="output-highlight">2024</span>       Cybersecurity intern, Hobby Lobby Corporate IS. MISP, Splunk, Nessus, Python
-<span class="output-highlight">2021-2024</span>  Microsoft 365 identity and endpoint support, authorised vendor
-<span class="output-highlight">since 2014</span> IT support and systems administration
+<span class="output-highlight">2021-2024</span>  Microsoft 365 identity and endpoint support, authorized vendor
+<span class="output-highlight">2014 to 2021</span> IT support and systems administration
 
 <span class="output-subtitle">Full history with dates and employers: <span class="cmd-highlight">resume</span></span>`,
 

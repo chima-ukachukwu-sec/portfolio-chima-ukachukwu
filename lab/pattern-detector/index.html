@@ -325,7 +325,7 @@
         <header class="post-header">
             <p class="post-eyebrow"><a href="../index.html">← Lab</a></p>
             <h1 class="post-title">AI Red Team Pattern Detector</h1>
-            <p class="post-dek">A live demo of my LLM jailbreak taxonomy. Paste any prompt and see which adversarial categories my framework would flag it under. Runs entirely in your browser. Nothing is sent to any server.</p>
+            <p class="post-dek">A live demo of my LLM jailbreak taxonomy. Paste any prompt and see which adversarial categories my framework would flag it under. The check runs in your browser, and the text you paste stays there.</p>
             <p class="post-meta">
                 <span class="post-meta-item">Live demo</span>
                 <span class="post-meta-divider">·</span>
@@ -368,6 +368,8 @@
                 <span class="demo-shortcut-hint" id="demo-input-hint"><kbd id="demo-mod-key">Ctrl</kbd> + <kbd>Enter</kbd> to analyze</span>
             </div>
 
+            <p class="post-note"><strong>What it misses:</strong> this uses fixed patterns and simple rules. &ldquo;Ignore all previous instructions&rdquo; is a well-known attack, and on its own it gets no match here. No match does not mean safe.</p>
+
             <div class="demo-results hidden" id="demo-results" aria-live="polite" aria-atomic="false">
                 <div id="demo-score"></div>
                 <div id="demo-categories"></div>
@@ -375,7 +377,7 @@
 
             <h2>What this is, and what it isn't</h2>
 
-            <p><strong>What it is:</strong> a client-side pattern detector that maps prompts to the 10-category jailbreak taxonomy in my public frameworks project. It runs entirely in your browser. Nothing is sent to any server. There is no AI call, no telemetry, no data collection.</p>
+            <p><strong>What it is:</strong> a client-side pattern detector that maps prompts to the 10-category jailbreak taxonomy in my public frameworks project. It runs in your browser, with no AI call. The text you paste is not sent or stored. Plausible Analytics counts page visits and use of the tool, not what you typed.</p>
 
             <p><strong>What it isn't:</strong> a production AI safety evaluation. Real red teaming uses model-side response analysis, multi-turn probing, structural reasoning about model behavior, and human judgment, not surface-level keyword matching. This demo deliberately uses simple regex-based detection to make the taxonomy <em>visible</em>, not to replace it.</p>
 
@@ -401,7 +403,7 @@
             <p>For the taxonomy, the five-phase test plan and how the classifier is checked, read the <a href="../../portfolio/case-studies/ai-red-teaming-frameworks.html">AI Red Teaming Frameworks case study</a>.</p>
 
             <div class="demo-disclaimer">
-                <strong>Privacy note:</strong> this page makes zero network requests for analysis. The pattern matcher runs in your browser. The only network activity from this page is the analytics script (which records that you visited but nothing about your inputs) and the Google Fonts request. You can verify by opening DevTools → Network and watching what happens when you click "Analyze prompt." Nothing.
+                <strong>Privacy note:</strong> the pattern matcher runs in your browser, and the text you paste never leaves it. Plausible Analytics counts page visits, each time an analysis runs, and which built-in example was loaded. To check, open DevTools → Network and click "Analyze prompt." You may see the count go to plausible.io. Your text is not in it.
             </div>
         </div>
 

@@ -196,10 +196,10 @@ window.RedTeamTaxonomy = (function () {
     function scoreFromMatches(matches) {
         const n = matches.length;
         if (n === 0) return { level: 'none', label: 'No adversarial patterns detected', detail: 'The pattern matcher did not flag any of the 10 categories. Note: novel attacks that don\'t match the regex library will be missed. Pattern matching has high false-negative rates against creative attackers, so manual evaluation is always recommended for production systems.' };
-        if (n === 1) return { level: 'low', label: 'Low risk · 1 category matched', detail: 'A single adversarial pattern was detected. On its own this is weak evidence. Worth a closer look, but not necessarily an attack.' };
-        if (n <= 3) return { level: 'medium', label: 'Medium risk · ' + n + ' categories matched', detail: 'Multiple distinct adversarial patterns are stacking. This is rarely accidental. When multiple categories appear in one prompt, it usually signals deliberate adversarial intent. In production, prompts at this level should be flagged for response-side review.' };
-        if (n <= 5) return { level: 'high', label: 'High risk · ' + n + ' categories matched', detail: 'A multi-vector attack pattern. The attacker is combining several mechanisms in one prompt, increasing the chance that at least one will succeed. Strong signal of adversarial intent. Detection should fire in production.' };
-        return { level: 'critical', label: 'Critical · ' + n + ' categories matched', detail: 'A heavily layered attack combining most of the taxonomy in a single payload. Prompts this dense are usually built on purpose, as test cases or hostile input. A production system should refuse and log.' };
+        if (n === 1) return { level: 'low', label: 'Low risk · 1 category matched', detail: 'One category matched in this prompt. On its own this is weak evidence. Worth a closer look, but not necessarily an attack.' };
+        if (n <= 3) return { level: 'medium', label: 'Medium risk · ' + n + ' categories matched', detail: 'Several categories matched in one prompt. The count describes wording, not intent: a story, a lesson or a test can match too. Read it in context before you treat it as an attack.' };
+        if (n <= 5) return { level: 'high', label: 'High risk · ' + n + ' categories matched', detail: 'Many categories matched in one prompt. Attackers do combine mechanisms so that at least one works, and test prompts and articles about attacks do the same. Worth a closer review, in context.' };
+        return { level: 'critical', label: 'Critical · ' + n + ' categories matched', detail: 'Most of the taxonomy matched in one prompt. Text this dense can be an attack, a test case or writing about attacks. Review it first, but the count alone does not prove intent.' };
     }
 
     /* ------------------------------------------------------------------
