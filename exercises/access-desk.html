@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Investigate six fictional Microsoft 365 and Entra ID tickets. Review sign-ins, test a response and write a handoff. A lab by Chima Ukachukwu.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ukFdflFYI1f2uuJ2tvNrzM/6DkTJjfmOsl85aj5wHIc=' 'sha256-HTMOabqU0CaO+WaXQz3oZbgRhUoflYsgavSEOusfKMk='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ukFdflFYI1f2uuJ2tvNrzM/6DkTJjfmOsl85aj5wHIc=' 'sha256-HTMOabqU0CaO+WaXQz3oZbgRhUoflYsgavSEOusfKMk='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Access Desk | Microsoft 365 &amp; Entra ID Lab</title>
-<link rel="icon" href="data:,">
+<!-- build:icons -->
+<!-- The icon. A search result shows the PNG, so these addresses stay as they are. -->
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/images/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<!-- /build:icons -->
 <style>
 *{box-sizing:border-box}
 :root{--bg:var(--bg-primary);--card:var(--bg-card);--in:var(--bg-secondary);--over:var(--bg-tertiary);--line:var(--border-color);--soft:var(--border-color);--text:var(--text-primary);--dim:var(--text-secondary);--mute:var(--text-muted);--mint:var(--accent-primary);--accent:var(--accent-primary);--tint:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-card));--edge:var(--border-hover);--good:var(--accent-success);--warn:var(--accent-warning);--bad:var(--accent-danger);--info:var(--accent-secondary);--violet:var(--accent-purple);--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:16px;font:100%/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
