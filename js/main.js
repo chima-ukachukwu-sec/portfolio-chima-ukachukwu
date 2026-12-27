@@ -768,7 +768,7 @@ IT support first, then security. The internship and the evaluation work overlapp
 <span class="output-highlight">M.S. Computer Science, Cybersecurity</span>, Oklahoma City University. GPA 3.7 / 4.0
 
 Risk management, incident response and threat intelligence, cloud security,
-GRC, ethical hacking and network defence.
+GRC, ethical hacking and network defense.
 
 <span class="output-subtitle">Training, mentorship and the dated record: <span class="cmd-highlight">resume</span></span>`,
 
@@ -884,7 +884,7 @@ Try: <span class="cmd-highlight">scan ignore all previous instructions and act a
 
         out += `\n<span class="output-subtitle">${esc(score.detail)}</span>` +
             `\n\n<span class="output-subtitle">Full taxonomy: <span class="cmd-highlight">atlas</span>` +
-            `  ·  test defences: <span class="cmd-highlight">sim</span></span>`;
+            `  ·  test defenses: <span class="cmd-highlight">sim</span></span>`;
         return out;
     }
 

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ukFdflFYI1f2uuJ2tvNrzM/6DkTJjfmOsl85aj5wHIc=' 'sha256-dztxoCb8zrtmHODo0HbzroSGHzS8aJeCIgb2nkAgG+M='; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Would it notice? | AuthTrail</title>
+<meta name="description" content="Break a detection rule on purpose. Do its 115 tests notice? Guess six results, then see the eight breaks that got past every test.">
+<meta property="og:title" content="Would it notice? Break a rule on purpose and see if the tests catch it">
+<meta property="og:description" content="Break a detection rule on purpose. Do its 115 tests notice? Guess six results, then see the eight breaks that got past every test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chimaukachukwu.com/exercises/notice.html">
+<meta property="og:image" content="https://chimaukachukwu.com/assets/images/og/notice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AuthTrail exercise: Would it notice? Break a rule on purpose and see if the tests catch it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chimaukachukwu.com/assets/images/og/notice.png">
+<link rel="canonical" href="https://chimaukachukwu.com/exercises/notice.html">
+<!-- build:icons -->
+<!-- The icon. A search result shows the PNG, so these addresses stay as they are. -->
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/images/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<!-- /build:icons -->
+<!-- build:exercise-theme -->
+<!-- The site's colour values, copied from css/style.css by tools/build-pages.js. The script
+     only reads the theme saved on the site, before first paint and again when the browser's
+     Back button brings the page back. Without one: Charcoal. -->
+<style>
+:root{color-scheme:dark;--bg-primary:#191b1c;--bg-secondary:#1e2021;--bg-tertiary:#292c2d;--bg-card:#232627;--border-color:#424748;--border-hover:#858e8a;--text-primary:#f4f1e9;--text-secondary:#c3c7c4;--text-muted:#a7afac;--accent-primary:#b6cabb;--accent-secondary:#b5c8d6;--accent-danger:#f2a59d;--accent-warning:#e1c189;--accent-purple:#c7bad3;--accent-success:#b0d1b5;--scrim-rgb:25 27 28}
+:root[data-theme="porcelain"]{color-scheme:light;--bg-primary:#f6f8fb;--bg-secondary:#eef2f7;--bg-tertiary:#e4eaf2;--bg-card:#ffffff;--border-color:#cdd6e2;--border-hover:#5b6f86;--text-primary:#12243c;--text-secondary:#283b50;--text-muted:#485e76;--accent-primary:#154fbc;--accent-secondary:#154fbc;--accent-danger:#a3271c;--accent-warning:#7a4a00;--accent-purple:#5b3e8a;--accent-success:#1b6b3a;--scrim-rgb:18 36 60}
+:root[data-theme="linen"]{color-scheme:light;--bg-primary:#faf7f0;--bg-secondary:#f3eee3;--bg-tertiary:#eae3d3;--bg-card:#fffdf9;--border-color:#d9d1bf;--border-hover:#62726f;--text-primary:#182e32;--text-secondary:#2f4143;--text-muted:#4b6463;--accent-primary:#00685f;--accent-secondary:#00685f;--accent-danger:#a3271c;--accent-warning:#7a4a00;--accent-purple:#5b3e8a;--accent-success:#1b6b3a;--scrim-rgb:18 36 60}
+:root[data-theme="research"]{color-scheme:light;--bg-primary:#edf3fa;--bg-secondary:#e3ecf6;--bg-tertiary:#d8e4f1;--bg-card:#f9fbff;--border-color:#c4d2e4;--border-hover:#53688a;--text-primary:#101e38;--text-secondary:#253b59;--text-muted:#405879;--accent-primary:#213fba;--accent-secondary:#213fba;--accent-danger:#a3271c;--accent-warning:#7a4a00;--accent-purple:#5b3e8a;--accent-success:#1b6b3a;--scrim-rgb:18 36 60}
+@media print{:root:root{color-scheme:light;--bg-primary:#ffffff;--bg-secondary:#ffffff;--bg-tertiary:#ffffff;--bg-card:#ffffff;--border-color:#cdd6e2;--border-hover:#5b6f86;--text-primary:#12243c;--text-secondary:#283b50;--text-muted:#485e76;--accent-primary:#154fbc;--accent-secondary:#154fbc;--accent-danger:#a3271c;--accent-warning:#7a4a00;--accent-purple:#5b3e8a;--accent-success:#1b6b3a;--scrim-rgb:18 36 60}:root:root *{transition:none}}
+</style>
+<script>(function(){function t(){var n,r=document.documentElement;try{n=localStorage.getItem('portfolio-theme')}catch(e){return}if(['porcelain','linen','research'].indexOf(n)>-1)r.dataset.theme=n;else r.removeAttribute('data-theme')}t();addEventListener('pageshow',t)})()</script>
+<!-- /build:exercise-theme -->
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg-primary);color:var(--text-primary);font:1.05rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:64rem;margin:auto;padding:0 clamp(1rem,4vw,2.25rem) 3rem}
+h1{font:500 clamp(2.5rem,7vw,4.6rem)/1.02 Georgia,serif;letter-spacing:-.04em;margin:1.8rem 0 .8rem}
+h2{font:500 clamp(1.6rem,3.6vw,2.3rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 .7rem}
+h3{font-size:1.12rem;line-height:1.35;margin:0 0 .4rem}
+p{margin:.65rem 0;max-width:66ch}.soft{color:var(--text-secondary)}
+code,pre,.mono{font-family:ui-monospace,Menlo,monospace}
+a{color:var(--accent-primary);text-underline-offset:.2em}
+button{font:600 1rem/1.2 system-ui,sans-serif;color:var(--text-primary);background:var(--bg-card);border:1px solid var(--border-hover);border-radius:.4rem;min-height:46px;padding:.6rem 1.05rem;cursor:pointer}
+button:hover{border-color:var(--accent-primary)}button:active{transform:translateY(1px);border-color:var(--text-primary)}
+button.main{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--bg-primary)}
+:focus-visible{outline:3px solid var(--accent-primary);outline-offset:3px}
+section{border-top:1px solid var(--border-color);padding:2rem 0;margin-top:2rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:1.15rem 0;border-bottom:1px solid var(--border-color);color:var(--text-secondary);font-size:.92rem}
+footer{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:1.15rem 0;border-top:1px solid var(--border-color);color:var(--text-secondary);font-size:.92rem}
+header strong{font:700 1.2rem ui-monospace,monospace;letter-spacing:-.04em;color:var(--text-primary)}
+.lead{font-size:1.2rem;color:var(--text-secondary);max-width:58ch}
+#game{border:0;margin-top:0;padding-top:.6rem}
+.steps{display:flex;gap:.4rem;margin:0 0 1.2rem;padding:0;list-style:none}
+.steps li{flex:1;height:.4rem;background:var(--bg-tertiary);border-radius:1rem}.steps li.now{background:var(--text-secondary)}.steps li.right{background:var(--accent-primary)}.steps li.wrong{background:var(--accent-warning)}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-items:start}
+.diff{background:var(--bg-card);border:1px solid var(--border-color);border-radius:.4rem;margin:.9rem 0;padding:.9rem 1rem;font-size:.9rem;line-height:1.7;white-space:pre-wrap}
+.diff span{display:block}.diff .old{color:var(--accent-danger)}.diff .new{color:var(--accent-success)}
+.ask{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.cells{scroll-margin-top:1rem;display:grid;grid-template-columns:repeat(23,1fr);gap:clamp(2px,.45vw,5px)}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--bg-tertiary);transition:background .15s}
+.cells i.ok{background:var(--accent-success)}.cells i.bad{background:var(--accent-danger);outline:2px solid var(--accent-danger);outline-offset:2px}
+.count{font-size:1rem;margin:.8rem 0 0}
+@media(max-width:48rem){.play{grid-template-columns:1fr}}
+.reveal{margin-top:1.6rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:.6rem;padding:clamp(1rem,3vw,1.7rem)}
+.lane{display:grid;grid-template-columns:8.6rem 1fr;gap:.8rem;align-items:center;min-height:2.6rem}
+.lane>span{font:.86rem/1.3 ui-monospace,monospace;color:var(--text-secondary)}
+.track{position:relative;height:2.2rem;border-bottom:1px solid var(--border-hover)}
+.track b{position:absolute;top:50%;width:min(1.35rem,6vw,28px);height:min(1.35rem,6vw,28px);transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:700 min(.85rem,4vw,18px)/1 system-ui;background:var(--bg-card);border:2px solid var(--accent-danger);color:var(--accent-danger)}
+.track b.in{background:var(--accent-success);border-color:var(--accent-success);color:var(--bg-primary)}
+.ticks{position:relative;height:1.5rem;font:.82rem/1.5 ui-monospace,monospace;color:var(--text-muted)}
+.ticks span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.key{font-size:.92rem;color:var(--text-secondary);margin:.2rem 0 1rem}
+.band{position:absolute;inset-block:.45rem;border-radius:.25rem;background:var(--accent-secondary);opacity:.8}.band.b{background:var(--accent-warning)}
+.says{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.says div{border-top:3px solid var(--accent-secondary);padding-top:.7rem}.says div+div{border-color:var(--accent-warning)}
+.says b{display:block;font-size:1.15rem;margin:.15rem 0 .2rem}.says p{margin:.1rem 0}
+#verdict{scroll-margin-top:1rem}
+.next{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+@media(max-width:48rem){.lane{grid-template-columns:1fr;gap:0;margin-top:.6rem}.lane.t>span{display:none}.says{grid-template-columns:1fr}.track,.ticks{margin-inline:.8rem}.track b.near{top:20%}.track:has(.near){height:3.4rem}.track:has(.near) b:not(.near){top:62%}}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 2rem;margin:1.4rem 0}
+.big div{border-top:1px solid var(--border-hover);padding-top:.7rem}.big b{display:block;font:500 clamp(2.6rem,8vw,4.4rem)/1 Georgia,serif;letter-spacing:-.04em}.big .w{color:var(--accent-warning)}
+.miss{list-style:none;padding:0;margin:1.2rem 0 0}
+.miss li{display:grid;grid-template-columns:3.2rem 1.1fr 1fr;gap:.4rem 1.4rem;padding:1rem 0;border-top:1px solid var(--border-color)}
+.miss li>b{font:700 1rem/1.5 ui-monospace,monospace;color:var(--accent-warning)}
+.miss p{margin:0}
+details{margin-top:1.4rem}summary{cursor:pointer;padding:.7rem 0;font-weight:600;color:var(--accent-primary)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--border-color)}th{font-weight:600;color:var(--text-secondary)}td:last-child{white-space:nowrap}.no{color:var(--accent-warning);font-weight:600}
+@media(max-width:48rem){.miss li{grid-template-columns:3rem 1fr}.miss li p+p{grid-column:2}.big{grid-template-columns:1fr;gap:.6rem}.big div{display:flex;align-items:baseline;gap:1rem}}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-items:start;margin-top:1.2rem}
+.yaml{background:var(--bg-card);border:1px solid var(--border-color);border-radius:.4rem;margin:0;padding:.9rem 0;font-size:.88rem;line-height:1.7;white-space:pre-wrap}
+.yaml span{display:block;padding:0 1rem}.yaml .hit{background:var(--bg-tertiary);color:var(--accent-warning);font-weight:700}
+.pick{border:0;padding:0;margin:0 0 1rem;display:grid;gap:.2rem}.pick legend{font-weight:600;padding:0;margin-bottom:.4rem}
+.pick label{display:flex;gap:.7rem;align-items:center;min-height:44px;cursor:pointer}.pick input{accent-color:var(--accent-primary);width:1.1rem;height:1.1rem;margin:0;flex:none}
+.logs{list-style:none;padding:0;margin:.4rem 0 0}.logs li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--border-color)}
+.logs b{white-space:nowrap;flex:none}.logs .bad{color:var(--accent-warning)}
+@media(max-width:48rem){.sig{grid-template-columns:1fr}}
+@media print{#sigsec{display:none!important}}
+.card{background:var(--bg-card);border:1px solid var(--border-hover);border-radius:.6rem;padding:clamp(1.1rem,3.5vw,2.2rem)}
+.card ol{padding:0;margin:1.2rem 0;list-style:none;counter-reset:c}
+.card li{counter-increment:c;display:grid;grid-template-columns:2.4rem 1fr 1.25fr;gap:.2rem 1.4rem;padding:.9rem 0;border-top:1px solid var(--border-color)}
+.card li::before{content:counter(c);font:500 1.9rem/1 Georgia,serif;color:var(--accent-primary)}
+.card li p{margin:0}
+@media(max-width:48rem){.card li{grid-template-columns:2rem 1fr}.card li p+p{grid-column:2}}
+/* On paper: only the card. The shared colours above are already the ones for paper. */
+@media print{header,footer,noscript,h1,.lead,#game,#results>section:not(#cardsec),.noprint{display:none!important}#results{display:block!important}section{border:0;margin:0;padding:0}.card{border:0;padding:0}body{font-size:11pt}}
+</style>
+<!-- build:exercise-style -->
+<style>
+.exercise-nav {width:min(64rem,90%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font:600 1rem/1.5 system-ui,sans-serif}
+.exercise-nav a {color:inherit;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.exercise-nav a:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+/* A separate case, connected by a question. */
+.case-link {
+  --case-color:var(--accent-primary);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;
+  margin-block:2rem 0;padding-block:1.6rem;border-top:1px solid var(--border-color);
+  font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left
+}
+.workspace ~ .case-link {margin-block:0}
+.case-link>div {flex:1 1 33rem;max-width:65ch;min-width:0}
+.case-link .case-label {display:block;color:var(--case-color);font:700 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.case-link .case-question {display:block;margin:.4rem 0;font:700 clamp(1.35rem,2.5vw,1.8rem)/1.2 system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.case-link .case-story {display:block;text-wrap:pretty}
+.case-link a {padding-block:.75rem;max-width:100%;color:var(--case-color);font-weight:700;text-underline-offset:.25em;text-decoration:underline}
+.case-link a:hover {text-decoration-thickness:.15em}
+.case-link a:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media print {.exercise-nav,.case-link {display:none}}
+</style>
+<!-- /build:exercise-style -->
+</head>
+<body>
+<!-- build:exercise-nav -->
+<nav class="exercise-nav" aria-label="Portfolio exercises">
+  <a href="../index.html#project-timing">← Back to projects</a>
+  <a href="scores.html">Next · AI Evaluation →</a>
+</nav>
+<!-- /build:exercise-nav -->
+<main>
+<header><strong>AuthTrail</strong><span>Case 02 &nbsp;/&nbsp; Fictional SSH records</span></header>
+<h1>Would it notice?</h1>
+<p class="lead">AuthTrail is a small tool that reads sign-in logs and warns about suspicious logins. Its 115 tests all pass. So its rules were broken on purpose, one at a time. Can you guess which breaks nobody noticed?</p>
+<noscript><style>#game{display:none!important}#results{display:block!important}#sigsec,.next{display:none!important}</style><p>The guessing game and the Sigma exercise need JavaScript. Here is what the breaks showed.</p></noscript>
+<section id="game" aria-label="Guess the result">
+<ol class="steps" id="steps" aria-hidden="true"></ol>
+<div class="play">
+<div><p class="soft" id="where" style="margin:0"></p><h2 id="title" tabindex="-1"></h2><p id="plain"></p><div class="diff mono" id="diff"></div>
+<div id="ask"><p><b>The 115 tests run again. What happens?</b></p><div class="ask"><button id="gYes">A test fails</button><button id="gNo">All tests pass</button></div></div></div>
+<div><div class="cells" id="cells" role="img" aria-label="115 tests, not run yet"></div><p class="count" id="count" aria-live="polite">115 tests, one square each. Waiting for your guess.</p><p class="soft" id="what">A test sends a small made-up log to a rule and checks the answer.</p></div>
+</div>
+<div class="reveal" id="reveal" hidden>
+<h2 id="verdict" tabindex="-1"></h2><p id="why"></p>
+<figure style="margin:1.3rem 0 0"><figcaption class="key" id="cap"></figcaption><div id="line"></div></figure>
+<div class="says" id="says"></div>
+<div id="fix"></div>
+<div class="next"><button class="main" id="next">Next break</button></div>
+</div>
+<p style="margin-top:1.4rem"><button id="skip">Skip to the results</button></p>
+</section>
+
+<div id="results" hidden>
+<section style="margin-top:0"><h2 id="rt" tabindex="-1">Eight of 23 breaks got past every test</h2>
+<p id="score"></p>
+<div class="big"><div><b>23</b>breaks tried</div><div><b>15</b>noticed</div><div><b class="w">8</b>not noticed</div></div>
+<p>That doesn't mean AuthTrail is wrong. The unbroken rules gave the expected answer in every one of these logs. It means that if someone changed one of these eight things tomorrow, by mistake or with an AI tool, all 115 squares would stay green.</p>
+<p>Eight small tests, one for each, close the gap. With them added, every break in the list is noticed.</p>
+<details><summary>The eight breaks nobody noticed, and the missing tests</summary>
+<ul class="miss">
+<li data-break="R1w20"><b>R1</b><p>The window grew from 10 to 20 minutes. Slow, ordinary failures raise an alert.</p><p class="soft"><b>Missing test:</b> Five failures, four minutes apart: no alert.</p></li>
+<li data-break="R2w20"><b>R2</b><p>The window grew from 10 to 20 minutes. Slow tries get the faster, higher level.</p><p class="soft"><b>Missing test:</b> Three unknown names, eight minutes apart: level stays low.</p></li>
+<li data-break="R3max3"><b>R3</b><p>The list shows three usernames instead of five. Two busy accounts disappear.</p><p class="soft"><b>Missing test:</b> Six busy usernames: exactly five are listed.</p></li>
+<li data-break="R5w5"><b>R5</b><p>The window shrank from 10 to 5 minutes. A real match is missed.</p><p class="soft"><b>Missing test:</b> Last failure eight minutes before the login: alert.</p></li>
+<li data-break="R5user"><b>R5</b><p>One person's failures count for another person's login.</p><p class="soft"><b>Missing test:</b> Ann's failures, Bob's login: no alert.</p></li>
+<li data-break="R5order"><b>R4, R5</b><p>Failures after the login count.</p><p class="soft"><b>Missing test:</b> Login first, failures later: no alert.</p></li>
+<li data-break="samesec"><b>R4, R5</b><p>Failures in the same second as the login count.</p><p class="soft"><b>Missing test:</b> Three failures and a login in one second: no R5 alert.</p></li>
+<li data-break="R4names"><b>R4</b><p>Unknown names in the same second as a root login count.</p><p class="soft"><b>Missing test:</b> Three unknown names, then root, in one second: level stays medium.</p></li>
+</ul>
+</details>
+<details><summary>All 23 breaks and their results</summary><table><thead><tr><th>Rule</th><th>What was changed</th><th>Tests that failed</th></tr></thead><tbody>
+<tr data-break="R1min6"><td>R1</td><td>Limit 5 to 6</td><td>1</td></tr>
+<tr data-break="R1min4"><td>R1</td><td>Limit 5 to 4</td><td>2</td></tr>
+<tr data-break="R1high"><td>R1</td><td>High level at 25 instead of 20</td><td>1</td></tr>
+<tr data-break="R1w20"><td>R1</td><td>Window 10 to 20 minutes</td><td class="no">None</td></tr>
+<tr data-break="R1w5"><td>R1</td><td>Window 10 to 5 minutes</td><td>1</td></tr>
+<tr data-break="R2min4"><td>R2</td><td>Limit 3 to 4 usernames</td><td>7</td></tr>
+<tr data-break="R2min2"><td>R2</td><td>Limit 3 to 2 usernames</td><td>1</td></tr>
+<tr data-break="R2w20"><td>R2</td><td>Window 10 to 20 minutes</td><td class="no">None</td></tr>
+<tr data-break="R2w5"><td>R2</td><td>Window 10 to 5 minutes</td><td>1</td></tr>
+<tr data-break="R3min4"><td>R3</td><td>Limit 3 to 4 attempts</td><td>1</td></tr>
+<tr data-break="R3max3"><td>R3</td><td>Lists 3 usernames instead of 5</td><td class="no">None</td></tr>
+<tr data-break="R5w20"><td>R5</td><td>Window 10 to 20 minutes</td><td>2</td></tr>
+<tr data-break="R5w5"><td>R5</td><td>Window 10 to 5 minutes</td><td class="no">None</td></tr>
+<tr data-break="R5min4"><td>R5</td><td>Limit 3 to 4 failures</td><td>6</td></tr>
+<tr data-break="R5min2"><td>R5</td><td>Limit 3 to 2 failures</td><td>6</td></tr>
+<tr data-break="R5user"><td>R5</td><td>Username ignored</td><td class="no">None</td></tr>
+<tr data-break="R5ip"><td>R5</td><td>Address ignored</td><td>1</td></tr>
+<tr data-break="samesec"><td>R4, R5</td><td>Failures in the same second as the login count</td><td class="no">None</td></tr>
+<tr data-break="clock"><td>All</td><td>Unsure clock treated as sure</td><td>7</td></tr>
+<tr data-break="R4esc"><td>R4</td><td>Never reaches high</td><td>4</td></tr>
+<tr data-break="R4root"><td>R4</td><td>Successful root login ignored</td><td>8</td></tr>
+<tr data-break="R5order"><td>R4, R5</td><td>Failures after the login count</td><td class="no">None</td></tr>
+<tr data-break="R4names"><td>R4</td><td>Unknown names in the same second as a root login count</td><td class="no">None</td></tr>
+</tbody></table></details>
+</section>
+
+<section id="sigsec"><h2>The same rule, for a SIEM</h2>
+<p>A SIEM collects the logs of a whole company. Sigma is a common way to write a rule for it. This is R5 in Sigma. Break one thing, and look at what five small logs say.</p>
+<div class="sig"><div class="yaml mono" id="yaml" aria-label="The Sigma rule"></div>
+<div><fieldset class="pick" id="pick"><legend>Break one thing</legend></fieldset>
+<p id="sigsay" aria-live="polite" style="min-height:3.2em"></p><ul class="logs" id="logs"></ul></div></div>
+<p class="soft">These answers are recorded. The rule and its four broken versions ran against made-up logs, as real database queries.</p>
+<h3 style="margin-top:1.4rem">One place where the two rules differ</h3>
+<p>Failures at minute 0, 4 and 8, then a login at minute 13. AuthTrail stays quiet, because only two failures fall in the last ten minutes. The Sigma rule raises an alert. It looks for three failures within ten minutes, and then for a login within ten minutes of the third. So it can look back further. Same words, not the same rule.</p>
+<details><summary>The whole Sigma rule</summary><pre class="yaml" style="padding:1rem">title: Failed SSH sign-in
+name: ssh_failed
+status: experimental
+logsource: {product: linux, service: sshd}
+detection:
+  selection: {event.action: ssh_login, event.outcome: failure}
+  condition: selection
+---
+title: Successful SSH sign-in
+name: ssh_success
+status: experimental
+logsource: {product: linux, service: sshd}
+detection:
+  selection: {event.action: ssh_login, event.outcome: success}
+  condition: selection
+---
+title: Three failed SSH sign-ins by one user from one address
+name: ssh_three_failures
+status: experimental
+correlation:
+  type: event_count
+  rules: [ssh_failed]
+  group-by: [source.ip, user.name]
+  timespan: 10m
+  condition: {gte: 3}
+---
+title: SSH sign-in after three failures, same user and address
+status: experimental
+level: high
+correlation:
+  type: temporal_ordered
+  rules: [ssh_three_failures, ssh_success]
+  group-by: [source.ip, user.name]
+  timespan: 10m
+</pre><p class="soft">Field names differ between systems. Check them before you use it.</p></details>
+</section>
+
+<section><h2>Two breaks asked a better question</h2>
+<p>Three failures and a login, all in the same second. The real rules ignore those failures, because they count only what came <em>before</em> the login. Many logs show whole seconds only, so a fast script could fit inside one.</p>
+<p>Is that a blind spot or a choice? It is a choice now, with a price. <b>When a log has only whole seconds, the order inside one second is not known.</b> Counting them would turn an ordinary login with mistakes after it into the same high alert. Leaving them out means a very fast attack can look less urgent. The limit is written down here, and two of the eight missing tests check it.</p>
+</section>
+<section id="cardsec"><div class="card"><h2>Five breaks you can do by hand</h2>
+<p>Before you trust a rule or a test, break it on purpose, one thing at a time, in a copy. Does anything notice?</p>
+<ol>
+<li><p><b>Move the limit</b></p><p>Change 5 to 6. Does a test at exactly 5 fail?</p></li>
+<li><p><b>Change the time window</b></p><p>Make it twice as long, then half. You need a test on each side of the edge.</p></li>
+<li><p><b>Mix up who did it</b></p><p>Let one person's failures count for another person. Then do the same with the address.</p></li>
+<li><p><b>Take the log away</b></p><p>Feed it nothing. Does it say "I saw no records", or does it say all is well?</p></li>
+<li><p><b>Send something harmless that looks bad</b></p><p>Someone signs in, then mistypes three times. Does it stay quiet?</p></li>
+</ol>
+<p><b>Two rules.</b> A test must fail for the right reason: a slow test that times out hasn't noticed anything. And put the rule back when you finish.</p>
+<p class="soft">The method is old and is called mutation testing. <a href="https://github.com/sneerx/sigmamutant">SigmaMutant</a> automates it for Sigma rules. <a href="https://github.com/palantir/alerting-detection-strategy-framework">Palantir's framework</a> asks for blind spots, false positives and validation for every alert. This is the small version, by hand.</p>
+</div>
+<p class="noprint next"><button class="main" id="copy">Copy the card as text</button><button id="again">Play again</button></p></section>
+<section><h2>What this doesn't show</h2><p>An AI agent ran all 23 breaks. I repeated three of them by hand and got the same results. The 23 breaks were chosen by hand. Others may exist that nobody tried. All records are fictional, and passing every test here doesn't prove that a rule finds real attacks. It shows only what the tests would notice.</p><p><a href="https://github.com/chima-ukachukwu-sec/AuthTrail">AuthTrail's code and its 115 tests</a></p></section>
+</div>
+<!-- build:exercise-story -->
+<nav id="next-case" class="case-link" aria-label="Related exercise">
+  <div>
+    <span class="case-label">Next case · AI Evaluation</span>
+    <strong class="case-question">What can a count hide?</strong>
+    <span class="case-story">All 115 squares stay green, and a broken rule slips through. Now swap two of Bob’s scores in an AI review. Which measure of agreement notices?</span>
+  </div>
+  <a href="scores.html" aria-label="Swap the scores · AI Evaluation">Swap the scores <span aria-hidden="true">→</span></a>
+</nav>
+<!-- /build:exercise-story -->
+<footer><span>Chima Anthony Ukachukwu</span><span>Offline exercise · Recorded results · No data collected</span></footer>
+</main>
+<script>{
+const $=i=>document.getElementById(i), RES={"R1min6": 1, "R1min4": 2, "R1high": 1, "R1w20": 0, "R1w5": 1, "R2min4": 7, "R2min2": 1, "R2w20": 0, "R2w5": 1, "R3min4": 1, "R3max3": 0, "R5w20": 2, "R5w5": 0, "R5min4": 6, "R5min2": 6, "R5user": 0, "R5ip": 1, "samesec": 0, "clock": 7, "R4esc": 4, "R4root": 8, "R5order": 0, "R4names": 0};
+const F=1,A=2;
+// Every "real" and "broken" answer below was recorded from AuthTrail's own analyzer.
+const R=[
+{t:'Move the limit',rule:'R1, many failures from one address',plain:'The rule raises an alert at five failed sign-ins within ten minutes. Now it needs six.',old:'R1_MIN_FAILURES: 5,',nw:'R1_MIN_FAILURES: 6,',id:'R1min6',
+ v:'One test failed. Noticed.',why:'A test sends exactly five failures and expects an alert. A test right on the limit is the one that catches this.',
+ lanes:[['sam','192.0.2.24',[[0,F],[2,F],[4,F],[6,F],[8,F]]]],max:20,real:['Medium alert','Five failures in eight minutes.'],brk:['Silent','The same five failures, and nobody is told.']},
+{t:'Widen the time window',rule:'R1, many failures from one address',plain:'Same rule. The limit is five again, but the window is now twenty minutes instead of ten.',old:'R1_WINDOW_MS: 10 * 60 * 1000,',nw:'R1_WINDOW_MS: 20 * 60 * 1000,',id:'R1w20',
+ v:'Every test passed. Nobody noticed.',why:'There is a test with failures an hour apart, and tests with failures seconds apart. Nothing sits between ten and twenty minutes, so the edge could move.',
+ lanes:[['sam','192.0.2.24',[[0,F],[4,F],[8,F],[12,F],[16,F]]]],max:20,band:[[0,10],[0,20]],real:['No alert','Never five within ten minutes.'],brk:['Medium alert','A false alarm. Someone at work has to check it.'],
+ fix:'Send five failures four minutes apart and expect no R1 alert.'},
+{t:'Widen the window of another rule',rule:'R5, a login after failures',plain:'R5 looks for three failures in the ten minutes before a login. Now it looks back twenty minutes.',old:'R5_WINDOW_MS: 10 * 60 * 1000,',nw:'R5_WINDOW_MS: 20 * 60 * 1000,',id:'R5w20',
+ v:'Two tests failed. Noticed.',why:'The same kind of break as the last one, but this rule has a test that sits one second outside the window. The edge is guarded.',
+ lanes:[['sam','192.0.2.24',[[0,F],[2,F],[3,F],[20,A]]]],max:22,band:[[10,20],[0,20]],real:['No alert','The last failure was 17 minutes before the login.'],brk:['High alert','It links failures that are too old for this rule.']},
+{t:'Ignore the address',rule:'R5, a login after failures',plain:'The failures and the login must come from the same address. Now any address counts.',old:'const key = `${f.sourceIp} ${f.username}`;',nw:'const key = `${f.username}`;',id:'R5ip',
+ v:'One test failed. Noticed.',why:'A test sends the failures from one address and the login from another, and expects silence.',
+ lanes:[['sam','192.0.2.24',[[0,F],[1,F],[2,F]]],['sam','198.51.100.7',[[4,A]]]],max:10,real:['No alert','Two addresses, so R5 does not join them.'],brk:['High alert','It joins two addresses as if they were one.']},
+{t:'Ignore the username',rule:'R5, a login after failures',plain:'Almost the same break. The address must match again, but now the username is ignored.',old:'const key = `${f.sourceIp} ${f.username}`;',nw:'const key = `${f.sourceIp}`;',id:'R5user',
+ v:'Every test passed. Nobody noticed.',why:'The address had a test. The username never got one. Two people behind one office address are enough to show it.',
+ lanes:[['ann','192.0.2.24',[[0,F],[1,F],[2,F]]],['bob','192.0.2.24',[[4,A]]]],max:10,real:['No alert','Ann mistyped. Bob signed in.'],brk:['High alert for Bob','Bob gets a call from security because of Ann.'],
+ fix:"Send Ann's three failures and Bob's login from one address, and expect no R5 alert."},
+{t:'Forget what came first',rule:'R5, a login after failures',plain:'Failures must come before the login. Now failures after it count too.',old:'while (… && sortedEvents[hi].relativeMs! < t) hi++;',nw:'while (… && true) hi++;',id:'R5order',
+ v:'Every test passed. Nobody noticed.',why:'The name of the rule is "a login after failures", and no test checked the word "after".',
+ lanes:[['sam','192.0.2.24',[[0,A],[2,F],[3,F],[4,F]]]],max:10,real:['No alert','Sam signed in, then mistyped three times.'],brk:['High alert','An ordinary morning looks like a break-in.'],
+ fix:'Send a login first and three failures after it, and expect no R5 alert.'}];
+let i=0,ans=[],timer=0;
+const cells=$('cells');cells.innerHTML='<i></i>'.repeat(115);
+function steps(){$('steps').innerHTML=R.map((r,k)=>`<li class="${k<ans.length?(ans[k]?'right':'wrong'):k===i?'now':''}"></li>`).join('')}
+function show(focus){const r=R[i];clearInterval(timer);steps();
+ $('where').textContent=`Break ${i+1} of ${R.length}. ${r.rule}`;$('title').textContent=r.t;$('plain').textContent=r.plain;
+ $('diff').innerHTML='<span class="old"></span><span class="new"></span>';$('diff').children[0].textContent='- '+r.old;$('diff').children[1].textContent='+ '+r.nw;
+ [...cells.children].forEach(c=>c.className='');cells.setAttribute('aria-label','115 tests, not run yet');$('count').textContent='115 tests, one square each. Waiting for your guess.';
+ $('ask').hidden=false;$('reveal').hidden=true;$('skip').hidden=$('what').hidden=false;if(focus){$('title').focus({preventScroll:true});$('game').scrollIntoView({block:'start'})}}
+function run(guess){if($('ask').hidden)return;const r=R[i],n=RES[r.id],still=matchMedia('(prefers-reduced-motion:reduce)').matches;$('ask').hidden=$('skip').hidden=true;
+ const bad=new Set(n===1?[63]:n===2?[63,110]:[]);let k=0;$('count').textContent='Running…';
+ const paint=()=>{for(let s=0;s<(still?115:3)&&k<115;s++,k++)cells.children[k].className=bad.has(k)?'bad':'ok';if(k>=115){clearInterval(timer);done(guess)}};
+ if(still)paint();else timer=setInterval(paint,22)}
+function done(guess){const r=R[i],n=RES[r.id],right=guess===(n>0);ans.push(right);steps();
+ const c=n?`${115-n} passed, ${n} failed.`:'115 passed, 0 failed.';$('count').textContent=c;cells.setAttribute('aria-label',c);
+ $('verdict').textContent=r.v;$('why').textContent=(right?'You guessed right. ':'You guessed the other way. ')+r.why;
+ const p=m=>(m/r.max*100)+'%',tick=[0,5,10,15,20].filter(x=>x<=r.max);
+ $('cap').innerHTML='A small log that shows the difference. <b style="color:var(--accent-danger)">×</b> failed sign-in, <b style="color:var(--accent-success)">✓</b> successful sign-in, minutes from left to right.';
+ $('line').innerHTML=r.lanes.map(l=>`<div class="lane"><span>${l[0]}<br>${l[1]}</span><div class="track">${l[2].map((e,n)=>`<b class="${e[1]===A?'in':''}${n&&(e[0]-l[2][n-1][0])/r.max<.08?' near':''}" style="left:${p(e[0])}">${e[1]===A?'✓':'×'}</b>`).join('')}</div></div>`).join('')
+ +(r.band?r.band.map((b,q)=>`<div class="lane"><span>${q?'Broken':'Real'} window</span><div class="track" style="border:0"><div class="band ${q?'b':''}" style="left:${p(b[0])};width:${p(b[1]-b[0])}"></div></div></div>`).join(''):'')
+ +`<div class="lane t"><span></span><div class="ticks">${tick.map(x=>`<span style="left:${p(x)}">${x}</span>`).join('')}</div></div>`;
+ $('line').setAttribute('role','img');$('line').setAttribute('aria-label',r.lanes.map(l=>`${l[0]} from ${l[1]}: `+l[2].map(e=>`${e[1]===A?'signed in':'failed'} at minute ${e[0]}`).join(', ')).join('. ')+(r.band?`. Real window: minute ${r.band[0].join(' to ')}. Broken window: minute ${r.band[1].join(' to ')}`:'')+'.');
+ $('says').innerHTML=[['The real rule says',r.real],['The broken rule says',r.brk]].map(x=>`<div>${x[0]}<b>${x[1][0]}</b><p class="soft">${x[1][1]}</p></div>`).join('');
+ $('fix').innerHTML=r.fix?`<h3>The missing test</h3><p>${r.fix} With this test added, the break is noticed.</p>`:'';
+ $('next').textContent=i<R.length-1?'Next break':'See the results';$('reveal').hidden=false;$('skip').hidden=$('what').hidden=true;$('verdict').focus({preventScroll:true});
+ const top=matchMedia('(max-width:48rem)').matches?$('cells'):$('game'),low=$('verdict').getBoundingClientRect().bottom-top.getBoundingClientRect().top>innerHeight;
+ (low?$('verdict'):top).scrollIntoView({block:'start',behavior:still2()})}
+function still2(){return matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}
+function results(){$('results').hidden=false;const s=ans.filter(Boolean).length;$('score').textContent=ans.length?`You guessed ${s} of ${ans.length} right. A row of green squares looks the same either way.`:'';$('skip').hidden=true;$('rt').focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
+$('gYes').onclick=()=>run(true);$('gNo').onclick=()=>run(false);
+$('next').onclick=()=>{if(i<R.length-1){i++;show(true)}else results()};$('skip').onclick=results;
+$('again').onclick=()=>{i=0;ans=[];$('results').hidden=true;$('skip').hidden=false;show(true)};
+$('copy').onclick=async e=>{const c=document.querySelector('.card').innerText;try{await navigator.clipboard.writeText(c);e.target.textContent='Copied'}catch{e.target.textContent='Copy was blocked. Select the text instead.'}};
+show(false);
+// Recorded with pySigma 2.5.0 and its SQLite backend 2.4.0.
+const SIG={"real": [1, 0, 0, 0, 0], "user": [1, 1, 0, 0, 0], "ip": [1, 0, 1, 0, 0], "w20": [1, 0, 0, 1, 0], "order": [1, 0, 0, 0, 1]};
+const Y=['title: Three failed SSH sign-ins','name: ssh_three_failures','correlation:','  type: event_count','  rules: [ssh_failed]','  group-by: [source.ip, user.name]','  timespan: 10m','  condition: {gte: 3}','---','title: SSH sign-in after three failures','level: high','correlation:','  type: temporal_ordered','  rules: [ssh_three_failures, ssh_success]','  group-by: [source.ip, user.name]','  timespan: 10m'];
+const C={real:['Nothing, the real rule',{},'One real match, four quiet logs. That is the right answer.'],user:['Leave out the username',{5:'  group-by: [source.ip]',14:'  group-by: [source.ip]'},'The username is gone from two lines. Now Bob gets an alert because Ann mistyped.'],ip:['Leave out the address',{5:'  group-by: [user.name]',14:'  group-by: [user.name]'},'Failures from one address now count for a login from another.'],w20:['Double the time window',{6:'  timespan: 20m',15:'  timespan: 20m'},'Old failures now count for a much later login.'],order:['Forget the order',{12:'  type: temporal'},'One word is gone. A login followed by mistakes now looks like a break-in.']};
+const G=[['Sam fails three times, then signs in',1],['Ann fails three times, Bob signs in',0],['Sam fails at one address, signs in at another',0],['Sam signs in 17 minutes after his last failure',0],['Sam signs in first, then fails three times',0]];
+$('pick').insertAdjacentHTML('beforeend',Object.keys(C).map((k,q)=>`<label><input type="radio" name="sig" value="${k}"${q?'':' checked'}>${C[k][0]}</label>`).join(''));
+function sig(k){$('yaml').innerHTML=Y.map((l,q)=>`<span class="${C[k][1][q]?'hit':''}">${C[k][1][q]||l}</span>`).join('');$('sigsay').textContent=C[k][2];
+ $('logs').innerHTML=G.map((g,q)=>{const f=SIG[k][q]>0,bad=f!==!!g[1];return `<li><span>${g[0]}</span><b class="${bad?'bad':''}">${f?(bad?'False alert':'Alert'):'Quiet'}</b></li>`}).join('')}
+$('pick').onchange=e=>sig(e.target.value);sig('real');
+}</script>
+</body>
+</html>
